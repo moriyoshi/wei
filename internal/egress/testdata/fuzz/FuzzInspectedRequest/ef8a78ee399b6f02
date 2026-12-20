@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("GET /v1 HTTP/0.0\nHost:Api.eXAmple.org\n\n")

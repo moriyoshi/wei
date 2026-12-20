@@ -1,0 +1,14 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "ArgumentError",
+    "file": "$DIR/Vagrantfile",
+    "line": 4,
+    "message": "bad value 5",
+    "backtrace": [
+      "$DIR/Vagrantfile:4",
+      "$DIR/Vagrantfile:2",
+      "$DIR/Vagrantfile:10"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "error": {
+    "kind": "exit",
+    "class": "SystemExit",
+    "file": "$DIR/Vagrantfile",
+    "line": 3,
+    "message": "the Vagrantfile called exit (status 1)",
+    "backtrace": [
+      "$DIR/Vagrantfile:3"
+    ]
+  },
+  "output": "refusing to continue\n"
+}

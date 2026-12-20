@@ -1,0 +1,15 @@
+[Unit]
+Description=Choose the UEFI firmware for Incus virtual machines without secure boot
+Documentation=file:///usr/share/doc/wei/install-wsl.md
+# Only files are changed, and Incus reads them when a VM starts, so this does not
+# have to finish before incus.service; the drop-in has Incus start after it.
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/wei/wei-firmware apply
+TimeoutStartSec=1min
+
+[Install]
+WantedBy=multi-user.target

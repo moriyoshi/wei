@@ -1,0 +1,54 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "ubuntu/focal64",
+        "cpus": 8,
+        "memory_mib": 3072,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 4,
+        "setting": "config.vm.provider virtualbox",
+        "message": "settings of provider virtualbox are ignored (cpus and memory are used only when there is no incus block)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 14,
+        "setting": "config.vm.provider libvirt",
+        "message": "settings of provider libvirt are ignored (cpus and memory are used only when there is no incus block)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 20,
+        "setting": "config.vm.provider vmware_desktop",
+        "message": "settings of provider vmware_desktop are ignored (cpus and memory are used only when there is no incus block)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 25,
+        "setting": "config.vm.provider lxc",
+        "message": "settings of provider lxc are ignored (cpus and memory are used only when there is no incus block)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 28,
+        "setting": "config.vm.provider docker",
+        "message": "settings of provider docker are ignored"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    # The group that owns the API socket (Incus's packages create it too), and the user of the Tailscale host program, which is
+    # also the group of the daemon's narrow socket. Its data directory is made by its unit (StateDirectory=).
+    # systemd-sysusers is there: the package depends on systemd, or on one of the packages that provide it alone. There
+    # is no other way to make the user here: a fallback would need a dependency of its own for a path that is never taken.
+    systemd-sysusers ${DPKG_ROOT:+--root="$DPKG_ROOT"} wei.conf
+fi
+
+# The Tailscale units are not enabled by anything: the daemon starts them while the feature is on. An enabling that an
+# administrator made with `systemctl enable` is taken away on an upgrade, so that nothing starts the program while the feature is
+# off. The choice itself is not lost: it is tailscale.enabled in config.yaml, which stays, and the daemon starts the program at its
+# own start.
+if [ "$1" = "configure" ] && [ -n "$2" ] && command -v deb-systemd-helper >/dev/null 2>&1; then
+    deb-systemd-helper purge 'wei-tailscale.service' 'wei-tailscale.path' >/dev/null 2>&1 || true
+    deb-systemd-helper unmask 'wei-tailscale.service' 'wei-tailscale.path' >/dev/null 2>&1 || true
+fi
+
+# Enable on install, following the dh_installsystemd conventions: a unit the
+# administrator has disabled stays disabled when the package is upgraded.
+# wei-isolate.service (the firewall table of the isolated networks) is enabled and started like the daemon, and before it.
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] ; then
+    for _unit in wei-isolate.service weid.service; do
+        # This will only remove masks created by d-s-h on package removal.
+        deb-systemd-helper unmask "$_unit" >/dev/null || true
+
+        # was-enabled defaults to true, so new installations run enable.
+        if deb-systemd-helper --quiet was-enabled "$_unit"; then
+            deb-systemd-helper enable "$_unit" >/dev/null || true
+        else
+            # Update the statefile to add new symlinks (if any), which need to be
+            # cleaned up on purge. Also remove old symlinks.
+            deb-systemd-helper update-state "$_unit" >/dev/null || true
+        fi
+    done
+fi
+
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] ; then
+    if [ -d /run/systemd/system ]; then
+        systemctl --system daemon-reload >/dev/null || true
+        if [ -n "$2" ]; then
+            _dh_action=restart
+        else
+            _dh_action=start
+        fi
+        # A failed start must not fail the installation: the service may need
+        # Incus to be set up first. Check with: systemctl status weid
+        deb-systemd-invoke $_dh_action 'wei-isolate.service' >/dev/null || true
+        deb-systemd-invoke $_dh_action 'weid.service' >/dev/null || true
+    fi
+fi
+
+exit 0

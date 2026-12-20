@@ -1,0 +1,14 @@
+{
+  "name": "wei-test-browser-driver",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "The driver the end-to-end harness uses to run a real browser (.agents/docs/design/e2e-browser.md).",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

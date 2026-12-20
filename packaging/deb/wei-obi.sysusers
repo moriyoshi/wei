@@ -1,0 +1,3 @@
+# The user OBI runs as (wei-obi.service starts it, with six capabilities and nothing else, inside a container's PID namespace). It owns nothing and
+# runs nothing until a person turns the eBPF tracing of a machine on. Never removed with the package (policy: a system user may own files).
+u wei-obi - "wei OBI tracing" /nonexistent /usr/sbin/nologin

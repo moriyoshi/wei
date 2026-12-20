@@ -1,0 +1,78 @@
+{
+  "type": "sync",
+  "status": "Success",
+  "status_code": 200,
+  "metadata": {
+    "off": {
+      "machine": "db",
+      "enabled": false,
+      "source": "default",
+      "state": "off",
+      "records": 0,
+      "bytes": 0
+    },
+    "off_with_records": {
+      "machine": "db",
+      "enabled": false,
+      "source": "person",
+      "state": "off",
+      "records": 312,
+      "bytes": 48211,
+      "oldest": "2026-12-16T10:00:00Z"
+    },
+    "following": {
+      "machine": "web",
+      "enabled": true,
+      "source": "person",
+      "state": "following",
+      "reader": "systemd journal",
+      "last_record_at": "2026-12-17T09:25:46.408346Z",
+      "records": 10,
+      "bytes": 4096,
+      "oldest": "2026-12-17T09:25:46.407978Z",
+      "dropped": {
+        "rate": 5300,
+        "control": 1,
+        "truncated": 1
+      },
+      "gaps": 1
+    },
+    "waiting": {
+      "machine": "web",
+      "enabled": true,
+      "source": "project",
+      "state": "waiting",
+      "reason": "the machine is not running",
+      "records": 10,
+      "bytes": 4096
+    },
+    "no_journal": {
+      "machine": "alp",
+      "enabled": true,
+      "source": "person",
+      "state": "no_journal",
+      "reason": "this machine has no systemd journal (journalctl was not found)",
+      "records": 0,
+      "bytes": 0
+    },
+    "unsupported": {
+      "machine": "win",
+      "enabled": true,
+      "source": "person",
+      "state": "unsupported",
+      "reason": "the Windows event log is not supported yet",
+      "records": 0,
+      "bytes": 0
+    },
+    "failing": {
+      "machine": "web",
+      "enabled": true,
+      "source": "person",
+      "state": "failing",
+      "reason": "the journal could not be read: exit status 1",
+      "records": 10,
+      "bytes": 4096,
+      "behind_seconds": 95
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "ConfigError",
+    "file": "$DIR/Vagrantfile",
+    "line": 6,
+    "message": "custom default",
+    "backtrace": [
+      "$DIR/Vagrantfile:6"
+    ]
+  }
+}

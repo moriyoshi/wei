@@ -1,0 +1,49 @@
+# Helper methods with keyword arguments, blocks and splats in the Vagrantfile.
+# Hash#inspect differs between Ruby versions: write it out.
+def show(x)
+  case x
+  when Hash then "{" + x.map { |k, v| "#{show(k)}=>#{show(v)}" }.join(",") + "}"
+  when Array then "[" + x.map { |v| show(v) }.join(",") + "]"
+  else x.inspect
+  end
+end
+def host_for(name, domain: "example.test", **opts)
+  [name, domain, opts.keys.sort.join("+")].join(".")
+end
+
+def sized(cpus = 1, memory = cpus * 512, *rest, gpu: false, &blk)
+  r = { cpus: cpus, memory: memory, rest: rest, gpu: gpu }
+  r.merge!(blk.call(r)) if blk
+  r
+end
+
+class Role
+  attr_reader :name
+  def initialize(name, **opts) = (@name = name; @opts = opts)
+  def method_missing(sym, *args)
+    if @opts.key?(sym) then @opts[sym]
+    elsif sym.to_s.end_with?("?") then @opts.key?(sym.to_s.chomp("?").to_sym)
+    else super
+    end
+  end
+  def respond_to_missing?(sym, priv = false) = @opts.key?(sym) || super
+end
+
+Role.class_eval do
+  %w[web db].each { |n| define_method("#{n}_port") { @opts[:port] || n.length * 1000 } }
+end
+
+roles = [Role.new("web", port: 80, size: 2), Role.new("db", size: 4, replicas: 2)]
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  roles.each do |r|
+    s = sized(r.size, gpu: r.respond_to?(:gpu)) { |h| { extra: h[:cpus] * 2 } }
+    config.vm.define r.name do |m|
+      m.vm.hostname = host_for(r.name, region: "jp", az: 1)
+      m.vm.provider("incus") { |p| p.cpus = s[:cpus]; p.memory = s[:memory] }
+      m.vm.provision "shell", inline: [r.web_port, r.db_port, r.replicas?, r.port?, show(s).size, s[:extra]].join(",")
+    end
+  end
+  config.vm.provision "shell", inline: sized(1, 2, 3, 4).values.flatten.inspect
+  config.vm.provision "shell", inline: host_for("a", domain: "b")
+end

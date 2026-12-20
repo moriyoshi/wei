@@ -1,0 +1,37 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "x",
+        "line": 6,
+        "primary": false,
+        "autostart": true,
+        "box": "",
+        "cpus": 3,
+        "memory_mib": 1536,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 2,
+        "setting": "config.vm.provider vmware_desktop",
+        "message": "settings of provider vmware_desktop are ignored (cpus and memory are used only when there is no incus block)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 7,
+        "setting": "config.vm.provider libvirt",
+        "message": "settings of provider libvirt are ignored (cpus and memory are used only when there is no incus block)"
+      }
+    ]
+  }
+}

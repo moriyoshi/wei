@@ -1,0 +1,23 @@
+# base: Debian with an SSH server. The first entry of the catalog, and the model for the others.
+name: base
+title: Debian with an SSH server
+description: Debian 13 with OpenSSH's server installed and enabled, and nothing else. A machine made from it has an SSH server from its first start, so `wei ssh` and `wei ssh-config` work with no provisioner.
+licence: Debian packages, each under its own free-software licence (see /usr/share/doc/*/copyright in the box)
+upstream: https://www.debian.org/
+
+versions:
+  - version: "13"
+    default: true
+
+type: [container, vm]
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+# What the build may reach. The image's own sources name deb.debian.org for the packages and the security updates alike
+# (http://deb.debian.org/debian and http://deb.debian.org/debian-security, checked 2026-12-24 on the image of that day);
+# apt uses port 80, and https is there for a mirror that redirects to it.
+egress:
+  - deb.debian.org:80,443
+
+build:
+  - script: build.sh

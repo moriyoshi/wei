@@ -1,0 +1,12 @@
+# The browser of the end-to-end harness: Playwright's pinned image plus the driver (.agents/docs/design/e2e-browser.md).
+# The harness builds it when it is missing (the tag carries a hash of these files) and removes nothing of it;
+# `podman rmi` it by name to forget it. It only needs the network while it is built (npm ci, one package).
+FROM mcr.microsoft.com/playwright:v1.66.0-noble
+WORKDIR /driver
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+COPY protocol.mjs backend.mjs driver.mjs ./
+# Not root: Chromium's sandbox is off (a container is the sandbox), but nothing here needs more than a user.
+USER pwuser
+ENV NODE_ENV=production
+ENTRYPOINT ["node", "/driver/driver.mjs"]

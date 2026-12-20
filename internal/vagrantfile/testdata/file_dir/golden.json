@@ -1,0 +1,38 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "same-dir",
+        "post_up_message": "program name vagrant",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo Vagrantfile"
+            },
+            "line": 7
+          },
+          {
+            "type": "shell",
+            "options": {
+              "path": "$DIR/x.sh"
+            },
+            "line": 8
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+# Several Vagrant.configure blocks, nested define blocks, and a provider block per machine.
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/12/cloud"
+  config.vm.provision "shell", inline: "echo outer-1"
+  config.vm.define "app", primary: true do |app|
+    app.vm.hostname = "app"
+    app.vm.provision "shell", inline: "echo app-1"
+    app.vm.provider "incus" do |p|
+      p.cpus = 2
+    end
+  end
+end
+Vagrant.configure(2) do |config|
+  config.vm.provision "shell", inline: "echo outer-2"
+  config.vm.define "app" do |app|
+    app.vm.provision "shell", inline: "echo app-2"
+    app.vm.provider "incus" do |p|
+      p.memory = 2048
+    end
+  end
+  config.vm.define "worker", autostart: false do |w|
+    w.vm.box = "images:ubuntu/24.04/cloud"
+    w.vm.network "private_network", type: "dhcp"
+  end
+end
+Vagrant.configure("2") do |config|
+  if config.vm.respond_to?(:define)
+    config.vm.provision "shell", inline: "echo outer-3", run: "once"
+  end
+end

@@ -1,0 +1,56 @@
+# Publishes the documentation site (VitePress over docs/, see .agents/docs/docs-site.md) on GitHub Pages at
+# https://wei-wei.app/ (docs/public/CNAME). The repository's Pages source must be "GitHub Actions", and the domain's DNS
+# must point at GitHub Pages; both are set by hand once (docs-site.md, "Publishing").
+# NOT YET RUN: written before the repository was on GitHub.
+name: docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "scripts/check-doc-links.py"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+# One deployment at a time; a newer push replaces one that is waiting, but a running one finishes.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      # Dead links and anchors, by the same rule as the site (make docs-check runs this and the package's own check).
+      - run: python3 -I scripts/check-doc-links.py
+      - run: npm ci
+        working-directory: docs
+      - run: npx vitepress build
+        working-directory: docs
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

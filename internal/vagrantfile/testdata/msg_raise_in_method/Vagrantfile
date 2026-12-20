@@ -1,0 +1,12 @@
+class Checker
+  def run(x) = check(x)
+  def check(x)
+    [x].each { |v| raise ArgumentError, "bad value #{v.inspect}" if v > 2 }
+  end
+end
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.define "a" do |a|
+    Checker.new.run(5)
+  end
+end

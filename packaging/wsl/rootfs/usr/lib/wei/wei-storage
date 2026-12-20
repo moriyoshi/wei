@@ -1,0 +1,196 @@
+#!/bin/bash
+# Creates (once) and mounts the sparse btrfs image that holds Incus's storage
+# pool in the WSL distribution. Used by wei-storage.service.
+#
+#   wei-storage start   create the image if missing, then mount it
+#   wei-storage stop    unmount it
+#
+# Safety rules, in order of importance:
+#   1. An existing image file is never formatted. It is mounted if it already
+#      holds a btrfs filesystem, and refused otherwise (blank files included).
+#   2. A new image is built under a temporary name and moved into place only
+#      when it is complete, so a crash or a kill never leaves a half-made image
+#      under the real name. The temporary file is removed on exit.
+#   3. Nothing is mounted over a non-empty directory or over another mount.
+#
+# Settings come from the environment (the unit reads
+# /etc/wei/storage.conf): STORAGE_SIZE, STORAGE_DIR,
+# STORAGE_IMAGE, STORAGE_MOUNT, STORAGE_MOUNT_OPTIONS.
+set -euo pipefail
+
+STORAGE_SIZE=${STORAGE_SIZE:-100G}
+STORAGE_DIR=${STORAGE_DIR:-/var/lib/wei-images}
+STORAGE_IMAGE=${STORAGE_IMAGE:-$STORAGE_DIR/local.btrfs}
+STORAGE_MOUNT=${STORAGE_MOUNT:-/var/lib/wei-storage}
+STORAGE_MOUNT_OPTIONS=${STORAGE_MOUNT_OPTIONS:-noatime,compress=zstd:1,discard=async}
+
+log() { echo "wei-storage: $*" >&2; }
+die() { log "error: $*"; exit 1; }
+
+# size_to_bytes 100G -> 107374182400. Only whole numbers with M, G or T, and at
+# least 1G: btrfs needs room for its own structures and a pool smaller than that
+# is not useful.
+size_to_bytes() {
+    local s=$1 n unit mult
+    [[ $s =~ ^([1-9][0-9]{0,5})([MGT])$ ]] || return 1
+    n=${BASH_REMATCH[1]}
+    unit=${BASH_REMATCH[2]}
+    case $unit in
+        M) mult=$((1024 * 1024)) ;;
+        G) mult=$((1024 * 1024 * 1024)) ;;
+        T) mult=$((1024 * 1024 * 1024 * 1024)) ;;
+    esac
+    local bytes=$((n * mult))
+    ((bytes >= 1024 * 1024 * 1024)) || return 1
+    echo "$bytes"
+}
+
+# signature_of FILE prints what blkid's low-level probe finds: nothing for a
+# file without any signature, otherwise KEY=value lines (TYPE=, PTTYPE=, ...).
+signature_of() {
+    local out rc=0
+    out=$(blkid -p -o export -- "$1" 2>/dev/null) || rc=$?
+    # 2 means "nothing found". Anything else is a probe failure, which must
+    # not be mistaken for "blank".
+    if ((rc != 0 && rc != 2)); then
+        die "cannot probe $1 (blkid exit status $rc)"
+    fi
+    printf '%s' "$out"
+}
+
+# classify_image prints one of:
+#   missing            no file: create it
+#   partial            a leftover temporary file from an interrupted creation
+#   btrfs              the image holds btrfs: mount it
+#   refuse:<reason>    something is there that we must not touch
+classify_image() {
+    local img=$1
+    if [[ -L $img ]]; then echo "refuse:$img is a symbolic link"; return; fi
+    if [[ ! -e $img ]]; then echo missing; return; fi
+    if [[ ! -f $img ]]; then echo "refuse:$img is not a regular file"; return; fi
+    local owner mode
+    owner=$(stat -c %u "$img") mode=$(stat -c %a "$img")
+    if [[ $owner != 0 ]]; then echo "refuse:$img is not owned by root"; return; fi
+    if ((8#$mode & 8#022)); then echo "refuse:$img is writable by others (mode $mode)"; return; fi
+    local sig
+    sig=$(signature_of "$img")
+    if [[ -z $sig ]]; then
+        echo "refuse:$img exists but has no filesystem; it is not formatted automatically"
+    elif grep -qx 'TYPE=btrfs' <<<"$sig" && ! grep -q '^PTTYPE=' <<<"$sig"; then
+        echo btrfs
+    else
+        echo "refuse:$img holds something other than a plain btrfs filesystem ($(tr '\n' ' ' <<<"$sig"))"
+    fi
+}
+
+tmp_image=
+cleanup() {
+    if [[ -n $tmp_image ]]; then rm -f -- "$tmp_image"; fi
+}
+
+# create_image BYTES builds the image under a temporary name and moves it into
+# place without ever replacing an existing file.
+create_image() {
+    local bytes=$1 img=$STORAGE_IMAGE
+    tmp_image="$img.partial"
+    # A temporary file from an earlier interrupted run is ours and holds no
+    # user data: nothing is put on the image before it is moved into place.
+    rm -f -- "$tmp_image"
+    (
+        umask 077
+        : >"$tmp_image"
+    )
+    truncate -s "$bytes" -- "$tmp_image"
+    log "creating $img (sparse, $STORAGE_SIZE)"
+    # No -f: mkfs.btrfs refuses to overwrite an existing filesystem.
+    mkfs.btrfs -q -L incus-local -- "$tmp_image"
+    sync -- "$tmp_image"
+    # ln fails if the target exists, so a file that appeared in the meantime is
+    # never replaced.
+    ln -- "$tmp_image" "$img" || die "$img appeared while creating it; leaving it alone"
+    rm -f -- "$tmp_image"
+    tmp_image=
+}
+
+ensure_btrfs_support() {
+    if ! grep -qw btrfs /proc/filesystems; then
+        modprobe btrfs 2>/dev/null || true
+    fi
+    grep -qw btrfs /proc/filesystems ||
+        die "this kernel has no btrfs support (no module found either)"
+}
+
+is_mounted() { mountpoint -q -- "$1"; }
+
+mount_image() {
+    local mnt=$STORAGE_MOUNT
+    if is_mounted "$mnt"; then
+        log "$mnt is already mounted"
+        return 0
+    fi
+    if [[ -L $mnt ]]; then die "$mnt is a symbolic link"; fi
+    # shellcheck disable=SC2174 # the parent, /var/lib, exists; the mode is for $mnt
+    mkdir -p -m 0711 -- "$mnt"
+    if [[ -n $(ls -A -- "$mnt") ]]; then
+        die "$mnt is not empty; refusing to mount over it"
+    fi
+    ensure_btrfs_support
+    mount -t btrfs -o "loop,$STORAGE_MOUNT_OPTIONS" -- "$STORAGE_IMAGE" "$mnt"
+    log "mounted $STORAGE_IMAGE on $mnt"
+}
+
+do_start() {
+    local bytes state
+    bytes=$(size_to_bytes "$STORAGE_SIZE") ||
+        die "STORAGE_SIZE='$STORAGE_SIZE' is not valid: use a whole number and M, G or T, at least 1G (for example 100G)"
+    if is_mounted "$STORAGE_MOUNT"; then
+        log "$STORAGE_MOUNT is already mounted; nothing to do"
+        return 0
+    fi
+    # shellcheck disable=SC2174 # only the last component is created, and it is private
+    mkdir -p -m 0700 -- "$STORAGE_DIR"
+    trap cleanup EXIT
+    trap 'exit 143' TERM
+    trap 'exit 130' INT
+    trap 'exit 129' HUP
+
+    state=$(classify_image "$STORAGE_IMAGE")
+    case $state in
+        missing)
+            create_image "$bytes"
+            ;;
+        btrfs)
+            log "using existing image $STORAGE_IMAGE"
+            ;;
+        refuse:*)
+            die "${state#refuse:}"
+            ;;
+        *)
+            die "internal error: unknown state '$state'"
+            ;;
+    esac
+    mount_image
+}
+
+do_stop() {
+    if ! is_mounted "$STORAGE_MOUNT"; then
+        return 0
+    fi
+    umount -- "$STORAGE_MOUNT" || {
+        log "could not unmount $STORAGE_MOUNT (still in use?)"
+        return 1
+    }
+}
+
+main() {
+    case ${1:-} in
+        start) do_start ;;
+        stop) do_stop ;;
+        *) echo "usage: ${0##*/} start|stop" >&2; exit 2 ;;
+    esac
+}
+
+# Tests source this file to call the functions directly.
+if [[ ${WEI_STORAGE_SOURCE_ONLY:-} != 1 ]]; then
+    main "$@"
+fi

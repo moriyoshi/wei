@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+if [ -d /run/systemd/system ]; then
+    systemctl --system daemon-reload >/dev/null || true
+fi
+
+if [ "$1" = "remove" ] && command -v deb-systemd-helper >/dev/null 2>&1; then
+    deb-systemd-helper mask 'wei-obi.service' >/dev/null || true
+fi
+
+if [ "$1" = "purge" ]; then
+    if command -v deb-systemd-helper >/dev/null 2>&1; then
+        deb-systemd-helper purge 'wei-obi.service' >/dev/null || true
+        deb-systemd-helper unmask 'wei-obi.service' >/dev/null || true
+    fi
+    # The package keeps no state: the unit has no state folder, and nothing is written outside /run. Not touched: the system user wei-obi (a system
+    # user is never removed by a package), and wei, Incus and the machines.
+    echo "wei-obi: purged. The system user wei-obi is left in place (a package never removes a system user)."
+fi
+
+exit 0

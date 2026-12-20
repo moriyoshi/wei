@@ -1,0 +1,42 @@
+g1 "\"a\u2028b\u2029c\""
+g2 !! JSON::GeneratorError
+g5 "\"\\u65e5\\u672c\""
+g6 "\"a\\/b<\\/script>\""
+g7 "\"\u007F\\u0000\\u001b\""
+g8 "axffb"
+g9 !! JSON::ParserError
+g10 "aqb"
+g11 !! JSON::ParserError
+g12 !! JSON::ParserError
+g13 !! JSON::ParserError
+g14 !! JSON::ParserError
+g15 !! JSON::ParserError
+g16 [100000.0, 0.01, 0, 0.0, 12345678901234567890]
+g17 {"a"=>3, "b"=>2}
+g18 {:a=>1}
+g19 [1]
+g20 !! JSON::ParserError
+g21 !! JSON::ParserError
+g22 !! JSON::ParserError
+g23 !! JSON::ParserError
+g24 "0.3333333333333333"
+g25 "100000000000000000000"
+g26 "1.0e+20"
+g27 "1.0e-05"
+g28 "[1.0,2.5e-10,1.0e+100]"
+g29 "{\"1\":2,\"\":3,\"a\":4}"
+g30 "{\"a\":\"1970-01-01 00:00:00 UTC\"}"
+g31 "{\n  \"a\": [],\n  \"b\": {},\n  \"c\": [\n    1,\n    [\n      2\n    ]\n  ]\n}"
+c1 [1, 2]
+c2 [1, 2]
+c3 [1, 2]
+c4 !! JSON::ParserError
+c5 !! JSON::ParserError
+c6 [1]
+c7 {"a"=>1, "b"=>2}
+c8 !! JSON::ParserError
+c9 "\xED\xB8\x80"
+c10 !! JSON::ParserError
+c11 !! JSON::ParserError
+c12 !! JSON::ParserError
+c13 !! JSON::ParserError

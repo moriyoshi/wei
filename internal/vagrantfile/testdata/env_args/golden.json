@@ -1,0 +1,34 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:alpine/3.20",
+        "hostname": "cmd-up-2",
+        "cpus": 4,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "env": {
+                "FROM": "été"
+              },
+              "inline": "echo hello world"
+            },
+            "line": 6
+          }
+        ]
+      }
+    ]
+  }
+}

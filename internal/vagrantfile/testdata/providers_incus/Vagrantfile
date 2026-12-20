@@ -1,0 +1,24 @@
+# An incus block wins over the other providers.
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 9999
+    vb.cpus = 9
+  end
+  config.vm.provider "incus" do |i, override|
+    i.cpus = 2
+    i.memory = "1.5GB"
+    i.type = "vm"
+    i.disk = "50GB"
+    i.config = { "security.nesting" => true, "limits.cpu.allowance" => "50%", "user.n" => 3 }
+    i.config["linux.kernel_modules"] = "overlay"
+    override.vm.hostname = "from-override"
+  end
+
+  config.vm.define "two" do |two|
+    two.vm.provider :incus do |i|
+      i.memory = 4096
+      i.config = { "user.two" => "yes" }
+    end
+  end
+end

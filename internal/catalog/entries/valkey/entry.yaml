@@ -1,0 +1,64 @@
+# valkey: the Valkey server (a Redis-compatible store) from Debian 13's own packages, as a service of the catalog.
+name: valkey
+title: Valkey
+description: A Valkey server from Debian 13's packages, installed and not started. At the machine's first start it listens on all interfaces and asks for the password that the daemon made, which is kept in the machine's credentials volume.
+licence: BSD 3-Clause for Valkey; Debian packages under their own free-software licences (see /usr/share/doc/*/copyright in the box)
+upstream: https://valkey.io/
+
+# Debian 13 ships Valkey 8.1 (valkey-server 8.1.1 with the security updates of the release, checked 2026-12-24); the box takes what
+# Debian keeps current, and the version here is the series.
+versions:
+  - version: "8.1"
+    default: true
+
+type: container
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+# Only Debian's packages: what the build fetched is checked in e2e/scenarios/catalog_service_valkey.star.
+egress:
+  - deb.debian.org:80,443
+
+build:
+  - script: build.sh
+
+# What the box knows of the application inside it: its unit (how it is launched), how the agent tells it answers, where its data is, and the
+# hook that sets it up at a machine's first start. The hook is a file of this folder that the build copies into the image
+# (/usr/lib/wei/hooks/first-start.sh); the daemon sends no script text to a machine.
+lifecycle:
+  launcher:
+    unit: valkey-server.service
+  ready:
+    tcp: 6379
+    # PING with the password from the credentials volume (the variable is read by valkey-cli; it is not in an argument).
+    exec:
+      - sh
+      - -c
+      - 'REDISCLI_AUTH=$(cat "$WEI_CREDENTIALS_DIR/password") valkey-cli --no-auth-warning -h 127.0.0.1 -p 6379 ping | grep -qx PONG'
+  data: /var/lib/valkey
+  hooks:
+    first_start: { script: first-start.sh }
+    # Writes the machine's settings that are parameters (databases) into /etc/valkey/wei-settings.conf, before the first start and again when one changes.
+    configure: { script: configure.sh }
+
+service:
+  ports:
+    - { name: valkey, guest: 6379 }
+  credentials:
+    files:
+      password: "{{password}}"
+      host: "{{host}}"
+      port: "{{port}}"
+      url: "redis://default:{{password}}@{{host}}:{{port}}/0"
+  connection: "redis://{{host}}:{{port}}/0"
+
+# What a machine's settings are that can be changed after it was made. The server reads `databases` when it starts, so a change is `restart`: the
+# configure step writes the new value into the file that the server's configuration includes, and the server uses it after the application is
+# restarted (`wei app restart`, or `wei up --restart-app`). Until then the machine says "restart pending".
+parameters:
+  - name: databases
+    title: Number of databases
+    description: How many logical databases the server has (Valkey's `databases`, numbered from 0); a client chooses one with SELECT.
+    default: "16"
+    pattern: "^[1-9][0-9]{0,3}$"
+    apply: restart

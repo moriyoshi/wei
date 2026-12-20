@@ -1,0 +1,24 @@
+# gossip-image: the image of the Gossip plugin (.agents/docs/design/gossip.md, "The image"). It is not a box for machines: the daemon builds it on the host
+# and makes the plugin's container from it, with no network card and no profile, and pushes the plugin's program in at every start.
+name: gossip-image
+title: Image of the Gossip plugin
+description: Debian 13 with Git and the certificate authorities' list, the account the plugin's program runs as, and the units that wait for a network switched off, so that the plugin's container is ready in a few seconds with no network card. It holds no program of ours, no key and no repository. It is the image of the plugin Gossip, and is not offered for machines.
+licence: Debian packages, each under its own free-software licence (see /usr/share/doc/*/copyright in the box)
+upstream: https://www.debian.org/
+
+versions:
+  - version: "13"
+    default: true
+
+type: container
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+# Only Debian's packages (the image's own sources name deb.debian.org for the packages and the security updates alike).
+egress:
+  - deb.debian.org:80,443
+
+plugin_image: gossip
+
+build:
+  - script: build.sh

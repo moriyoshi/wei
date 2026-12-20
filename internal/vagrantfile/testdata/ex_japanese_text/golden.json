@@ -1,0 +1,60 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "日本語-6",
+        "line": 5,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "jp-host",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "開発サーバー",
+            "options": {
+              "inline": "echo \"開発サーバーは18バイトです\"\necho 'ーバーサ発開' '発サー' '＊＊＊開発サーバー＊＊＊'\n"
+            },
+            "line": 7
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "printf '%-8s|%8s|' 日本 語"
+            },
+            "line": 11
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "日本      |   語彙|ÉàéSS"
+            },
+            "line": 12
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "3,4,12354,あ,6"
+            },
+            "line": 13
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "abéあア月ホン語"
+            },
+            "line": 14
+          }
+        ]
+      }
+    ]
+  }
+}

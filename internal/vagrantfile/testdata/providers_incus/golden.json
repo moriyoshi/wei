@@ -1,0 +1,41 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "two",
+        "line": 18,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "from-override",
+        "cpus": 2,
+        "memory_mib": 4096,
+        "disk_gib": 50,
+        "vm": true,
+        "incus_config": {
+          "limits.cpu.allowance": "50%",
+          "linux.kernel_modules": "overlay",
+          "security.nesting": "true",
+          "user.n": "3",
+          "user.two": "yes"
+        },
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 4,
+        "setting": "config.vm.provider virtualbox",
+        "message": "settings of provider virtualbox are ignored (cpus and memory are used only when there is no incus block)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "FrozenError",
+    "file": "$DIR/Vagrantfile",
+    "line": 4,
+    "message": "can't modify frozen String: \"web\"",
+    "backtrace": [
+      "$DIR/Vagrantfile:4"
+    ]
+  }
+}

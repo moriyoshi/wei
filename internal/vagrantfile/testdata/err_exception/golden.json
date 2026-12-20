@@ -1,0 +1,13 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "KeyError",
+    "file": "$DIR/lib/boom.rb",
+    "line": 3,
+    "message": "no name for nil",
+    "backtrace": [
+      "$DIR/lib/boom.rb:3",
+      "$DIR/Vagrantfile:6"
+    ]
+  }
+}

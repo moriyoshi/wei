@@ -1,0 +1,8 @@
+[Unit]
+Description=Xorg with spice-vdagent and a typing logger
+ConditionKernelCommandLine=screen=x
+After=systemd-udevd.service spice-vdagentd.service
+
+[Service]
+Environment=HOME=/root
+ExecStart=/usr/local/bin/xsession.sh

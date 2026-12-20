@@ -1,0 +1,20 @@
+# Real QEMU for the screen tests: Debian's qemu-system-x86 with SPICE, and a small guest on a disk image,
+# in two flavours chosen on the kernel command line (screen=text or screen=x): a text console, or Xorg with
+# spice-vdagent and an xterm that reports what it is typed on the serial port. No KVM: QEMU emulates the
+# CPU (TCG), so the guest takes a minute or two to boot.
+
+FROM docker.io/library/debian:trixie AS guest
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    linux-image-amd64 initramfs-tools systemd systemd-sysv udev kmod dbus e2fsprogs \
+    xserver-xorg-core xserver-xorg-input-libinput xinit x11-xkb-utils xkb-data x11-xserver-utils xterm xclip \
+    spice-vdagent ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+COPY guest/ /guest/
+RUN /guest/prepare.sh
+
+FROM docker.io/library/debian:trixie
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    qemu-system-x86 qemu-system-modules-spice qemu-utils seabios procps socat \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=guest /out/ /guest/
+COPY run-qemu.sh /usr/local/bin/run-qemu.sh

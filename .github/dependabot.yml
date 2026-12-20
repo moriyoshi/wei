@@ -1,0 +1,13 @@
+# Keeps the actions in .github/workflows up to date. They are pinned to commit hashes (with the release in a comment);
+# Dependabot proposes a new hash and comment together, as a pull request to review.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/imbh-native"]
+    schedule:
+      interval: weekly
+  # oxlint and oxfmt (exact versions, scripts/oxc/package.json and its lock).
+  - package-ecosystem: npm
+    directory: /scripts/oxc
+    schedule:
+      interval: weekly

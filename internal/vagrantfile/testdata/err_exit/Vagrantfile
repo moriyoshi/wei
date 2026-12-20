@@ -1,0 +1,4 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "x"
+end
+abort "please set up the environment first" unless ENV["ENVIRONMENT_READY"]

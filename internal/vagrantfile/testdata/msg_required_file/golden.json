@@ -1,0 +1,13 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "KeyError",
+    "file": "$DIR/lib/helper.rb",
+    "line": 4,
+    "message": "no size xl",
+    "backtrace": [
+      "$DIR/lib/helper.rb:4",
+      "$DIR/Vagrantfile:4"
+    ]
+  }
+}

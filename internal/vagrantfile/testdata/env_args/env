@@ -1,0 +1,4 @@
+BOX=images:alpine/3.20
+GREETING=hello world
+FROM_HOST=été
+CPUS=4

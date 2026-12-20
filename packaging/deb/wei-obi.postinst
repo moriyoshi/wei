@@ -1,0 +1,38 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    # The user OBI runs as. systemd-sysusers is there: the package depends on systemd, or on one of the packages that provide it alone.
+    systemd-sysusers ${DPKG_ROOT:+--root="$DPKG_ROOT"} wei-obi.conf
+fi
+
+# Enable on install, following the dh_installsystemd conventions: a unit the administrator has disabled stays disabled when the package is upgraded.
+# The helper is enabled and started like wei-isolate.service is; it runs nothing until the daemon asks.
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] ; then
+    _unit=wei-obi.service
+    # This will only remove masks created by d-s-h on package removal.
+    deb-systemd-helper unmask "$_unit" >/dev/null || true
+
+    # was-enabled defaults to true, so new installations run enable.
+    if deb-systemd-helper --quiet was-enabled "$_unit"; then
+        deb-systemd-helper enable "$_unit" >/dev/null || true
+    else
+        # Update the statefile to add new symlinks (if any), which need to be cleaned up on purge. Also remove old symlinks.
+        deb-systemd-helper update-state "$_unit" >/dev/null || true
+    fi
+fi
+
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] ; then
+    if [ -d /run/systemd/system ]; then
+        systemctl --system daemon-reload >/dev/null || true
+        if [ -n "$2" ]; then
+            _dh_action=restart
+        else
+            _dh_action=start
+        fi
+        # A failed start must not fail the installation.
+        deb-systemd-invoke $_dh_action 'wei-obi.service' >/dev/null || true
+    fi
+fi
+
+exit 0

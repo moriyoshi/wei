@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "Errno::ENOENT",
+    "file": "$DIR/Vagrantfile",
+    "line": 2,
+    "message": "No such file or directory @ rb_sysopen - missing.yml",
+    "backtrace": [
+      "$DIR/Vagrantfile:2"
+    ]
+  }
+}

@@ -1,0 +1,777 @@
+ranges.0.stmt [1, 2, 3]
+ranges.0.meth [1, 2, 3]
+ranges.0.blk [1, 2, 3]
+ranges.0.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+ranges.0.interp "<[1, 2, 3]>"
+ranges.0.lam [1, 2, 3]
+ranges.1.stmt [1, 2]
+ranges.1.meth [1, 2]
+ranges.1.blk [1, 2]
+ranges.1.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+ranges.1.interp "<[1, 2]>"
+ranges.1.lam [1, 2]
+ranges.2.stmt [1, 2]
+ranges.2.meth [1, 2]
+ranges.2.blk [1, 2]
+ranges.2.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+ranges.2.interp "<[1, 2]>"
+ranges.2.lam [1, 2]
+ranges.3.stmt true
+ranges.3.meth true
+ranges.3.blk true
+ranges.3.arg [0, 1, 2, true, 3, true]
+ranges.3.interp "<true>"
+ranges.3.lam true
+ranges.4.stmt 6
+ranges.4.meth 6
+ranges.4.blk 6
+ranges.4.arg [0, 1, 2, 6, 3, 6]
+ranges.4.interp "<6>"
+ranges.4.lam 6
+ranges.5.stmt [1, 4, 7, 10]
+ranges.5.meth [1, 4, 7, 10]
+ranges.5.blk [1, 4, 7, 10]
+ranges.5.arg [0, 1, 2, [1, 4, 7, 10], 3, [1, 4, 7, 10]]
+ranges.5.interp "<[1, 4, 7, 10]>"
+ranges.5.lam [1, 4, 7, 10]
+ranges.6.stmt [1, 5, 9]
+ranges.6.meth [1, 5, 9]
+ranges.6.blk [1, 5, 9]
+ranges.6.arg [0, 1, 2, [1, 5, 9], 3, [1, 5, 9]]
+ranges.6.interp "<[1, 5, 9]>"
+ranges.6.lam [1, 5, 9]
+ranges.7.stmt true
+ranges.7.meth true
+ranges.7.blk true
+ranges.7.arg [0, 1, 2, true, 3, true]
+ranges.7.interp "<true>"
+ranges.7.lam true
+ranges.8.stmt ["a", "b", "c", "d", "e"]
+ranges.8.meth ["a", "b", "c", "d", "e"]
+ranges.8.blk ["a", "b", "c", "d", "e"]
+ranges.8.arg [0, 1, 2, ["a", "b", "c", "d", "e"], 3, ["a", "b", "c", "d", "e"]]
+ranges.8.interp "<[\"a\", \"b\", \"c\", \"d\", \"e\"]>"
+ranges.8.lam ["a", "b", "c", "d", "e"]
+ranges.9.stmt ["a", "c", "e"]
+ranges.9.meth ["a", "c", "e"]
+ranges.9.blk ["a", "c", "e"]
+ranges.9.arg [0, 1, 2, ["a", "c", "e"], 3, ["a", "c", "e"]]
+ranges.9.interp "<[\"a\", \"c\", \"e\"]>"
+ranges.9.lam ["a", "c", "e"]
+ranges.10.stmt [3, 2, 1]
+ranges.10.meth [3, 2, 1]
+ranges.10.blk [3, 2, 1]
+ranges.10.arg [0, 1, 2, [3, 2, 1], 3, [3, 2, 1]]
+ranges.10.interp "<[3, 2, 1]>"
+ranges.10.lam [3, 2, 1]
+ranges.11.stmt [[1, 2], [3]]
+ranges.11.meth [[1, 2], [3]]
+ranges.11.blk [[1, 2], [3]]
+ranges.11.arg [0, 1, 2, [[1, 2], [3]], 3, [[1, 2], [3]]]
+ranges.11.interp "<[[1, 2], [3]]>"
+ranges.11.lam [[1, 2], [3]]
+ranges.12.stmt []
+ranges.12.meth []
+ranges.12.blk []
+ranges.12.arg [0, 1, 2, [], 3, []]
+ranges.12.interp "<[]>"
+ranges.12.lam []
+ranges.13.stmt true
+ranges.13.meth true
+ranges.13.blk true
+ranges.13.arg [0, 1, 2, true, 3, true]
+ranges.13.interp "<true>"
+ranges.13.lam true
+ranges.14.stmt true
+ranges.14.meth true
+ranges.14.blk true
+ranges.14.arg [0, 1, 2, true, 3, true]
+ranges.14.interp "<true>"
+ranges.14.lam true
+ranges.15.stmt [1, 4, 7, 10]
+ranges.15.meth [1, 4, 7, 10]
+ranges.15.blk [1, 4, 7, 10]
+ranges.15.arg [0, 1, 2, [1, 4, 7, 10], 3, [1, 4, 7, 10]]
+ranges.15.interp "<[1, 4, 7, 10]>"
+ranges.15.lam [1, 4, 7, 10]
+ranges.16.stmt [1, 3]
+ranges.16.meth [1, 3]
+ranges.16.blk [1, 3]
+ranges.16.arg [0, 1, 2, [1, 3], 3, [1, 3]]
+ranges.16.interp "<[1, 3]>"
+ranges.16.lam [1, 3]
+ranges.17.stmt 2
+ranges.17.meth 2
+ranges.17.blk 2
+ranges.17.arg [0, 1, 2, 2, 3, 2]
+ranges.17.interp "<2>"
+ranges.17.lam 2
+ranges.18.stmt [1, 2, 3]
+ranges.18.meth [1, 2, 3]
+ranges.18.blk [1, 2, 3]
+ranges.18.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+ranges.18.interp "<[1, 2, 3]>"
+ranges.18.lam [1, 2, 3]
+ranges.19.stmt [2, 4, 6]
+ranges.19.meth [2, 4, 6]
+ranges.19.blk [2, 4, 6]
+ranges.19.arg [0, 1, 2, [2, 4, 6], 3, [2, 4, 6]]
+ranges.19.interp "<[2, 4, 6]>"
+ranges.19.lam [2, 4, 6]
+ranges.20.stmt [1, 2]
+ranges.20.meth [1, 2]
+ranges.20.blk [1, 2]
+ranges.20.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+ranges.20.interp "<[1, 2]>"
+ranges.20.lam [1, 2]
+ranges.21.stmt true
+ranges.21.meth true
+ranges.21.blk true
+ranges.21.arg [0, 1, 2, true, 3, true]
+ranges.21.interp "<true>"
+ranges.21.lam true
+ranges.22.stmt true
+ranges.22.meth true
+ranges.22.blk true
+ranges.22.arg [0, 1, 2, true, 3, true]
+ranges.22.interp "<true>"
+ranges.22.lam true
+ranges.23.stmt "1..3"
+ranges.23.meth "1..3"
+ranges.23.blk "1..3"
+ranges.23.arg [0, 1, 2, "1..3", 3, "1..3"]
+ranges.23.interp "<1..3>"
+ranges.23.lam "1..3"
+ranges.24.stmt "1...3"
+ranges.24.meth "1...3"
+ranges.24.blk "1...3"
+ranges.24.arg [0, 1, 2, "1...3", 3, "1...3"]
+ranges.24.interp "<1...3>"
+ranges.24.lam "1...3"
+ranges.25.stmt "nil..nil"
+ranges.25.meth "nil..nil"
+ranges.25.blk "nil..nil"
+ranges.25.arg [0, 1, 2, "nil..nil", 3, "nil..nil"]
+ranges.25.interp "<nil..nil>"
+ranges.25.lam "nil..nil"
+ranges.26.stmt "1.."
+ranges.26.meth "1.."
+ranges.26.blk "1.."
+ranges.26.arg [0, 1, 2, "1..", 3, "1.."]
+ranges.26.interp "<1..>"
+ranges.26.lam "1.."
+ranges.27.stmt 1
+ranges.27.meth 1
+ranges.27.blk 1
+ranges.27.arg [0, 1, 2, 1, 3, 1]
+ranges.27.interp "<1>"
+ranges.27.lam 1
+ranges.28.stmt [0, 1, 2, 3]
+ranges.28.meth [0, 1, 2, 3]
+ranges.28.blk [0, 1, 2, 3]
+ranges.28.arg [0, 1, 2, [0, 1, 2, 3], 3, [0, 1, 2, 3]]
+ranges.28.interp "<[0, 1, 2, 3]>"
+ranges.28.lam [0, 1, 2, 3]
+ranges.29.stmt [[1, 4], [2, 5], [3, 6]]
+ranges.29.meth [[1, 4], [2, 5], [3, 6]]
+ranges.29.blk [[1, 4], [2, 5], [3, 6]]
+ranges.29.arg [0, 1, 2, [[1, 4], [2, 5], [3, 6]], 3, [[1, 4], [2, 5], [3, 6]]]
+ranges.29.interp "<[[1, 4], [2, 5], [3, 6]]>"
+ranges.29.lam [[1, 4], [2, 5], [3, 6]]
+ranges.35.stmt [2, 3]
+ranges.35.meth [2, 3]
+ranges.35.blk [2, 3]
+ranges.35.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+ranges.35.interp "<[2, 3]>"
+ranges.35.lam [2, 3]
+ranges.36.stmt [2, 3]
+ranges.36.meth [2, 3]
+ranges.36.blk [2, 3]
+ranges.36.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+ranges.36.interp "<[2, 3]>"
+ranges.36.lam [2, 3]
+ranges.37.stmt [1, 2]
+ranges.37.meth [1, 2]
+ranges.37.blk [1, 2]
+ranges.37.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+ranges.37.interp "<[1, 2]>"
+ranges.37.lam [1, 2]
+ranges.38.stmt [3, 4]
+ranges.38.meth [3, 4]
+ranges.38.blk [3, 4]
+ranges.38.arg [0, 1, 2, [3, 4], 3, [3, 4]]
+ranges.38.interp "<[3, 4]>"
+ranges.38.lam [3, 4]
+ranges.39.stmt [2, 3]
+ranges.39.meth [2, 3]
+ranges.39.blk [2, 3]
+ranges.39.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+ranges.39.interp "<[2, 3]>"
+ranges.39.lam [2, 3]
+ranges.40.stmt []
+ranges.40.meth []
+ranges.40.blk []
+ranges.40.arg [0, 1, 2, [], 3, []]
+ranges.40.interp "<[]>"
+ranges.40.lam []
+ranges.41.stmt nil
+ranges.41.meth nil
+ranges.41.blk nil
+ranges.41.arg [0, 1, 2, nil, 3, nil]
+ranges.41.interp "<>"
+ranges.41.lam nil
+ranges.42.stmt []
+ranges.42.meth []
+ranges.42.blk []
+ranges.42.arg [0, 1, 2, [], 3, []]
+ranges.42.interp "<[]>"
+ranges.42.lam []
+ranges.43.stmt [1, 3, nil]
+ranges.43.meth [1, 3, nil]
+ranges.43.blk [1, 3, nil]
+ranges.43.arg [0, 1, 2, [1, 3, nil], 3, [1, 3, nil]]
+ranges.43.interp "<[1, 3, nil]>"
+ranges.43.lam [1, 3, nil]
+ranges.46.stmt "nil"
+ranges.47.stmt :f
+ranges.48.stmt String
+ranges.49.stmt 1410
+ranges.50.stmt String
+ranges.51.stmt "UTF-8"
+ranges.51.meth "UTF-8"
+ranges.51.blk "UTF-8"
+ranges.51.arg [0, 1, 2, "UTF-8", 3, "UTF-8"]
+ranges.51.interp "<UTF-8>"
+ranges.51.lam "UTF-8"
+ranges.52.stmt 2
+ranges.52.meth 2
+ranges.52.blk 2
+ranges.52.arg [0, 1, 2, 2, 3, 2]
+ranges.52.interp "<2>"
+ranges.52.lam 2
+ranges.53.stmt 3
+ranges.53.meth 3
+ranges.53.blk 3
+ranges.53.arg [0, 1, 2, 3, 3, 3]
+ranges.53.interp "<3>"
+ranges.53.lam 3
+ranges.54.stmt 3
+ranges.54.meth 3
+ranges.54.blk 3
+ranges.54.arg [0, 1, 2, 3, 3, 3]
+ranges.54.interp "<3>"
+ranges.54.lam 3
+ranges.55.stmt true
+ranges.55.meth true
+ranges.55.blk true
+ranges.55.arg [0, 1, 2, true, 3, true]
+ranges.55.interp "<true>"
+ranges.55.lam true
+ranges.56.stmt [3, 1]
+ranges.56.meth [3, 1]
+ranges.56.blk [3, 1]
+ranges.56.arg [0, 1, 2, [3, 1], 3, [3, 1]]
+ranges.56.interp "<[3, 1]>"
+ranges.56.lam [3, 1]
+ranges.57.stmt [-4, 1]
+ranges.57.meth [-4, 1]
+ranges.57.blk [-4, 1]
+ranges.57.arg [0, 1, 2, [-4, 1], 3, [-4, 1]]
+ranges.57.interp "<[-4, 1]>"
+ranges.57.lam [-4, 1]
+ranges.58.stmt 3.5
+ranges.58.meth 3.5
+ranges.58.blk 3.5
+ranges.58.arg [0, 1, 2, 3.5, 3, 3.5]
+ranges.58.interp "<3.5>"
+ranges.58.lam 3.5
+ranges.59.stmt (1/2)
+ranges.59.meth (1/2)
+ranges.59.blk (1/2)
+ranges.59.arg [0, 1, 2, (1/2), 3, (1/2)]
+ranges.59.interp "<1/2>"
+ranges.59.lam (1/2)
+ranges.60.stmt 1.4142135623730951
+ranges.60.meth 1.4142135623730951
+ranges.60.blk 1.4142135623730951
+ranges.60.arg [0, 1, 2, 1.4142135623730951, 3, 1.4142135623730951]
+ranges.60.interp "<1.4142135623730951>"
+ranges.60.lam 1.4142135623730951
+ranges.61.stmt 6
+ranges.61.meth 6
+ranges.61.blk 6
+ranges.61.arg [0, 1, 2, 6, 3, 6]
+ranges.61.interp "<6>"
+ranges.61.lam 6
+ranges.62.stmt 5
+ranges.62.meth 5
+ranges.62.blk 5
+ranges.62.arg [0, 1, 2, 5, 3, 5]
+ranges.62.interp "<5>"
+ranges.62.lam 5
+ranges.63.stmt 4
+ranges.63.meth 4
+ranges.63.blk 4
+ranges.63.arg [0, 1, 2, 4, 3, 4]
+ranges.63.interp "<4>"
+ranges.63.lam 4
+ranges.64.stmt "11111111"
+ranges.64.meth "11111111"
+ranges.64.blk "11111111"
+ranges.64.arg [0, 1, 2, "11111111", 3, "11111111"]
+ranges.64.interp "<11111111>"
+ranges.64.lam "11111111"
+ranges.65.stmt [5, 5, 2]
+ranges.65.meth [5, 5, 2]
+ranges.65.blk [5, 5, 2]
+ranges.65.arg [0, 1, 2, [5, 5, 2], 3, [5, 5, 2]]
+ranges.65.interp "<[5, 5, 2]>"
+ranges.65.lam [5, 5, 2]
+ranges.66.stmt 2
+ranges.66.meth 2
+ranges.66.blk 2
+ranges.66.arg [0, 1, 2, 2, 3, 2]
+ranges.66.interp "<2>"
+ranges.66.lam 2
+ranges.67.stmt 20
+ranges.67.meth 20
+ranges.67.blk 20
+ranges.67.arg [0, 1, 2, 20, 3, 20]
+ranges.67.interp "<20>"
+ranges.67.lam 20
+ranges.68.stmt false
+ranges.68.meth false
+ranges.68.blk false
+ranges.68.arg [0, 1, 2, false, 3, false]
+ranges.68.interp "<false>"
+ranges.68.lam false
+ranges.69.stmt true
+ranges.69.meth true
+ranges.69.blk true
+ranges.69.arg [0, 1, 2, true, 3, true]
+ranges.69.interp "<true>"
+ranges.69.lam true
+ranges.70.stmt "1000"
+ranges.70.meth "1000"
+ranges.70.blk "1000"
+ranges.70.arg [0, 1, 2, "1000", 3, "1000"]
+ranges.70.interp "<1000>"
+ranges.70.lam "1000"
+ranges.71.stmt 5
+ranges.71.meth 5
+ranges.71.blk 5
+ranges.71.arg [0, 1, 2, 5, 3, 5]
+ranges.71.interp "<5>"
+ranges.71.lam 5
+ranges.72.stmt 15
+ranges.72.meth 15
+ranges.72.blk 15
+ranges.72.arg [0, 1, 2, 15, 3, 15]
+ranges.72.interp "<15>"
+ranges.72.lam 15
+ranges.73.stmt 255
+ranges.73.meth 255
+ranges.73.blk 255
+ranges.73.arg [0, 1, 2, 255, 3, 255]
+ranges.73.interp "<255>"
+ranges.73.lam 255
+ranges.74.stmt 1000.0
+ranges.74.meth 1000.0
+ranges.74.blk 1000.0
+ranges.74.arg [0, 1, 2, 1000.0, 3, 1000.0]
+ranges.74.interp "<1000.0>"
+ranges.74.lam 1000.0
+ranges.75.stmt 0.0015
+ranges.75.meth 0.0015
+ranges.75.blk 0.0015
+ranges.75.arg [0, 1, 2, 0.0015, 3, 0.0015]
+ranges.75.interp "<0.0015>"
+ranges.75.lam 0.0015
+ranges.76.stmt (12/1)
+ranges.76.meth (12/1)
+ranges.76.blk (12/1)
+ranges.76.arg [0, 1, 2, (12/1), 3, (12/1)]
+ranges.76.interp "<12/1>"
+ranges.76.lam (12/1)
+ranges.77.stmt (0+3i)
+ranges.77.meth (0+3i)
+ranges.77.blk (0+3i)
+ranges.77.arg [0, 1, 2, (0+3i), 3, (0+3i)]
+ranges.77.interp "<0+3i>"
+ranges.77.lam (0+3i)
+ranges.78.stmt 0.3333333333333333
+ranges.78.meth 0.3333333333333333
+ranges.78.blk 0.3333333333333333
+ranges.78.arg [0, 1, 2, 0.3333333333333333, 3, 0.3333333333333333]
+ranges.78.interp "<0.3333333333333333>"
+ranges.78.lam 0.3333333333333333
+ranges.79.stmt 0
+ranges.79.meth 0
+ranges.79.blk 0
+ranges.79.arg [0, 1, 2, 0, 3, 0]
+ranges.79.interp "<0>"
+ranges.79.lam 0
+ranges.80.stmt -1
+ranges.80.meth -1
+ranges.80.blk -1
+ranges.80.arg [0, 1, 2, -1, 3, -1]
+ranges.80.interp "<-1>"
+ranges.80.lam -1
+ranges.81.stmt 2
+ranges.81.meth 2
+ranges.81.blk 2
+ranges.81.arg [0, 1, 2, 2, 3, 2]
+ranges.81.interp "<2>"
+ranges.81.lam 2
+ranges.82.stmt "1.0"
+ranges.82.meth "1.0"
+ranges.82.blk "1.0"
+ranges.82.arg [0, 1, 2, "1.0", 3, "1.0"]
+ranges.82.interp "<1.0>"
+ranges.82.lam "1.0"
+ranges.83.stmt "100.0"
+ranges.83.meth "100.0"
+ranges.83.blk "100.0"
+ranges.83.arg [0, 1, 2, "100.0", 3, "100.0"]
+ranges.83.interp "<100.0>"
+ranges.83.lam "100.0"
+ranges.84.stmt "1.0e+20"
+ranges.84.meth "1.0e+20"
+ranges.84.blk "1.0e+20"
+ranges.84.arg [0, 1, 2, "1.0e+20", 3, "1.0e+20"]
+ranges.84.interp "<1.0e+20>"
+ranges.84.lam "1.0e+20"
+ranges.85.stmt "1.0e-05"
+ranges.85.meth "1.0e-05"
+ranges.85.blk "1.0e-05"
+ranges.85.arg [0, 1, 2, "1.0e-05", 3, "1.0e-05"]
+ranges.85.interp "<1.0e-05>"
+ranges.85.lam "1.0e-05"
+ranges.86.stmt "123456789012345678"
+ranges.86.meth "123456789012345678"
+ranges.86.blk "123456789012345678"
+ranges.86.arg [0, 1, 2, "123456789012345678", 3, "123456789012345678"]
+ranges.86.interp "<123456789012345678>"
+ranges.86.lam "123456789012345678"
+ranges.87.stmt 100000000000000000000
+ranges.87.meth 100000000000000000000
+ranges.87.blk 100000000000000000000
+ranges.87.arg [0, 1, 2, 100000000000000000000, 3, 100000000000000000000]
+ranges.87.interp "<100000000000000000000>"
+ranges.87.lam 100000000000000000000
+ranges.88.stmt 1267650600228229401496703205376
+ranges.88.meth 1267650600228229401496703205376
+ranges.88.blk 1267650600228229401496703205376
+ranges.88.arg [0, 1, 2, 1267650600228229401496703205376, 3, 1267650600228229401496703205376]
+ranges.88.interp "<1267650600228229401496703205376>"
+ranges.88.lam 1267650600228229401496703205376
+ranges.89.stmt Integer
+ranges.90.stmt 1.2345678901234567
+ranges.90.meth 1.2345678901234567
+ranges.90.blk 1.2345678901234567
+ranges.90.arg [0, 1, 2, 1.2345678901234567, 3, 1.2345678901234567]
+ranges.90.interp "<1.2345678901234567>"
+ranges.90.lam 1.2345678901234567
+ranges.91.stmt 0.30000000000000004
+ranges.91.meth 0.30000000000000004
+ranges.91.blk 0.30000000000000004
+ranges.91.arg [0, 1, 2, 0.30000000000000004, 3, 0.30000000000000004]
+ranges.91.interp "<0.30000000000000004>"
+ranges.91.lam 0.30000000000000004
+ranges.92.stmt 3.1
+ranges.92.meth 3.1
+ranges.92.blk 3.1
+ranges.92.arg [0, 1, 2, 3.1, 3, 3.1]
+ranges.92.interp "<3.1>"
+ranges.92.lam 3.1
+ranges.93.stmt 3.2
+ranges.93.meth 3.2
+ranges.93.blk 3.2
+ranges.93.arg [0, 1, 2, 3.2, 3, 3.2]
+ranges.93.interp "<3.2>"
+ranges.93.lam 3.2
+ranges.94.stmt 3
+ranges.94.meth 3
+ranges.94.blk 3
+ranges.94.arg [0, 1, 2, 3, 3, 3]
+ranges.94.interp "<3>"
+ranges.94.lam 3
+ranges.95.stmt 4
+ranges.95.meth 4
+ranges.95.blk 4
+ranges.95.arg [0, 1, 2, 4, 3, 4]
+ranges.95.interp "<4>"
+ranges.95.lam 4
+ranges.96.stmt -3
+ranges.96.meth -3
+ranges.96.blk -3
+ranges.96.arg [0, 1, 2, -3, 3, -3]
+ranges.96.interp "<-3>"
+ranges.96.lam -3
+ranges.97.stmt 2
+ranges.97.meth 2
+ranges.97.blk 2
+ranges.97.arg [0, 1, 2, 2, 3, 2]
+ranges.97.interp "<2>"
+ranges.97.lam 2
+ranges.98.stmt 1200
+ranges.98.meth 1200
+ranges.98.blk 1200
+ranges.98.arg [0, 1, 2, 1200, 3, 1200]
+ranges.98.interp "<1200>"
+ranges.98.lam 1200
+ranges.99.stmt 1200
+ranges.99.meth 1200
+ranges.99.blk 1200
+ranges.99.arg [0, 1, 2, 1200, 3, 1200]
+ranges.99.interp "<1200>"
+ranges.99.lam 1200
+ranges.100.stmt 3
+ranges.100.meth 3
+ranges.100.blk 3
+ranges.100.arg [0, 1, 2, 3, 3, 3]
+ranges.100.interp "<3>"
+ranges.100.lam 3
+ranges.101.stmt 4
+ranges.101.meth 4
+ranges.101.blk 4
+ranges.101.arg [0, 1, 2, 4, 3, 4]
+ranges.101.interp "<4>"
+ranges.101.lam 4
+ranges.102.stmt -3
+ranges.102.meth -3
+ranges.102.blk -3
+ranges.102.arg [0, 1, 2, -3, 3, -3]
+ranges.102.interp "<-3>"
+ranges.102.lam -3
+ranges.103.stmt 3.14
+ranges.103.meth 3.14
+ranges.103.blk 3.14
+ranges.103.arg [0, 1, 2, 3.14, 3, 3.14]
+ranges.103.interp "<3.14>"
+ranges.103.lam 3.14
+ranges.104.stmt true
+ranges.104.meth true
+ranges.104.blk true
+ranges.104.arg [0, 1, 2, true, 3, true]
+ranges.104.interp "<true>"
+ranges.104.lam true
+ranges.105.stmt "NaN"
+ranges.105.meth "NaN"
+ranges.105.blk "NaN"
+ranges.105.arg [0, 1, 2, "NaN", 3, "NaN"]
+ranges.105.interp "<NaN>"
+ranges.105.lam "NaN"
+ranges.106.stmt "Infinity"
+ranges.106.meth "Infinity"
+ranges.106.blk "Infinity"
+ranges.106.arg [0, 1, 2, "Infinity", 3, "Infinity"]
+ranges.106.interp "<Infinity>"
+ranges.106.lam "Infinity"
+ranges.107.stmt false
+ranges.107.meth false
+ranges.107.blk false
+ranges.107.arg [0, 1, 2, false, 3, false]
+ranges.107.interp "<false>"
+ranges.107.lam false
+ranges.108.stmt true
+ranges.108.meth true
+ranges.108.blk true
+ranges.108.arg [0, 1, 2, true, 3, true]
+ranges.108.interp "<true>"
+ranges.108.lam true
+ranges.109.stmt true
+ranges.109.meth true
+ranges.109.blk true
+ranges.109.arg [0, 1, 2, true, 3, true]
+ranges.109.interp "<true>"
+ranges.109.lam true
+ranges.110.stmt true
+ranges.110.meth true
+ranges.110.blk true
+ranges.110.arg [0, 1, 2, true, 3, true]
+ranges.110.interp "<true>"
+ranges.110.lam true
+ranges.111.stmt 4
+ranges.111.meth 4
+ranges.111.blk 4
+ranges.111.arg [0, 1, 2, 4, 3, 4]
+ranges.111.interp "<4>"
+ranges.111.lam 4
+ranges.112.stmt 4.0
+ranges.112.meth 4.0
+ranges.112.blk 4.0
+ranges.112.arg [0, 1, 2, 4.0, 3, 4.0]
+ranges.112.interp "<4.0>"
+ranges.112.lam 4.0
+ranges.113.stmt 5.0
+ranges.113.meth 5.0
+ranges.113.blk 5.0
+ranges.113.arg [0, 1, 2, 5.0, 3, 5.0]
+ranges.113.interp "<5.0>"
+ranges.113.lam 5.0
+ranges.114.stmt 3.14159
+ranges.114.meth 3.14159
+ranges.114.blk 3.14159
+ranges.114.arg [0, 1, 2, 3.14159, 3, 3.14159]
+ranges.114.interp "<3.14159>"
+ranges.114.lam 3.14159
+ranges.115.stmt Float
+ranges.116.stmt Integer
+ranges.117.stmt Integer
+ranges.118.stmt [1, 3]
+ranges.118.meth [1, 3]
+ranges.118.blk [1, 3]
+ranges.118.arg [0, 1, 2, [1, 3], 3, [1, 3]]
+ranges.118.interp "<[1, 3]>"
+ranges.118.lam [1, 3]
+ranges.119.stmt 31
+ranges.119.meth 31
+ranges.119.blk 31
+ranges.119.arg [0, 1, 2, 31, 3, 31]
+ranges.119.interp "<31>"
+ranges.119.lam 31
+ranges.120.stmt 255
+ranges.120.meth 255
+ranges.120.blk 255
+ranges.120.arg [0, 1, 2, 255, 3, 255]
+ranges.120.interp "<255>"
+ranges.120.lam 255
+ranges.121.stmt 10
+ranges.121.meth 10
+ranges.121.blk 10
+ranges.121.arg [0, 1, 2, 10, 3, 10]
+ranges.121.interp "<10>"
+ranges.121.lam 10
+ranges.122.stmt 1.5
+ranges.122.meth 1.5
+ranges.122.blk 1.5
+ranges.122.arg [0, 1, 2, 1.5, 3, 1.5]
+ranges.122.interp "<1.5>"
+ranges.122.lam 1.5
+ranges.123.stmt (1/2)
+ranges.123.meth (1/2)
+ranges.123.blk (1/2)
+ranges.123.arg [0, 1, 2, (1/2), 3, (1/2)]
+ranges.123.interp "<1/2>"
+ranges.123.lam (1/2)
+ranges.124.stmt (-2+1i)
+ranges.124.meth (-2+1i)
+ranges.124.blk (-2+1i)
+ranges.124.arg [0, 1, 2, (-2+1i), 3, (-2+1i)]
+ranges.124.interp "<-2+1i>"
+ranges.124.lam (-2+1i)
+ranges.126.stmt (1/2)
+ranges.126.meth (1/2)
+ranges.126.blk (1/2)
+ranges.126.arg [0, 1, 2, (1/2), 3, (1/2)]
+ranges.126.interp "<1/2>"
+ranges.126.lam (1/2)
+ranges.127.stmt (3+0i)
+ranges.127.meth (3+0i)
+ranges.127.blk (3+0i)
+ranges.127.arg [0, 1, 2, (3+0i), 3, (3+0i)]
+ranges.127.interp "<3+0i>"
+ranges.127.lam (3+0i)
+ranges.128.stmt 8
+ranges.128.meth 8
+ranges.128.blk 8
+ranges.128.arg [0, 1, 2, 8, 3, 8]
+ranges.128.interp "<8>"
+ranges.128.lam 8
+ranges.129.stmt 1
+ranges.129.meth 1
+ranges.129.blk 1
+ranges.129.arg [0, 1, 2, 1, 3, 1]
+ranges.129.interp "<1>"
+ranges.129.lam 1
+ranges.130.stmt 1
+ranges.130.meth 1
+ranges.130.blk 1
+ranges.130.arg [0, 1, 2, 1, 3, 1]
+ranges.130.interp "<1>"
+ranges.130.lam 1
+ranges.131.stmt 0
+ranges.131.meth 0
+ranges.131.blk 0
+ranges.131.arg [0, 1, 2, 0, 3, 0]
+ranges.131.interp "<0>"
+ranges.131.lam 0
+ranges.132.stmt -6
+ranges.132.meth -6
+ranges.132.blk -6
+ranges.132.arg [0, 1, 2, -6, 3, -6]
+ranges.132.interp "<-6>"
+ranges.132.lam -6
+ranges.133.stmt 1
+ranges.133.meth 1
+ranges.133.blk 1
+ranges.133.arg [0, 1, 2, 1, 3, 1]
+ranges.133.interp "<1>"
+ranges.133.lam 1
+ranges.134.stmt 7
+ranges.134.meth 7
+ranges.134.blk 7
+ranges.134.arg [0, 1, 2, 7, 3, 7]
+ranges.134.interp "<7>"
+ranges.134.lam 7
+ranges.135.stmt 6
+ranges.135.meth 6
+ranges.135.blk 6
+ranges.135.arg [0, 1, 2, 6, 3, 6]
+ranges.135.interp "<6>"
+ranges.135.lam 6
+ranges.136.stmt 1180591620717411303424
+ranges.136.meth 1180591620717411303424
+ranges.136.blk 1180591620717411303424
+ranges.136.arg [0, 1, 2, 1180591620717411303424, 3, 1180591620717411303424]
+ranges.136.interp "<1180591620717411303424>"
+ranges.136.lam 1180591620717411303424
+ranges.137.stmt -1
+ranges.137.meth -1
+ranges.137.blk -1
+ranges.137.arg [0, 1, 2, -1, 3, -1]
+ranges.137.interp "<-1>"
+ranges.137.lam -1
+ranges.138.stmt 5
+ranges.138.meth 5
+ranges.138.blk 5
+ranges.138.arg [0, 1, 2, 5, 3, 5]
+ranges.138.interp "<5>"
+ranges.138.lam 5
+ranges.139.stmt 5
+ranges.139.meth 5
+ranges.139.blk 5
+ranges.139.arg [0, 1, 2, 5, 3, 5]
+ranges.139.interp "<5>"
+ranges.139.lam 5
+ranges.140.stmt -5
+ranges.140.meth -5
+ranges.140.blk -5
+ranges.140.arg [0, 1, 2, -5, 3, -5]
+ranges.140.interp "<-5>"
+ranges.140.lam -5
+ranges.141.stmt 1000000000000000019884624838656
+ranges.141.meth 1000000000000000019884624838656
+ranges.141.blk 1000000000000000019884624838656
+ranges.141.arg [0, 1, 2, 1000000000000000019884624838656, 3, 1000000000000000019884624838656]
+ranges.141.interp "<1000000000000000019884624838656>"
+ranges.141.lam 1000000000000000019884624838656
+ranges.142.stmt [2, 2.34]
+ranges.142.meth [2, 2.34]
+ranges.142.blk [2, 2.34]
+ranges.142.arg [0, 1, 2, [2, 2.34], 3, [2, 2.34]]
+ranges.142.interp "<[2, 2.34]>"
+ranges.142.lam [2, 2.34]
+ranges.143.stmt 1
+ranges.143.meth 1
+ranges.143.blk 1
+ranges.143.arg [0, 1, 2, 1, 3, 1]
+ranges.143.interp "<1>"
+ranges.143.lam 1
+ranges.144.stmt -1
+ranges.144.meth -1
+ranges.144.blk -1
+ranges.144.arg [0, 1, 2, -1, 3, -1]
+ranges.144.interp "<-1>"
+ranges.144.lam -1

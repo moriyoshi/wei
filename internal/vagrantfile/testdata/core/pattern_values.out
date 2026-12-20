@@ -1,0 +1,91 @@
+v0 :zero
+v1 :small
+v2 :small
+v3 :digit
+v4 :digit
+v5 :big
+v6 :negative
+v7 :float
+v8 :empty_string
+v9 [:string, 2]
+v10 :ab
+v11 :symbol
+v12 :nil
+v13 :true
+v14 :false
+v15 :enumerable
+v16 :obj
+[:string, 3]
+:enumerable
+:enumerable
+[:le0, :le0, :ge1, :ge1, :first_half, :second_half]
+!! NoMatchingPatternError
+!! NoMatchingPatternError
+:int
+6
+nil
+:second
+2
+:k
+:x
+:top
+:same
+!! NoMatchingPatternError
+:double
+!! NoMatchingPatternError
+:ivar
+:gvar
+!! NoMatchingPatternError
+1
+!! NoMatchingPatternError
+:ok
+[nil]
+[false]
+:any
+:two
+:dup
+:has1
+:has1
+:no
+6
+[1, 2, [2, 3]]
+5
+:big
+:small
+:not_big
+:y
+:asc
+:desc
+1
+true
+false
+true
+true
+false
+[true, 5]
+true
+true
+:yes
+:yes
+true
+true
+[true, false]
+:y
+"true"
+"int"
+[1, 20, 3]
+24
+[:ten, :twenty]
+[true, false]
+[1, 20, 3]
+[1, true, 3, false]
+[2]
+[1, 2, 30]
+[:low, :low, :high]
+!! NoMatchingPatternError
+!! NoMatchingPatternError
+!! NoMatchingPatternError
+nil
+[1, 2]
+1
+nil

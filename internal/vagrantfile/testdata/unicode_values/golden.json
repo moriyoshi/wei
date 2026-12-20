@@ -1,0 +1,49 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "häst",
+        "post_up_message": "Grüße, 日本語 😀 \"quoted\" \\ back\tslash",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo 'ünïcödé'"
+            },
+            "line": 5
+          },
+          {
+            "type": "shell",
+            "options": {
+              "env": {
+                "arr": [
+                  1,
+                  "2",
+                  "three"
+                ],
+                "f": 1.5,
+                "n": null,
+                "sym": "value",
+                "É": "è"
+              },
+              "inline": "echo unicode_values"
+            },
+            "line": 6
+          }
+        ]
+      }
+    ]
+  }
+}

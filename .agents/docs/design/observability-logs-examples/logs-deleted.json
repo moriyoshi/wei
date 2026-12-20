@@ -1,0 +1,9 @@
+{
+  "type": "sync",
+  "status": "Success",
+  "status_code": 200,
+  "metadata": {
+    "records": 312,
+    "bytes": 48211
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["vite/client", "node"] },
+  "include": ["src", "tests", "e2e", "e2e-daemon", "e2e-screen", "e2e-screen-qemu", "vitest.config.ts", "vite.screen.config.ts", "playwright.config.ts", "playwright.daemon.config.ts", "playwright.screen.config.ts", "playwright.qemu.config.ts"],
+  "exclude": []
+}

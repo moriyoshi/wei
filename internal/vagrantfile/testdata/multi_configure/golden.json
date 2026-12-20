@@ -1,0 +1,46 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "app",
+        "line": 5,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "app-1",
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 3000,
+            "host": 3000,
+            "line": 13
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      },
+      {
+        "name": "other",
+        "line": 15,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "second",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ]
+  }
+}

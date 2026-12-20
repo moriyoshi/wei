@@ -1,0 +1,395 @@
+ensure.0.stmt [1, 2]
+ensure.0.meth [1, 2]
+ensure.0.blk [1, 2]
+ensure.0.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+ensure.0.interp "<[1, 2]>"
+ensure.0.lam [1, 2]
+ensure.1.stmt [1, 2, 3]
+ensure.1.meth [1, 2, 3]
+ensure.1.blk [1, 2, 3]
+ensure.1.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+ensure.1.interp "<[1, 2, 3]>"
+ensure.1.lam [1, 2, 3]
+ensure.2.stmt [1, "a"]
+ensure.2.meth [1, "a"]
+ensure.2.blk [1, "a"]
+ensure.2.arg [0, 1, 2, [1, "a"], 3, [1, "a"]]
+ensure.2.interp "<[1, \"a\"]>"
+ensure.2.lam [1, "a"]
+ensure.3.stmt 3
+ensure.3.meth 3
+ensure.3.blk 3
+ensure.3.arg [0, 1, 2, 3, 3, 3]
+ensure.3.interp "<3>"
+ensure.3.lam 3
+ensure.4.stmt [1, 2, 3, :e]
+ensure.4.meth [1, 2, 3, :e]
+ensure.4.blk [1, 2, 3, :e]
+ensure.4.arg [0, 1, 2, [1, 2, 3, :e], 3, [1, 2, 3, :e]]
+ensure.4.interp "<[1, 2, 3, :e]>"
+ensure.4.lam [1, 2, 3, :e]
+e
+ensure.5.stmt 1
+e
+ensure.5.blk 1
+e
+ensure.5.interp "<1>"
+e
+ensure.6.stmt 5
+e
+ensure.6.blk 5
+e
+ensure.6.interp "<5>"
+e
+ensure.7.stmt 1
+e
+ensure.7.blk 1
+e
+ensure.7.interp "<1>"
+ensure.8.stmt 2
+ensure.8.blk 2
+ensure.8.interp "<2>"
+ensure.9.stmt 2
+ensure.9.blk 2
+ensure.9.interp "<2>"
+z
+ensure.10.stmt 1
+z
+ensure.10.blk 1
+z
+ensure.10.interp "<1>"
+ensure.11.stmt 3
+ensure.11.meth 3
+ensure.11.blk 3
+ensure.11.arg [0, 1, 2, 3, 3, 3]
+ensure.11.interp "<3>"
+ensure.11.lam 3
+ensure.12.stmt 2
+ensure.12.meth 2
+ensure.12.blk 2
+ensure.12.arg [0, 1, 2, 2, 3, 2]
+ensure.12.interp "<2>"
+ensure.12.lam 2
+ensure.13.stmt 20
+ensure.13.meth 20
+ensure.13.blk 20
+ensure.13.arg [0, 1, 2, 20, 3, 20]
+ensure.13.interp "<20>"
+ensure.13.lam 20
+ensure.14.stmt [1, 0, 3]
+ensure.14.meth [1, 0, 3]
+ensure.14.blk [1, 0, 3]
+ensure.14.arg [0, 1, 2, [1, 0, 3], 3, [1, 0, 3]]
+ensure.14.interp "<[1, 0, 3]>"
+ensure.14.lam [1, 0, 3]
+ensure.15.stmt [1, 2, 3]
+ensure.15.meth [1, 2, 3]
+ensure.15.blk [1, 2, 3]
+ensure.15.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+ensure.15.interp "<[1, 2, 3]>"
+ensure.15.lam [1, 2, 3]
+ensure.16.stmt 5
+ensure.16.meth 5
+ensure.16.blk 5
+ensure.16.arg [0, 1, 2, 5, 3, 5]
+ensure.16.interp "<5>"
+ensure.16.lam 5
+ensure.17.stmt nil
+ensure.17.meth nil
+ensure.17.blk nil
+ensure.17.arg [0, 1, 2, nil, 3, nil]
+ensure.17.interp "<>"
+ensure.17.lam nil
+ensure.18.stmt nil
+ensure.18.meth nil
+ensure.18.blk nil
+ensure.18.arg [0, 1, 2, nil, 3, nil]
+ensure.18.interp "<>"
+ensure.18.lam nil
+ensure.19.stmt [nil, 3]
+ensure.19.meth [nil, 3]
+ensure.19.blk [nil, 3]
+ensure.19.arg [0, 1, 2, [nil, 3], 3, [nil, 3]]
+ensure.19.interp "<[nil, 3]>"
+ensure.19.lam [nil, 3]
+ensure.20.stmt 4
+ensure.20.meth 4
+ensure.20.blk 4
+ensure.20.arg [0, 1, 2, 4, 3, 4]
+ensure.20.interp "<4>"
+ensure.20.lam 4
+ensure.21.stmt [2, 1]
+ensure.21.meth [2, 1]
+ensure.21.blk [2, 1]
+ensure.21.arg [0, 1, 2, [2, 1], 3, [2, 1]]
+ensure.21.interp "<[2, 1]>"
+ensure.21.lam [2, 1]
+ensure.22.stmt [2, 4]
+ensure.22.meth [2, 4]
+ensure.22.blk [2, 4]
+ensure.22.arg [0, 1, 2, [2, 4], 3, [2, 4]]
+ensure.22.interp "<[2, 4]>"
+ensure.22.lam [2, 4]
+ensure.23.stmt [1, 1, 2]
+ensure.23.meth [1, 1, 2]
+ensure.23.blk [1, 1, 2]
+ensure.23.arg [0, 1, 2, [1, 1, 2], 3, [1, 1, 2]]
+ensure.23.interp "<[1, 1, 2]>"
+ensure.23.lam [1, 1, 2]
+ensure.24.stmt [[1, 3], 3]
+ensure.24.meth [[1, 3], 3]
+ensure.24.blk [[1, 3], 3]
+ensure.24.arg [0, 1, 2, [[1, 3], 3], 3, [[1, 3], 3]]
+ensure.24.interp "<[[1, 3], 3]>"
+ensure.24.lam [[1, 3], 3]
+ensure.25.stmt 4
+ensure.25.meth 4
+ensure.25.blk 4
+ensure.25.arg [0, 1, 2, 4, 3, 4]
+ensure.25.interp "<4>"
+ensure.25.lam 4
+ensure.26.stmt [1, 2]
+ensure.26.meth [1, 2]
+ensure.26.blk [1, 2]
+ensure.26.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+ensure.26.interp "<[1, 2]>"
+ensure.26.lam [1, 2]
+ensure.27.stmt 1
+ensure.27.blk 1
+ensure.27.interp "<1>"
+ensure.28.stmt [1, 2]
+ensure.28.blk [1, 2]
+ensure.28.interp "<[1, 2]>"
+ensure.29.stmt [1, 2]
+ensure.29.blk [1, 2]
+ensure.29.interp "<[1, 2]>"
+ensure.30.stmt [1, 2, 3]
+ensure.30.blk [1, 2, 3]
+ensure.30.interp "<[1, 2, 3]>"
+ensure.32.stmt 1
+ensure.32.blk 1
+ensure.32.interp "<1>"
+ensure.33.stmt [-1, 1, 0, 2, 0]
+ensure.33.blk [-1, 1, 0, 2, 0]
+ensure.33.interp "<[-1, 1, 0, 2, 0]>"
+ensure.34.stmt [[1, 2], [1, 3], [4, 2], -2, true]
+ensure.34.meth [[1, 2], [1, 3], [4, 2], -2, true]
+ensure.34.blk [[1, 2], [1, 3], [4, 2], -2, true]
+ensure.34.arg [0, 1, 2, [[1, 2], [1, 3], [4, 2], -2, true], 3, [[1, 2], [1, 3], [4, 2], -2, true]]
+ensure.34.interp "<[[1, 2], [1, 3], [4, 2], -2, true]>"
+ensure.34.lam [[1, 2], [1, 3], [4, 2], -2, true]
+ensure.35.stmt [[1, nil], [1, 2], [4, 5], 2, false]
+ensure.35.meth [[1, nil], [1, 2], [4, 5], 2, false]
+ensure.35.blk [[1, nil], [1, 2], [4, 5], 2, false]
+ensure.35.arg [0, 1, 2, [[1, nil], [1, 2], [4, 5], 2, false], 3, [[1, nil], [1, 2], [4, 5], 2, false]]
+ensure.35.interp "<[[1, nil], [1, 2], [4, 5], 2, false]>"
+ensure.35.lam [[1, nil], [1, 2], [4, 5], 2, false]
+ensure.36.stmt "wrong number of arguments (given 0, expected 1)"
+ensure.36.meth "wrong number of arguments (given 0, expected 1)"
+ensure.36.blk "wrong number of arguments (given 0, expected 1)"
+ensure.36.arg [0, 1, 2, "wrong number of arguments (given 0, expected 1)", 3, "wrong number of arguments (given 0, expected 1)"]
+ensure.36.interp "<wrong number of arguments (given 0, expected 1)>"
+ensure.36.lam "wrong number of arguments (given 0, expected 1)"
+ensure.37.stmt 10
+ensure.37.meth 10
+ensure.37.blk 10
+ensure.37.arg [0, 1, 2, 10, 3, 10]
+ensure.37.interp "<10>"
+ensure.37.lam 10
+ensure.38.stmt 3
+ensure.38.meth 3
+ensure.38.blk 3
+ensure.38.arg [0, 1, 2, 3, 3, 3]
+ensure.38.interp "<3>"
+ensure.38.lam 3
+ensure.39.stmt 3
+ensure.39.meth 3
+ensure.39.blk 3
+ensure.39.arg [0, 1, 2, 3, 3, 3]
+ensure.39.interp "<3>"
+ensure.39.lam 3
+ensure.40.stmt "uncaught throw :nope"
+ensure.40.meth "uncaught throw :nope"
+ensure.40.blk "uncaught throw :nope"
+ensure.40.arg [0, 1, 2, "uncaught throw :nope", 3, "uncaught throw :nope"]
+ensure.40.interp "<uncaught throw :nope>"
+ensure.40.lam "uncaught throw :nope"
+ensure.41.stmt 3
+ensure.41.blk 3
+ensure.41.interp "<3>"
+ensure.42.stmt 5
+ensure.42.blk 5
+ensure.42.interp "<5>"
+ensure.43.stmt 2
+ensure.43.blk 2
+ensure.43.interp "<2>"
+ensure.44.stmt 7
+ensure.44.meth 7
+ensure.44.blk 7
+ensure.44.arg [0, 1, 2, 7, 3, 7]
+ensure.44.interp "<7>"
+ensure.44.lam 7
+ensure.45.stmt 5
+ensure.45.blk 5
+ensure.45.interp "<5>"
+ensure.46.stmt 6
+ensure.46.blk 6
+ensure.46.interp "<6>"
+ensure.47.stmt "x"
+ensure.47.blk "x"
+ensure.47.interp "<x>"
+ensure.48.stmt TypeError
+ensure.49.stmt ["a", "b", "a"]
+ensure.49.meth ["a", "b", "a"]
+ensure.49.blk ["a", "b", "a"]
+ensure.49.arg [0, 1, 2, ["a", "b", "a"], 3, ["a", "b", "a"]]
+ensure.49.interp "<[\"a\", \"b\", \"a\"]>"
+ensure.49.lam ["a", "b", "a"]
+ensure.50.stmt "invalid value for Integer(): \"z\""
+ensure.50.meth "invalid value for Integer(): \"z\""
+ensure.50.blk "invalid value for Integer(): \"z\""
+ensure.50.arg [0, 1, 2, "invalid value for Integer(): \"z\"", 3, "invalid value for Integer(): \"z\""]
+ensure.50.interp "<invalid value for Integer(): \"z\">"
+ensure.50.lam "invalid value for Integer(): \"z\""
+ensure.51.stmt "r"
+ensure.51.meth "r"
+ensure.51.blk "r"
+ensure.51.arg [0, 1, 2, "r", 3, "r"]
+ensure.51.interp "<r>"
+ensure.51.lam "r"
+ensure.52.stmt -1
+ensure.52.meth -1
+ensure.52.blk -1
+ensure.52.arg [0, 1, 2, -1, 3, -1]
+ensure.52.interp "<-1>"
+ensure.52.lam -1
+ensure.53.stmt LocalJumpError
+ensure.54.stmt 3
+ensure.54.blk 3
+ensure.54.interp "<3>"
+ensure.55.stmt [1, "e"]
+ensure.55.meth [1, "e"]
+ensure.55.blk [1, "e"]
+ensure.55.arg [0, 1, 2, [1, "e"], 3, [1, "e"]]
+ensure.55.interp "<[1, \"e\"]>"
+ensure.55.lam [1, "e"]
+ensure.56.stmt "custom"
+ensure.57.stmt "got 4"
+ensure.58.stmt Array
+ensure.59.stmt ["ArgumentError", ArgumentError]
+ensure.60.stmt "ArgumentError"
+ensure.60.meth "ArgumentError"
+ensure.60.blk "ArgumentError"
+ensure.60.arg [0, 1, 2, "ArgumentError", 3, "ArgumentError"]
+ensure.60.interp "<ArgumentError>"
+ensure.60.lam "ArgumentError"
+ensure.61.stmt ["x", String, "#<RuntimeError: x>"]
+ensure.62.stmt "index 3 outside of array bounds: 0...0"
+ensure.62.meth "index 3 outside of array bounds: 0...0"
+ensure.62.blk "index 3 outside of array bounds: 0...0"
+ensure.62.arg [0, 1, 2, "index 3 outside of array bounds: 0...0", 3, "index 3 outside of array bounds: 0...0"]
+ensure.62.interp "<index 3 outside of array bounds: 0...0>"
+ensure.62.lam "index 3 outside of array bounds: 0...0"
+ensure.63.stmt ["key not found: :b", :b, {:a=>1}]
+ensure.63.meth ["key not found: :b", :b, {:a=>1}]
+ensure.63.blk ["key not found: :b", :b, {:a=>1}]
+ensure.63.arg [0, 1, 2, ["key not found: :b", :b, {:a=>1}], 3, ["key not found: :b", :b, {:a=>1}]]
+ensure.63.interp "<[\"key not found: :b\", :b, {a: 1}]>"
+ensure.63.lam ["key not found: :b", :b, {:a=>1}]
+ensure.64.stmt ["undefined method 'foo' for nil", :foo, nil]
+ensure.64.meth ["undefined method 'foo' for nil", :foo, nil]
+ensure.64.blk ["undefined method 'foo' for nil", :foo, nil]
+ensure.64.arg [0, 1, 2, ["undefined method 'foo' for nil", :foo, nil], 3, ["undefined method 'foo' for nil", :foo, nil]]
+ensure.64.interp "<[\"undefined method 'foo' for nil\", :foo, nil]>"
+ensure.64.lam ["undefined method 'foo' for nil", :foo, nil]
+ensure.65.stmt "divided by 0"
+ensure.65.meth "divided by 0"
+ensure.65.blk "divided by 0"
+ensure.65.arg [0, 1, 2, "divided by 0", 3, "divided by 0"]
+ensure.65.interp "<divided by 0>"
+ensure.65.lam "divided by 0"
+ensure.66.stmt "invalid value for Float(): \"x\""
+ensure.66.meth "invalid value for Float(): \"x\""
+ensure.66.blk "invalid value for Float(): \"x\""
+ensure.66.arg [0, 1, 2, "invalid value for Float(): \"x\"", 3, "invalid value for Float(): \"x\""]
+ensure.66.interp "<invalid value for Float(): \"x\">"
+ensure.66.lam "invalid value for Float(): \"x\""
+ensure.67.stmt "wrong number of arguments (given 0, expected 1)"
+ensure.67.blk "wrong number of arguments (given 0, expected 1)"
+ensure.67.interp "<wrong number of arguments (given 0, expected 1)>"
+ensure.68.stmt "missing keyword: :a"
+ensure.68.blk "missing keyword: :a"
+ensure.68.interp "<missing keyword: :a>"
+ensure.69.stmt "unknown keyword: :b"
+ensure.69.blk "unknown keyword: :b"
+ensure.69.interp "<unknown keyword: :b>"
+ensure.70.stmt "wrong number of arguments (given 3, expected 1..2)"
+ensure.70.blk "wrong number of arguments (given 3, expected 1..2)"
+ensure.70.interp "<wrong number of arguments (given 3, expected 1..2)>"
+ensure.71.stmt nil
+ensure.71.meth nil
+ensure.71.blk nil
+ensure.71.arg [0, 1, 2, nil, 3, nil]
+ensure.71.interp "<>"
+ensure.71.lam nil
+ensure.72.stmt "x"
+ensure.72.meth "x"
+ensure.72.blk "x"
+ensure.72.arg [0, 1, 2, "x", 3, "x"]
+ensure.72.interp "<x>"
+ensure.72.lam "x"
+ensure.73.stmt nil
+ensure.73.meth nil
+ensure.73.blk nil
+ensure.73.arg [0, 1, 2, nil, 3, nil]
+ensure.73.interp "<>"
+ensure.73.lam nil
+ensure.74.stmt "no block given (yield)"
+ensure.74.blk "no block given (yield)"
+ensure.74.interp "<no block given (yield)>"
+ensure.75.stmt [0, :e, :e, 2, :e]
+ensure.75.meth [0, :e, :e, 2, :e]
+ensure.75.blk [0, :e, :e, 2, :e]
+ensure.75.arg [0, 1, 2, [0, :e, :e, 2, :e], 3, [0, :e, :e, 2, :e]]
+ensure.75.interp "<[0, :e, :e, 2, :e]>"
+ensure.75.lam [0, :e, :e, 2, :e]
+ensure.76.stmt [:e]
+ensure.76.meth [:e]
+ensure.76.blk [:e]
+ensure.76.arg [0, 1, 2, [:e], 3, [:e]]
+ensure.76.interp "<[:e]>"
+ensure.76.lam [:e]
+ensure.77.stmt [1, 2]
+ensure.77.blk [1, 2]
+ensure.77.interp "<[1, 2]>"
+ensure.78.stmt [[1, 2], [3]]
+ensure.78.meth [[1, 2], [3]]
+ensure.78.blk [[1, 2], [3]]
+ensure.78.arg [0, 1, 2, [[1, 2], [3]], 3, [[1, 2], [3]]]
+ensure.78.interp "<[[1, 2], [3]]>"
+ensure.78.lam [[1, 2], [3]]
+ensure.79.stmt [0, true]
+ensure.79.meth [0, true]
+ensure.79.blk [0, true]
+ensure.79.arg [0, 1, 2, [0, true], 3, [0, true]]
+ensure.79.interp "<[0, true]>"
+ensure.79.lam [0, true]
+ensure.80.stmt 3
+ensure.80.meth 3
+ensure.80.blk 3
+ensure.80.arg [0, 1, 2, 3, 3, 3]
+ensure.80.interp "<3>"
+ensure.80.lam 3
+ensure.81.stmt 1
+ensure.81.meth 1
+ensure.81.blk 1
+ensure.81.arg [0, 1, 2, 1, 3, 1]
+ensure.81.interp "<1>"
+ensure.81.lam 1
+ensure.82.stmt Interrupt
+ensure.83.stmt 1
+ensure.83.meth 1
+ensure.83.blk 1
+ensure.83.arg [0, 1, 2, 1, 3, 1]
+ensure.83.interp "<1>"
+ensure.83.lam 1

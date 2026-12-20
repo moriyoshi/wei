@@ -1,0 +1,7 @@
+class ConfigError < StandardError
+  def initialize(msg = "custom default") = super
+end
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  raise ConfigError if ENV["NOPE"].nil?
+end

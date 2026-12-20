@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "TypeError",
+    "file": "$DIR/Vagrantfile",
+    "line": 3,
+    "message": "no implicit conversion of Integer into String",
+    "backtrace": [
+      "$DIR/Vagrantfile:3"
+    ]
+  }
+}

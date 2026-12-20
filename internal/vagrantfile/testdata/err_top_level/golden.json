@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "ArgumentError",
+    "file": "$DIR/Vagrantfile",
+    "line": 4,
+    "message": "the settings file is wrong",
+    "backtrace": [
+      "$DIR/Vagrantfile:4"
+    ]
+  }
+}

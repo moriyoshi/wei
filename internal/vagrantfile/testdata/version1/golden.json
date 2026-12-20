@@ -1,0 +1,28 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 1,
+        "setting": "Vagrant.configure(\"1\")",
+        "message": "Vagrant configuration version 1 is not supported; write the Vagrantfile for version 2: Vagrant.configure(\"2\")"
+      }
+    ]
+  }
+}

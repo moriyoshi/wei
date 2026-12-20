@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "abi": "c",
+  "functions": [
+    {"name": "Open", "symbol": "ib_open", "params": ["pointer", "uintptr", "pointer", "pointer", "pointer"], "result": "int32"},
+    {"name": "Call", "symbol": "ib_call", "params": ["uint64", "uint32", "uint64", "pointer", "uintptr", "pointer", "pointer"], "result": "int32"},
+    {"name": "Cancel", "symbol": "ib_cancel", "params": ["uint64", "uint64"]},
+    {"name": "Close", "symbol": "ib_close", "params": ["uint64", "pointer", "pointer"], "result": "int32"},
+    {"name": "Free", "symbol": "ib_free", "params": ["pointer", "uintptr"]},
+    {"name": "Version", "symbol": "ib_version", "params": ["pointer", "pointer"]},
+    {"name": "UncaughtPanic", "symbol": "ib_uncaught_panic", "params": []}
+  ]
+}

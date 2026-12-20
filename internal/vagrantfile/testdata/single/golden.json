@@ -1,0 +1,86 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "box_check_update": false,
+        "hostname": "dev",
+        "boot_timeout": 600,
+        "post_up_message": "The machine is up; try `vagrant ssh`.",
+        "cpus": 2,
+        "memory_mib": 2048,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 80,
+            "host": 8080,
+            "host_ip": "127.0.0.1",
+            "line": 9
+          },
+          {
+            "kind": "forwarded_port",
+            "id": "dns",
+            "guest": 53,
+            "host": 5353,
+            "protocol": "udp",
+            "auto_correct": true,
+            "line": 10
+          },
+          {
+            "kind": "private_network",
+            "ip": "192.168.56.10",
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": "../data",
+            "guest": "/srv/data",
+            "create": true,
+            "owner": "vagrant",
+            "group": "vagrant",
+            "line": 13
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo hello"
+            },
+            "line": 22
+          },
+          {
+            "type": "shell",
+            "options": {
+              "args": [
+                "--fast",
+                "x y"
+              ],
+              "path": "scripts/setup.sh",
+              "privileged": false
+            },
+            "line": 23
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 15,
+        "setting": "config.vm.provider virtualbox",
+        "message": "settings of provider virtualbox are ignored (cpus and memory are used only when there is no incus block)"
+      }
+    ]
+  }
+}

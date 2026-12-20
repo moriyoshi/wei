@@ -1,0 +1,11 @@
+{
+  "name": "wei-oxc",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.0.0",
+  "description": "oxlint and oxfmt, pinned. Kept out of web/package.json, whose lock og installs as WASM: neither has a WASM build. Used by make lint-js, fmt-js and fmt-js-check.",
+  "devDependencies": {
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0"
+  }
+}

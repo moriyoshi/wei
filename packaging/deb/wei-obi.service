@@ -1,0 +1,60 @@
+[Unit]
+Description=OpenTelemetry eBPF Instrumentation (OBI) for the containers of wei
+Documentation=file:///usr/share/doc/wei/telemetry.md
+# Only for machines whose eBPF tracing a person turned on (.agents/docs/design/obi.md). It is in the optional package wei-obi, and the daemon does not need
+# it: nothing pulls it in (the daemon's unit does not name it), and without it the daemon runs and says, for each such container, that the helper can't be
+# reached. It runs nothing until the daemon asks. Before= only orders the two when both start at boot, so that the socket is there when the daemon first asks.
+Before=weid.service
+
+[Service]
+Type=notify
+NotifyAccess=main
+# The one thing this program does: for each container the daemon names (an instance of ours, the PID of its init process from Incus's own state, a token), start one OBI
+# inside that container's PID namespace as the unprivileged user wei-obi with six capabilities, keep it running with a backoff, and stop it when the daemon
+# stops asking (a lease of 20 s), says so, or the container goes. It reads nothing a guest wrote. See internal/obihost.
+ExecStart=/usr/libexec/wei/wei-obi --socket=/run/wei-obi/obi.sock --program=/usr/libexec/wei/obi --user=wei-obi
+User=root
+RuntimeDirectory=wei-obi
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=2s
+# Everything it started goes with it (OBI also dies with its launcher: setpriv --pdeathsig), and the kernel removes their BPF programs.
+KillMode=control-group
+TimeoutStopSec=20s
+
+# What OBI can cost: about 100 MB of memory and 1% of a core for each traced container (the spike measured it); the helper holds each to 1 GiB and to 16
+# at a time, and the unit as a whole to this.
+MemoryMax=4G
+TasksMax=512
+LimitNOFILE=8192
+Nice=10
+
+# The program is root only to enter a container's PID namespace (CAP_SYS_ADMIN, CAP_SYS_PTRACE), to become the user wei-obi (CAP_SETUID, CAP_SETGID), and to
+# hand the six capabilities that OBI needs to that user (CAP_SETPCAP, and the six themselves: CAP_BPF, CAP_PERFMON, CAP_SYS_PTRACE, CAP_DAC_READ_SEARCH,
+# CAP_NET_RAW, CAP_CHECKPOINT_RESTORE). OBI has the six and nothing else. With them it can read any file and process on the host, and kernel memory through
+# BPF: that is the price of tracing a container from the host, and why the switch is opt-in.
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_SYS_PTRACE CAP_SETUID CAP_SETGID CAP_SETPCAP CAP_BPF CAP_PERFMON CAP_DAC_READ_SEARCH CAP_NET_RAW CAP_CHECKPOINT_RESTORE
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+UMask=0077
+# Not set on purpose, because OBI inherits it: ProtectKernelTunables (OBI may fall back to tracefs, which needs /sys writable), ProtectControlGroups, ProtectProc and
+# ProcSubset (nsenter reads /proc/<pid>/ns), RestrictNamespaces (unshare -m and setns), and SystemCallFilter (the bpf and perf_event_open calls).
+# The only network OBI may use is the daemon's listener on the loopback; the cloud-metadata probes it makes at start (EC2, Azure) reach nothing.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

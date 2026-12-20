@@ -1,0 +1,24 @@
+# A single machine, as in a getting-started guide.
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.box_check_update = false
+  config.vm.hostname = "dev"
+  config.vm.boot_timeout = 600
+  config.vm.post_up_message = "The machine is up; try `vagrant ssh`."
+
+  config.vm.network "forwarded_port", guest: 80, host: 8080, host_ip: "127.0.0.1"
+  config.vm.network :forwarded_port, guest: 53, host: 5353, protocol: "udp", id: "dns", auto_correct: true
+  config.vm.network "private_network", ip: "192.168.56.10"
+
+  config.vm.synced_folder "../data", "/srv/data", create: true, owner: "vagrant", group: "vagrant"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 2048
+    vb.cpus = 2
+    vb.gui = false
+    vb.customize ["modifyvm", :id, "--ioapic", "on"]
+  end
+
+  config.vm.provision "shell", inline: "echo hello"
+  config.vm.provision "shell", path: "scripts/setup.sh", args: ["--fast", "x y"], privileged: false
+end

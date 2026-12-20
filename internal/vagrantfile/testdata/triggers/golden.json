@@ -1,0 +1,148 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "web",
+        "line": 26,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "triggers": [
+          {
+            "when": "after",
+            "actions": [
+              "provision"
+            ],
+            "info": "web only",
+            "run_remote": {
+              "inline": "uptime"
+            },
+            "line": 27
+          }
+        ]
+      },
+      {
+        "name": "db1",
+        "line": 32,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      },
+      {
+        "name": "db2",
+        "line": 33,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "triggers": [
+          {
+            "when": "before",
+            "actions": [
+              "halt"
+            ],
+            "line": 34
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "when": "before",
+        "actions": [
+          "up"
+        ],
+        "name": "Backup",
+        "info": "Backing up...",
+        "on_error": "continue",
+        "exit_codes": [
+          0,
+          2
+        ],
+        "run": {
+          "inline": "bash -c 'echo hi \u003e backup.txt'"
+        },
+        "line": 4
+      },
+      {
+        "when": "after",
+        "actions": [
+          "up",
+          "reload"
+        ],
+        "name": "notify",
+        "warn": "Done!",
+        "run": {
+          "args": [
+            "a",
+            "b"
+          ],
+          "path": "scripts/notify.sh"
+        },
+        "line": 12
+      },
+      {
+        "when": "after",
+        "actions": [
+          "destroy"
+        ],
+        "type": "command",
+        "only_on": [
+          "web",
+          "db1",
+          "db2"
+        ],
+        "ignore": [
+          "halt"
+        ],
+        "run_remote": {
+          "inline": "echo goodbye",
+          "privileged": false
+        },
+        "line": 16
+      },
+      {
+        "when": "before",
+        "actions": [
+          "all"
+        ],
+        "only_on": [
+          "web"
+        ],
+        "abort": 1,
+        "line": 21
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 35,
+        "setting": "config.trigger.before ruby",
+        "message": "a Ruby block in a trigger can't run: the Ruby process has ended by then. Use run (on the host) or run_remote (in the machine)"
+      }
+    ]
+  }
+}

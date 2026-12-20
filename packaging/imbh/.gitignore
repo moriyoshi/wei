@@ -1,0 +1,12 @@
+# build directories of build-native.sh (the sources are fetched at the pinned commits, the rest is output)
+/src/
+/cargo/
+/rustup/
+/gopath/
+/gocache/
+/bin/
+/arm64/
+/work/
+/out/
+/shim/vendor/
+/shim/target/

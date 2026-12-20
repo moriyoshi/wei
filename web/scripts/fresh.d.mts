@@ -1,0 +1,1 @@
+export function assertFreshBuild(): void;

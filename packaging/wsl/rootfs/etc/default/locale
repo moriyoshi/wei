@@ -1,0 +1,4 @@
+# The language of new sessions. WSL reads this file; without it, sessions get the language of
+# Windows (for example en_US.UTF-8), which this image doesn't have, and every shell warns.
+# For another one:  sudo apt install locales && sudo dpkg-reconfigure locales
+LANG=C.UTF-8

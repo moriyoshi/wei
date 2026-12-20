@@ -1,0 +1,168 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "alpha",
+        "line": 35,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 2,
+        "memory_mib": 1024,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 80,
+            "host": 10080,
+            "line": 40
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 443,
+            "host": 10443,
+            "line": 40
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\ndefaults:\n  cpus: 2\n"
+            },
+            "line": 45
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\na:\n- 1\n- b:\n:sym: 'yes'\nt: true\n"
+            },
+            "line": 46
+          },
+          {
+            "type": "shell",
+            "options": {
+              "env": {},
+              "inline": "echo \"\" nil"
+            },
+            "line": 41
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\ncpus: 2\nmemory: 1024\nports:\n- 80\n- 443\n"
+            },
+            "line": 42
+          }
+        ]
+      },
+      {
+        "name": "beta",
+        "line": 35,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 4,
+        "memory_mib": 1024,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\ndefaults:\n  cpus: 2\n"
+            },
+            "line": 45
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\na:\n- 1\n- b:\n:sym: 'yes'\nt: true\n"
+            },
+            "line": 46
+          },
+          {
+            "type": "shell",
+            "options": {
+              "env": {
+                "EMPTY": "",
+                "FLAG": true,
+                "NOTHING": null,
+                "NUM": 5,
+                "TZ": "Asia/Tokyo"
+              },
+              "inline": "echo \"\" nil"
+            },
+            "line": 41
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\ncpus: 4\nmemory: 1024\nenv:\n  TZ: Asia/Tokyo\n  EMPTY: ''\n  NUM: 5\n  FLAG: true\n  NOTHING:\n"
+            },
+            "line": 42
+          }
+        ]
+      },
+      {
+        "name": "gamma",
+        "line": 35,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\ndefaults:\n  cpus: 2\n"
+            },
+            "line": 45
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\na:\n- 1\n- b:\n:sym: 'yes'\nt: true\n"
+            },
+            "line": 46
+          },
+          {
+            "type": "shell",
+            "options": {
+              "env": {},
+              "inline": "echo \"line one\\nline two\\n\" [\"a\",[\"b\",\"c\"],{\"d\"=\u003e1}]"
+            },
+            "line": 41
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "---\nnote: |\n  line one\n  line two\nlist:\n- a\n- - b\n  - c\n- d: 1\n"
+            },
+            "line": 42
+          }
+        ]
+      }
+    ]
+  }
+}

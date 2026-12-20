@@ -1,0 +1,59 @@
+n1 !! ArgumentError
+n2 !! ArgumentError
+n3 !! ArgumentError
+n4 !! ArgumentError
+n5 !! ArgumentError
+n6 []
+n7 !! ArgumentError
+n8 !! ArgumentError
+n9 nil
+n10 nil
+n11 nil
+n12 []
+n13 []
+n14 !! ArgumentError
+n15 [3, 1, 2]
+n16 !! ArgumentError
+n17 []
+n18 [1, 2, 3]
+n19 [1, 2, 0]
+n20 nil
+n21 nil
+n22 ""
+n23 nil
+n24 "abc"
+n25 !! NoMethodError
+n26 ""
+n27 ""
+n28 !! ArgumentError
+n29 !! IndexError
+n30 [nil, nil, 2]
+n31 [[1], [2]]
+n33 !! TypeError
+n34 !! TypeError
+n35 !! TypeError
+n36 !! ArgumentError
+n37 !! IndexError
+n38 :d
+n39 [0, 2]
+n40 [0, 0, 0]
+n41 [1, 2]
+n42 !! TypeError
+n43 [1]
+n44 nil
+n45 [1]
+n46 nil
+n47 nil
+n48 nil
+n49 nil
+n50 nil
+n51 nil
+n52 [1, 3]
+n53 nil
+n54 nil
+n55 nil
+n56 nil
+n57 nil
+n58 nil
+n59 "Ab"
+n60 "ab"

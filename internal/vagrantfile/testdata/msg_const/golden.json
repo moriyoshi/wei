@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "NameError",
+    "file": "$DIR/Vagrantfile",
+    "line": 3,
+    "message": "uninitialized constant Settings",
+    "backtrace": [
+      "$DIR/Vagrantfile:3"
+    ]
+  }
+}

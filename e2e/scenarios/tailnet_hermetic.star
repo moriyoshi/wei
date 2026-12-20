@@ -1,0 +1,25 @@
+describe("The simulated tailnet never touches the real one: the control server, relay and STUN server are on loopback, the machines' traffic goes through a namespace whose only way out is watched, and across a whole round of enabling, traffic, names and disabling nothing is sent to an address that is not loopback or the namespace's own network.")
+targets("podman")
+requires("incus", "daemon-control", "tailnet")
+
+load("lib/spec.star", "machine")
+load("lib/tailnet.star", "tn_peer", "tn_ping", "tn_tcp", "guest_serve", "tn_no_leaks", "SUFFIX")
+
+env = env_put([machine("web")])
+e = env["name"]
+up(e)
+tailnet_start()
+laptop = tn_peer("laptop")
+m = tailnet_enable(e, "web")
+guest_serve(e, "web", "tcp", 8080)
+assert_eq(tn_tcp(laptop, m["ip4"], 8080, "x"), "x")
+guest_exec(e, "web", "ping -c 3 -W 2 %s; getent hosts laptop.%s; getent hosts example.com; true" % (laptop["ip4"], SUFFIX), check = False, timeout = 60)
+tailnet_call("control", down = True)
+tailnet_call("control", down = False)
+tailnet_disable(e, "web")
+# The program was told where its control server is, and logging to the vendor's service is off.
+log_text = tailnet_logs()
+assert_true("controlplane.tailscale.com" not in log_text and "log.tailscale" not in log_text, "no name of Tailscale's services in the program's log:\n" + log_text)
+url = tailnet_call("leaks")
+assert_eq(url["number"], 0, "nothing left the namespace: " + str(url["lines"]))
+tn_no_leaks()

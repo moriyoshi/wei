@@ -1,0 +1,69 @@
+# nats: the NATS server with JetStream, from the project's release binary, as a service of the catalog.
+name: nats
+title: NATS with JetStream
+description: A NATS server (nats-server, with JetStream, the persistent streams) from the project's release binary, installed and not started. At the machine's first start it listens on all interfaces and asks for the user and password that the daemon made, which are kept in the machine's credentials volume. Streams are stored under /var/lib/nats.
+licence: Apache License 2.0 for nats-server (the licence is in the box at /usr/share/doc/nats-server/LICENSE); Debian packages under their own free-software licences
+upstream: https://nats.io/
+
+# The release of the project's server that is current (https://github.com/nats-io/nats-server/releases, checked 2026-12-24). The
+# download is pinned below with the SHA-256 that the release publishes in its SHA256SUMS, for each architecture; moving to a newer
+# release is a new version here with new sums.
+versions:
+  - version: "2.15.4"
+    default: true
+
+type: container
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+# What the build reaches: the release, and nothing else (github.com sends the file on to release-assets.githubusercontent.com).
+# Checked against what the build fetched in e2e/scenarios/catalog_service_nats.star.
+egress:
+  - github.com:443
+  - release-assets.githubusercontent.com:443
+
+downloads:
+  - name: nats
+    url: https://github.com/nats-io/nats-server/releases/download/v{{version}}/nats-server-v{{version}}-linux-{{arch}}.tar.gz
+    sha256:
+      amd64: f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85
+      arm64: 8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93
+
+build:
+  - script: build.sh
+
+# What the box knows of the application inside it: its unit (how it is launched), how the agent tells it answers, where its data is, and the
+# hook that sets it up at a machine's first start. The hook is a file of this folder that the build copies into the image
+# (/usr/lib/wei/hooks/first-start.sh); the daemon sends no script text to a machine.
+lifecycle:
+  launcher:
+    unit: nats-server.service
+  ready:
+    tcp: 4222
+    # The server's own health check on its monitoring port, which listens on the machine's loopback only.
+    exec:
+      - bash
+      - -c
+      - 'exec 3<>/dev/tcp/127.0.0.1/8222 && printf "GET /healthz HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3 && grep -q "\"status\":\"ok\"" <&3'
+  data: /var/lib/nats
+  hooks:
+    first_start: { script: first-start.sh }
+
+service:
+  ports:
+    - { name: client, guest: 4222 }
+  credentials:
+    files:
+      user: "{{user}}"
+      password: "{{password}}"
+      host: "{{host}}"
+      port: "{{port}}"
+      url: "nats://{{user}}:{{password}}@{{host}}:{{port}}"
+  connection: "nats://{{user}}@{{host}}:{{port}}"
+
+parameters:
+  - name: user
+    title: User
+    description: The user name that clients give with the password.
+    default: app
+    pattern: "^[a-z][a-z0-9_]{0,30}$"

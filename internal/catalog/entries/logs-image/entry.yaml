@@ -1,0 +1,21 @@
+# logs-image: the image of the logs plugin (.agents/docs/design/observability-plugins.md, "O2 plan"). It is not a box for machines: the daemon builds it on the host
+# and makes the plugin's container from it, with no network card and no profile, and pushes the plugin's program (wei-logd, which the package wei installs)
+# in at every start.
+name: logs-image
+title: Image of the logs plugin
+description: Debian 13 with the account the plugin's program runs as and the units that wait for a network switched off, so that the plugin's container is ready in a few seconds with no network card. Debian's C library is what the store program (IMBH) needs. It holds no program of ours, no key and no data. It is the image of the plugin imbh, and is not offered for machines.
+licence: Debian packages, each under its own free-software licence (see /usr/share/doc/*/copyright in the box)
+upstream: https://www.debian.org/
+
+versions:
+  - version: "13"
+    default: true
+
+type: container
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+plugin_image: imbh
+
+build:
+  - script: build.sh

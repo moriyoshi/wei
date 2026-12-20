@@ -1,0 +1,5 @@
+NAME = "web".freeze
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.hostname = NAME << "-1"
+end

@@ -1,0 +1,79 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "",
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 80,
+            "host": 8080,
+            "line": 5
+          },
+          {
+            "kind": "private_network",
+            "ip": "10.0.0.5",
+            "line": 6
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 6,
+        "setting": "config.vm.network private_network virtualbox__intnet",
+        "message": "an option for provider virtualbox; it has no effect with incus"
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 2,
+        "setting": "config.vm.network public_network",
+        "message": "bridged networking (public_network) is not supported by wei"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 3,
+        "setting": "config.vm.network public_network",
+        "message": "bridged networking (public_network) is not supported by wei"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 4,
+        "setting": "config.vm.network forwarded_port",
+        "message": "guest and host are required, and must be numbers"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 5,
+        "setting": "config.vm.network forwarded_port gateway_ports",
+        "message": "unknown or unsupported option gateway_ports"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 6,
+        "setting": "config.vm.network private_network adapter",
+        "message": "unknown or unsupported option adapter"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 7,
+        "setting": "config.vm.network host_only",
+        "message": "network type \"host_only\" is not supported; use forwarded_port or private_network"
+      }
+    ]
+  }
+}

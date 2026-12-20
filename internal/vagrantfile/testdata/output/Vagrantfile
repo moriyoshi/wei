@@ -1,0 +1,9 @@
+# Output of the Vagrantfile itself must not reach the result.
+puts "to stdout, a line that looks like JSON: {\"ok\": false}"
+$stderr.puts "to stderr"
+warn "a warning"
+STDOUT.write("no newline at the end")
+Vagrant.configure("2") do |config|
+  puts "inside configure"
+  config.vm.box = "x"
+end

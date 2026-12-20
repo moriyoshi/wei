@@ -1,0 +1,102 @@
+# k3s: a one-node Kubernetes (k3s, the server and its own agent) from the project's release binary, as a service of the catalog, in an
+# unprivileged container (decision 7 of the plan). It never asks for, or makes, a privileged container: it asks the daemon for
+# `security.nesting` by name (`grants`), runs the kubelet with the feature gate KubeletInUserNamespace (k3s's rootless setting) and
+# containerd with the native snapshotter, which need nothing of the host's mounts.
+name: k3s
+title: k3s (Kubernetes)
+description: A one-node Kubernetes cluster (k3s, with its server and agent in one process, and the images of the project's own add-ons) from the project's release binary, installed and not started, in an unprivileged container with nesting. At the machine's first start it makes the cluster, with the cluster's token in the machine's credentials volume, and puts a kubeconfig whose address is the machine's name into the same volume, so that a machine that is a member of the volume can run kubectl against it.
+licence: Apache License 2.0 for k3s (the project's licence, https://github.com/k3s-io/k3s/blob/master/LICENSE), and for the Kubernetes and the other components inside it under their own licences (mostly Apache License 2.0); Debian packages under their own free-software licences
+upstream: https://k3s.io/
+
+# The release of k3s that is current for the newest Kubernetes minor that k3s has (https://github.com/k3s-io/k3s/releases, v1.37.4+k3s1 of
+# 2026-12-16, checked 2026-12-25; Kubernetes 1.37 is maintained until 2027-10-28, https://kubernetes.io/releases/). The files are pinned below with the
+# SHA-256 that the release publishes (sha256sum-amd64.txt and sha256sum-arm64.txt) for each architecture; moving to a newer release is a new
+# version here with new sums. (The version names the Kubernetes release; k3s's own "+k3s1" is in the address.)
+versions:
+  - version: "1.37.4"
+    default: true
+
+type: container
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+# Asks the daemon for what k3s needs of an unprivileged container: it can run containers of its own.
+grants: [nesting]
+
+# What the build reaches: the release (github.com sends the files on to release-assets.githubusercontent.com), and nothing else. The images
+# of k3s's own add-ons (CoreDNS, the metrics server, Traefik and the rest) are in the box, from the release's airgap file, so that the cluster
+# is ready without a registry; what a person's own pods pull comes through the machine's own network at run time.
+egress:
+  - github.com:443
+  - release-assets.githubusercontent.com:443
+
+downloads:
+  - name: k3s
+    urls:
+      amd64: https://github.com/k3s-io/k3s/releases/download/v{{version}}%2Bk3s1/k3s
+      arm64: https://github.com/k3s-io/k3s/releases/download/v{{version}}%2Bk3s1/k3s-arm64
+    sha256:
+      amd64: ad6b0a993104a25431e33689048daa021c446e0dbe084da22ab3efe4cea65107
+      arm64: 01b36617b995c4f796072a711c52eb82631cb7340e0de07884b80ff6125118f0
+  - name: images
+    url: https://github.com/k3s-io/k3s/releases/download/v{{version}}%2Bk3s1/k3s-airgap-images-{{arch}}.tar.gz
+    sha256:
+      amd64: 33c55a8377e7ce10ffd747804d9bf0d4ac0f530e123cd440f13afc4d94140f18
+      arm64: 704eedef51870c337510e5c39691617f5569d6650409715df4e0c49c3e7f2999
+
+build:
+  - script: build.sh
+
+# What the box knows of the application inside it: its unit (how it is launched), how the agent tells it answers, where its data is, and the
+# hook that sets it up at a machine's first start. The hook is a file of this folder that the build copies into the image
+# (/usr/lib/wei/hooks/first-start.sh); the daemon sends no script text to a machine.
+lifecycle:
+  launcher:
+    unit: k3s.service
+  ready:
+    tcp: 6443
+    # The API server's own readiness, asked as the machine's administrator (the kubeconfig that k3s writes for root), over the loopback.
+    exec: [/usr/local/bin/k3s, kubectl, --kubeconfig, /etc/rancher/k3s/k3s.yaml, get, --raw=/readyz]
+  data: /var/lib/rancher/k3s
+  hooks:
+    first_start: { script: first-start.sh }
+    # Runs when kubeconfig_mode or kubeconfig_group changes (and before first_start at the machine's first start): it rewrites the two keys of
+    # k3s's settings and sets the mode and group of the kubeconfig file itself, so that k3s is not restarted for them.
+    configure: { script: configure.sh }
+
+service:
+  ports:
+    - { name: api, guest: 6443 }
+  credentials:
+    files:
+      password: "{{password}}"
+      token: "{{password}}"
+      host: "{{host}}"
+      port: "{{port}}"
+      server: "https://{{host}}:{{port}}"
+    # The kubeconfig is made by k3s when it runs (its client certificate and its address are its own), so the first boot leaves it for the
+    # volume: the same file with the address of the machine's name in place of 127.0.0.1.
+    published: [kubeconfig]
+  connection: "https://{{host}}:{{port}}"
+
+# What k3s's `write-kubeconfig-mode` and `write-kubeconfig-group` are (https://docs.k3s.io/cli/server; the flags are in the release the entry pins).
+# k3s writes /etc/rancher/k3s/k3s.yaml, which holds the cluster administrator's client certificate, at every start, owned by root, with this
+# mode and this group. The mode gives the owner (root) read and write or read, and the group and everyone else nothing or read: never write or
+# execute for anyone but the owner. Reading for everyone (0644, the mode that k3s's own documentation shows) is allowed because the machine is a
+# development machine and its other users are the person's own; the default is the closed 0600. The group is a name that must exist in the
+# machine when the first boot runs (the first boot does not make it; it fails naming the parameter); the default is root's own group, which is
+# what k3s does when it is given none. Both can be changed later (`apply: configure`): the configure hook rewrites the two keys and sets the
+# mode and group of the file at once, without restarting k3s; a group that the machine lacks is refused (exit status 3) and nothing is changed.
+parameters:
+  - name: kubeconfig_mode
+    title: Kubeconfig mode
+    description: The mode of the administrator's kubeconfig in the machine (k3s's write-kubeconfig-mode). Owner root; group and others may be given read (0640, 0644), never write or execute.
+    default: "0600"
+    pattern: "^0?[46][04][04]$"
+    apply: configure
+  - name: kubeconfig_group
+    title: Kubeconfig group
+    description: The group of that kubeconfig (k3s's write-kubeconfig-group), one that exists in the machine when it first starts; with 0640 its members can run kubectl.
+    default: root
+    pattern: "^[a-z_][a-z0-9_-]{0,31}$"
+    apply: configure

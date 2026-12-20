@@ -1,0 +1,83 @@
+:empty
+[:one, 1]
+[:ints, 1, 2]
+:starts_with_string
+:ends_with_end
+[:many, 1, [2, 3], 4]
+[:many, 1, [2], 3]
+!! NoMatchingPatternError
+!! NoMatchingPatternError
+!! NoMatchingPatternError
+:pair
+:pair
+[1, 2, 3]
+[5, 6, 7]
+[2, 3]
+[4, 5]
+!! NoMatchingPatternError
+[1, 2]
+[1, [2, 3]]
+[[1, 2], 3]
+[1, 2, 3]
+3
+1
+1
+1
+1
+2
+:any
+:any
+[1, 2, [3, 4], 5]
+:short
+[1, [2], 3]
+[1, [], 2]
+[1, 2, 3]
+[1, 2]
+1
+[1, 2, 3, 4]
+[1, 2]
+:has3
+:no
+[[1, 2], [4]]
+[[1], [4]]
+[[1, 2], []]
+[[], [3, 4]]
+!! NoMatchingPatternError
+["x", :y]
+1
+4
+{:k=>2}
+:short
+:not_array
+!! NoMatchingPatternError
+!! NoMatchingPatternError
+[1, 2]
+[1, 2]
+[1, 2]
+:no
+:not_array
+:ends2
+:has2
+:no_deconstruct
+:no_deconstruct
+:string
+:nil
+:hash
+:enum
+[:dc]
+[[:dk, [:a]], [:dk, [:a]]]
+[:dc, [:dk, [:a]]]
+[:dc]
+[:dc]
+[:dc]
+[:dc]
+[:dc]
+!! TypeError: deconstruct must return Array
+!! TypeError: deconstruct must return Array
+7
+[1, 2]
+[1, 2]
+[1, 2]
+[1, 2]
+[1, 2]
+:no

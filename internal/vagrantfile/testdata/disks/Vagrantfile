@@ -1,0 +1,11 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.disk :disk, size: "40GB", primary: true
+  config.vm.define "more" do |m|
+    m.vm.disk :disk, size: "10GB", name: "extra_storage"
+    m.vm.disk :dvd, name: "installer", file: "./installer.iso"
+  end
+  config.vm.define "small" do |s|
+    s.vm.disk :disk, size: "500MB", primary: true
+  end
+end

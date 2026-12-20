@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+# Stop the helper, and OBI with it (the programs it started are in its control group): the kernel removes their eBPF programs. Machines keep running.
+if [ -d /run/systemd/system ] && [ "$1" = remove ]; then
+    deb-systemd-invoke stop 'wei-obi.service' >/dev/null || true
+fi
+
+exit 0

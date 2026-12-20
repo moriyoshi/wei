@@ -1,0 +1,81 @@
+#!/bin/bash
+# Waits until this distribution is ready to use: systemd has finished booting,
+# weid is running, and it reports that Incus is ready (the
+# first-start setup of storage and networking is done). Meant for scripts. From
+# Windows (--cd / keeps wsl.exe from trying to carry the current folder over,
+# which prints a harmless "Failed to translate" warning when that folder is in
+# another distribution; from a Linux shell the command is wsl.exe):
+#
+#   wsl -d NAME --cd / -u root -e /usr/lib/wei/wait-ready 300
+#
+# Usage: wait-ready [SECONDS]      (default 180)
+# Exit status: 0 ready
+#              1 not ready in time (what it was waiting for is printed)
+#              2 wrong usage
+#              3 the daemon reports that the first-start setup failed, which
+#                does not get better by waiting: the whole message is printed
+#
+# The failure is told from "still starting" by the start of the incus_error
+# text in the daemon's answer. Those texts are written by bootstrapIssue() in
+# internal/daemon/real.go: "first-start setup failed: ..." and "first-start
+# setup can't run: ..." are final (the setup ran to its end, or never began);
+# "...is waiting for Incus to start" and "...is running: STEP" are progress.
+set -uo pipefail
+
+socket=${WEI_SOCKET:-/run/wei/api.socket}
+case ${1:-180} in
+    '' | *[!0-9]* | 0) echo "usage: ${0##*/} [SECONDS]" >&2; exit 2 ;;
+esac
+limit=${1:-180}
+(($# <= 1)) || { echo "usage: ${0##*/} [SECONDS]" >&2; exit 2; }
+
+have_systemd=no
+[[ -d /run/systemd/system ]] && have_systemd=yes
+
+# json_string KEY JSON: the value of a string member, with the JSON escapes
+# undone for the ones Go's encoder writes (\" \\ \n \t and < > &).
+# The match takes escaped quotes inside the value, so the text is not cut.
+json_string() {
+    local raw
+    raw=$(grep -oP '"'"$1"'"\s*:\s*"\K(?:\\.|[^"\\])*' <<<"$2" | head -n1) || return 1
+    sed -e 's/\\\\/\x01/g' -e 's/\\"/"/g' -e 's/\\n/ /g' -e 's/\\t/ /g' \
+        -e 's/\\u003c/</g' -e 's/\\u003e/>/g' -e 's/\\u0026/\&/g' -e 's/\x01/\\/g' <<<"$raw"
+}
+
+last="starting"
+failure=""
+check() {
+    if [[ $have_systemd == yes ]]; then
+        case $(systemctl is-system-running 2>/dev/null) in
+            running | degraded) ;;   # degraded: some unit failed, the boot is over
+            *) last="systemd is still starting"; return 1 ;;
+        esac
+        systemctl is-active --quiet weid || { last="weid is not running"; return 1; }
+    fi
+    local info err
+    info=$(curl -fsS --max-time 5 --unix-socket "$socket" http://localhost/wei/1.0/ 2>&1) ||
+        { last="the API does not answer on $socket"; return 1; }
+    if grep -Eq '"incus_ready" *: *true' <<<"$info"; then
+        return 0
+    fi
+    err=$(json_string incus_error "$info")
+    case $err in
+        "first-start setup failed"* | "first-start setup can't run"*) failure=$err ;;
+    esac
+    last="Incus is not ready yet${err:+: $err}"
+    return 1
+}
+
+end=$((SECONDS + limit))
+while ! check; do
+    if [[ -n $failure ]]; then
+        echo "$failure" >&2
+        exit 3
+    fi
+    if ((SECONDS >= end)); then
+        echo "not ready after ${limit}s: $last" >&2
+        exit 1
+    fi
+    sleep 1
+done
+echo "ready"

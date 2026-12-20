@@ -1,0 +1,40 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+
+  config.trigger.before :up do |trigger|
+    trigger.name = "Backup"
+    trigger.info = "Backing up..."
+    trigger.run = { inline: "bash -c 'echo hi > backup.txt'" }
+    trigger.on_error = :continue
+    trigger.exit_codes = [0, 2]
+  end
+
+  config.trigger.after :up, :reload, name: "notify", warn: "Done!" do |t|
+    t.run = { path: "scripts/notify.sh", args: ["a", "b"] }
+  end
+
+  config.trigger.after :destroy, type: :command, ignore: [:halt] do |t|
+    t.run_remote = { inline: "echo goodbye", privileged: false }
+    t.only_on = ["web", /^db/]
+  end
+
+  config.trigger.before :all do |t|
+    t.abort = true
+    t.only_on = :web
+  end
+
+  config.vm.define "web" do |web|
+    web.trigger.after :provision do |t|
+      t.info = "web only"
+      t.run_remote = { inline: "uptime" }
+    end
+  end
+  config.vm.define "db1"
+  config.vm.define "db2" do |db|
+    db.trigger.before :halt do |t|
+      t.ruby do |env, machine|
+        puts "no"
+      end
+    end
+  end
+end

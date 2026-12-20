@@ -1,0 +1,70 @@
+# postgres: PostgreSQL from the PostgreSQL project's own package repository (PGDG), as a service of the catalog.
+name: postgres
+title: PostgreSQL
+description: A PostgreSQL server from the project's own package repository (apt.postgresql.org), installed and not started. At the machine's first start it makes the cluster, a database and a user whose password is made by the daemon and kept in the machine's credentials volume, and listens on all interfaces for the machines of its environment (scram-sha-256).
+licence: PostgreSQL License for the server; Debian packages under their own free-software licences (see /usr/share/doc/*/copyright in the box)
+upstream: https://www.postgresql.org/
+
+# The versions that the PostgreSQL project supports and that apt.postgresql.org has for Debian 13 on both amd64 and arm64
+# (https://www.postgresql.org/support/versioning/ and .../dists/trixie-pgdg/main/binary-{amd64,arm64}/Packages.gz, checked 2026-12-25):
+# 15, 16, 17, 18 and 19 (final releases 2027-11-11, 2028-11-09, 2029-11-08, 2030-11-14, 2031-11-19). 14 is out of support since
+# 2026-11-12 and is not carried. 17 is the default because it is the version that Debian 13 itself ships as "postgresql" (the one a
+# person who installs the distribution's package gets); the choice of the default is not made by the project's support dates. A
+# version is dropped here when the project stops supporting it.
+versions:
+  - version: "19"
+  - version: "18"
+  - version: "17"
+    default: true
+  - version: "16"
+  - version: "15"
+
+type: container
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+# What the build reaches, checked against what it fetched (e2e/scenarios/catalog_service_postgres.star): the packages of Debian,
+# the packages of PGDG, and the project's signing key (its fingerprint is pinned in build.sh).
+egress:
+  - deb.debian.org:80,443
+  - apt.postgresql.org:443
+  - www.postgresql.org:443
+
+build:
+  - script: build.sh
+
+# What the box knows of the application inside it: its unit (how it is launched), how the agent tells it answers, where its data is, and the
+# hook that sets it up at a machine's first start. The hook is a file of this folder that the build copies into the image
+# (/usr/lib/wei/hooks/first-start.sh); the daemon sends no script text to a machine.
+lifecycle:
+  ready:
+    tcp: 5432
+    exec: [pg_isready, -h, 127.0.0.1, -p, "5432"]
+  data: /var/lib/postgresql
+  hooks:
+    first_start: { script: first-start.sh }
+
+service:
+  ports:
+    - { name: postgres, guest: 5432 }
+  credentials:
+    files:
+      user: "{{user}}"
+      password: "{{password}}"
+      database: "{{database}}"
+      host: "{{host}}"
+      port: "{{port}}"
+      url: "postgres://{{user}}:{{password}}@{{host}}:{{port}}/{{database}}"
+  connection: "postgres://{{user}}@{{host}}:{{port}}/{{database}}"
+
+parameters:
+  - name: database
+    title: Database
+    description: The database that is made at the first start, owned by the user.
+    default: app
+    pattern: "^[a-z][a-z0-9_]{0,30}$"
+  - name: user
+    title: User
+    description: The role that owns the database and may log in with the password.
+    default: app
+    pattern: "^[a-z][a-z0-9_]{0,30}$"

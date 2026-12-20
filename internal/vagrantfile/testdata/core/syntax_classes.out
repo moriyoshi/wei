@@ -1,0 +1,506 @@
+classe.0.stmt 3
+classe.1.stmt !! ArgumentError
+classe.2.stmt !! ArgumentError
+classe.3.stmt "k2 #<K2:"
+classe.4.stmt "[INS]"
+classe.5.stmt "#<K3b:0"
+classe.6.stmt true
+classe.7.stmt false
+classe.8.stmt true
+classe.9.stmt [true, true, 1, true]
+classe.10.stmt [[2, 4, 6], [1, 3], 1, [3, 2, 1], 1, [1, 2], true, 6, [[1, 2], [3]], [1, 2, 3], 3, [[1, 0], [2, 1], [3, 2]], [[1, 4], [2, 5], [3, 6]], [2, 3, 4], 3, {true=>[1, 3], false=>[2]}, [[2], [1, 3]], 6, [[1, 2], [2, 3]], {1=>1, 2=>1, 3=>1}, [1, 2, 3], 2, 6, [1, 2]]
+classe.11.stmt [[:mm, [1]], true, false]
+classe.12.stmt "undefined method 'other' for an i"
+classe.13.stmt "pc"
+classe.14.stmt 4
+classe.15.stmt 8
+classe.16.stmt 1
+classe.17.stmt [9, 2]
+classe.18.stmt 3
+classe.19.stmt 6
+classe.20.stmt 7
+classe.21.stmt P2
+classe.22.stmt 5
+classe.23.stmt [P1, [P2, P1], true, true, true, true, false, -1]
+classe.24.stmt "mq"
+classe.25.stmt :cm
+classe.26.stmt 1
+classe.27.stmt Q4
+classe.28.stmt [Q6]
+classe.29.stmt [:foo]
+classe.30.stmt [:h, :mf]
+classe.31.stmt [1, 1]
+classe.32.stmt 5
+classe.33.stmt 1
+classe.34.stmt 1
+classe.35.stmt 1
+classe.36.stmt 1
+classe.37.stmt [:p, :nm]
+classe.38.stmt :p
+classe.39.stmt [:pr, :nm]
+classe.40.stmt [:a, :b]
+classe.44.stmt [:a, 4]
+classe.45.stmt 3
+classe.46.stmt :hi
+classe.47.stmt [:hi]
+classe.47.blk [:hi]
+classe.47.interp "<[:hi]>"
+classe.48.stmt 1
+classe.48.meth 1
+classe.48.blk 1
+classe.48.arg [0, 1, 2, 1, 3, 1]
+classe.48.interp "<1>"
+classe.48.lam 1
+classe.49.stmt 2
+classe.50.stmt :b
+classe.51.stmt [:a, :b, :c]
+classe.52.stmt [:new, :a]
+classe.53.stmt false
+classe.54.stmt false
+classe.55.stmt :undef
+classe.56.stmt :orig
+classe.57.stmt 1
+classe.58.stmt 1
+classe.59.stmt [U3]
+classe.60.stmt [1]
+classe.61.stmt [2]
+classe.63.stmt [1, 2]
+classe.64.stmt 3
+classe.65.stmt {:x=>1, :y=>2}
+classe.66.stmt [true, true, true]
+classe.67.stmt [1, 2]
+classe.68.stmt "#<struct Pt5 x=1, y=2>"
+classe.69.stmt "#<struct Pt6 x=1>"
+classe.70.stmt 1
+classe.71.stmt 5
+classe.72.stmt nil
+classe.73.stmt "struct size differs"
+classe.74.stmt [:x, :y]
+classe.75.stmt [1, 2]
+classe.76.stmt [1, 2]
+classe.77.stmt {"x"=>1, "y"=>2}
+classe.78.stmt 1
+classe.79.stmt Struct::Named16
+classe.80.stmt #<data Dt a=1, b=2>
+classe.81.stmt {:a=>1, :b=>2}
+classe.82.stmt 5
+classe.83.stmt ArgumentError
+classe.84.stmt 8
+classe.85.stmt [true, true, "#<data Dt a=1>"]
+classe.86.stmt [1, 2]
+classe.87.stmt [:@a]
+classe.87.meth [:@a]
+classe.87.blk [:@a]
+classe.87.arg [0, 1, 2, [:@a], 3, [:@a]]
+classe.87.interp "<[:@a]>"
+classe.87.lam [:@a]
+classe.88.stmt nil
+classe.88.meth nil
+classe.88.blk nil
+classe.88.arg [0, 1, 2, nil, 3, nil]
+classe.88.interp "<>"
+classe.88.lam nil
+classe.89.stmt [:@a, :@b]
+classe.90.stmt "#<V2:X @a=1>"
+classe.91.stmt "#<V3:X @a=1, @b=\"x\">"
+classe.92.stmt "#<Object:X>"
+classe.92.meth "#<Object:X>"
+classe.92.blk "#<Object:X>"
+classe.92.arg [0, 1, 2, "#<Object:X>", 3, "#<Object:X>"]
+classe.92.interp "<#<Object:X>>"
+classe.92.lam "#<Object:X>"
+classe.93.stmt "W1"
+classe.94.stmt nil
+classe.95.stmt StandardError
+classe.96.stmt :hi
+classe.97.stmt :mm
+classe.98.stmt :ce
+classe.99.stmt :dm
+classe.100.stmt UnboundMethod
+classe.101.stmt :a
+classe.102.stmt 5
+classe.103.stmt 3
+classe.104.stmt []
+classe.105.stmt "#<Class:W10>"
+classe.106.stmt "#<Class:#<W11:X>>"
+classe.107.stmt 2
+classe.107.meth 2
+classe.107.blk 2
+classe.107.arg [0, 1, 2, 2, 3, 2]
+classe.107.interp "<2>"
+classe.107.lam 2
+classe.108.stmt 3
+classe.108.meth 3
+classe.108.blk 3
+classe.108.arg [0, 1, 2, 3, 3, 3]
+classe.108.interp "<3>"
+classe.108.lam 3
+classe.109.stmt 1
+classe.110.stmt :s
+classe.111.stmt :nm
+classe.112.stmt [:a]
+classe.113.stmt [:a]
+classe.114.stmt true
+classe.115.stmt true
+classe.116.stmt [:CONST]
+classe.117.stmt 1
+classe.118.stmt 3
+classe.119.stmt false
+classe.120.stmt Comparable
+classe.120.meth Comparable
+classe.120.blk Comparable
+classe.120.arg [0, 1, 2, Comparable, 3, Comparable]
+classe.120.interp "<Comparable>"
+classe.120.lam Comparable
+classe.121.stmt Process::Status
+classe.121.meth Process::Status
+classe.121.blk Process::Status
+classe.121.arg [0, 1, 2, Process::Status, 3, Process::Status]
+classe.121.interp "<Process::Status>"
+classe.121.lam Process::Status
+classe.122.stmt true
+classe.122.meth true
+classe.122.blk true
+classe.122.arg [0, 1, 2, true, 3, true]
+classe.122.interp "<true>"
+classe.122.lam true
+classe.123.stmt true
+classe.123.meth true
+classe.123.blk true
+classe.123.arg [0, 1, 2, true, 3, true]
+classe.123.interp "<true>"
+classe.123.lam true
+classe.124.stmt true
+classe.124.meth true
+classe.124.blk true
+classe.124.arg [0, 1, 2, true, 3, true]
+classe.124.interp "<true>"
+classe.124.lam true
+classe.125.stmt false
+classe.125.meth false
+classe.125.blk false
+classe.125.arg [0, 1, 2, false, 3, false]
+classe.125.interp "<false>"
+classe.125.lam false
+classe.126.stmt false
+classe.126.meth false
+classe.126.blk false
+classe.126.arg [0, 1, 2, false, 3, false]
+classe.126.interp "<false>"
+classe.126.lam false
+classe.127.stmt false
+classe.127.meth false
+classe.127.blk false
+classe.127.arg [0, 1, 2, false, 3, false]
+classe.127.interp "<false>"
+classe.127.lam false
+classe.128.stmt FrozenError
+classe.129.stmt "can't modify frozen Array: [1]"
+classe.129.meth "can't modify frozen Array: [1]"
+classe.129.blk "can't modify frozen Array: [1]"
+classe.129.arg [0, 1, 2, "can't modify frozen Array: [1]", 3, "can't modify frozen Array: [1]"]
+classe.129.interp "<can't modify frozen Array: [1]>"
+classe.129.lam "can't modify frozen Array: [1]"
+classe.130.stmt !! FrozenError
+classe.130.meth !! FrozenError
+classe.130.blk !! FrozenError
+classe.130.arg !! FrozenError
+classe.130.interp !! FrozenError
+classe.130.lam !! FrozenError
+classe.131.stmt "can't modify frozen String: \"x\""
+classe.131.meth "can't modify frozen String: \"x\""
+classe.131.blk "can't modify frozen String: \"x\""
+classe.131.arg [0, 1, 2, "can't modify frozen String: \"x\"", 3, "can't modify frozen String: \"x\""]
+classe.131.interp "<can't modify frozen String: \"x\">"
+classe.131.lam "can't modify frozen String: \"x\""
+classe.132.stmt false
+classe.133.stmt false
+classe.133.meth false
+classe.133.blk false
+classe.133.arg [0, 1, 2, false, 3, false]
+classe.133.interp "<false>"
+classe.133.lam false
+classe.134.stmt true
+classe.134.meth true
+classe.134.blk true
+classe.134.arg [0, 1, 2, true, 3, true]
+classe.134.interp "<true>"
+classe.134.lam true
+classe.136.stmt true
+classe.136.meth true
+classe.136.blk true
+classe.136.arg [0, 1, 2, true, 3, true]
+classe.136.interp "<true>"
+classe.136.lam true
+classe.137.stmt true
+classe.137.meth true
+classe.137.blk true
+classe.137.arg [0, 1, 2, true, 3, true]
+classe.137.interp "<true>"
+classe.137.lam true
+classe.138.stmt true
+classe.138.meth true
+classe.138.blk true
+classe.138.arg [0, 1, 2, true, 3, true]
+classe.138.interp "<true>"
+classe.138.lam true
+classe.139.stmt true
+classe.139.meth true
+classe.139.blk true
+classe.139.arg [0, 1, 2, true, 3, true]
+classe.139.interp "<true>"
+classe.139.lam true
+classe.140.stmt true
+classe.140.meth true
+classe.140.blk true
+classe.140.arg [0, 1, 2, true, 3, true]
+classe.140.interp "<true>"
+classe.140.lam true
+classe.141.stmt true
+classe.141.meth true
+classe.141.blk true
+classe.141.arg [0, 1, 2, true, 3, true]
+classe.141.interp "<true>"
+classe.141.lam true
+classe.142.stmt true
+classe.142.meth true
+classe.142.blk true
+classe.142.arg [0, 1, 2, true, 3, true]
+classe.142.interp "<true>"
+classe.142.lam true
+classe.143.stmt true
+classe.144.stmt NilClass
+classe.145.stmt TrueClass
+classe.146.stmt false
+classe.146.meth false
+classe.146.blk false
+classe.146.arg [0, 1, 2, false, 3, false]
+classe.146.interp "<false>"
+classe.146.lam false
+classe.147.stmt false
+classe.147.meth false
+classe.147.blk false
+classe.147.arg [0, 1, 2, false, 3, false]
+classe.147.interp "<false>"
+classe.147.lam false
+classe.148.stmt []
+classe.148.meth []
+classe.148.blk []
+classe.148.arg [0, 1, 2, [], 3, []]
+classe.148.interp "<[]>"
+classe.148.lam []
+classe.149.stmt ""
+classe.149.meth ""
+classe.149.blk ""
+classe.149.arg [0, 1, 2, "", 3, ""]
+classe.149.interp "<>"
+classe.149.lam ""
+classe.150.stmt {}
+classe.150.meth {}
+classe.150.blk {}
+classe.150.arg [0, 1, 2, {}, 3, {}]
+classe.150.interp "<{}>"
+classe.150.lam {}
+classe.151.stmt "nil"
+classe.151.meth "nil"
+classe.151.blk "nil"
+classe.151.arg [0, 1, 2, "nil", 3, "nil"]
+classe.151.interp "<nil>"
+classe.151.lam "nil"
+classe.152.stmt false
+classe.152.meth false
+classe.152.blk false
+classe.152.arg [0, 1, 2, false, 3, false]
+classe.152.interp "<false>"
+classe.152.lam false
+classe.153.stmt true
+classe.153.meth true
+classe.153.blk true
+classe.153.arg [0, 1, 2, true, 3, true]
+classe.153.interp "<true>"
+classe.153.lam true
+classe.154.stmt true
+classe.154.meth true
+classe.154.blk true
+classe.154.arg [0, 1, 2, true, 3, true]
+classe.154.interp "<true>"
+classe.154.lam true
+classe.155.stmt true
+classe.155.meth true
+classe.155.blk true
+classe.155.arg [0, 1, 2, true, 3, true]
+classe.155.interp "<true>"
+classe.155.lam true
+classe.156.stmt 1
+classe.156.meth 1
+classe.156.blk 1
+classe.156.arg [0, 1, 2, 1, 3, 1]
+classe.156.interp "<1>"
+classe.156.lam 1
+classe.157.stmt true
+classe.157.meth true
+classe.157.blk true
+classe.157.arg [0, 1, 2, true, 3, true]
+classe.157.interp "<true>"
+classe.157.lam true
+classe.158.stmt true
+classe.158.meth true
+classe.158.blk true
+classe.158.arg [0, 1, 2, true, 3, true]
+classe.158.interp "<true>"
+classe.158.lam true
+classe.159.stmt "main"
+classe.159.meth "main"
+classe.159.blk "main"
+classe.159.arg [0, 1, 2, "main", 3, "main"]
+classe.159.interp "<main>"
+classe.159.lam "main"
+classe.160.stmt "main"
+classe.160.meth "main"
+classe.160.blk "main"
+classe.160.arg [0, 1, 2, "main", 3, "main"]
+classe.160.interp "<main>"
+classe.160.lam "main"
+classe.161.stmt Object
+classe.162.stmt Binding
+classe.163.stmt :nv
+classe.164.stmt 1
+classe.165.stmt true
+classe.166.stmt 2
+classe.166.meth 2
+classe.166.blk 2
+classe.166.arg [0, 1, 2, 2, 3, 2]
+classe.166.interp "<2>"
+classe.166.lam 2
+classe.167.stmt 6
+classe.167.meth 6
+classe.167.blk 6
+classe.167.arg [0, 1, 2, 6, 3, 6]
+classe.167.interp "<6>"
+classe.167.lam 6
+classe.168.stmt :ev
+classe.168.blk :ev
+classe.168.interp "<ev>"
+classe.169.stmt 3
+classe.169.meth 3
+classe.169.blk 3
+classe.169.arg [0, 1, 2, 3, 3, 3]
+classe.169.interp "<3>"
+classe.169.lam 3
+classe.170.stmt 2
+classe.171.stmt "3"
+classe.171.meth "3"
+classe.171.blk "3"
+classe.171.arg [0, 1, 2, "3", 3, "3"]
+classe.171.interp "<3>"
+classe.171.lam "3"
+
+classe.172.stmt 1
+
+classe.172.meth 1
+
+classe.172.blk 1
+
+
+classe.172.arg [0, 1, 2, 1, 3, 1]
+
+classe.172.interp "<1>"
+
+classe.172.lam 1
+classe.173.stmt :priv
+classe.173.meth :priv
+classe.173.blk :priv
+classe.173.arg [0, 1, 2, :priv, 3, :priv]
+classe.173.interp "<priv>"
+classe.173.lam :priv
+classe.174.stmt true
+classe.174.meth true
+classe.174.blk true
+classe.174.arg [0, 1, 2, true, 3, true]
+classe.174.interp "<true>"
+classe.174.lam true
+classe.175.stmt Kernel
+classe.175.meth Kernel
+classe.175.blk Kernel
+classe.175.arg [0, 1, 2, Kernel, 3, Kernel]
+classe.175.interp "<Kernel>"
+classe.175.lam Kernel
+classe.176.stmt -1
+classe.176.meth -1
+classe.176.blk -1
+classe.176.arg [0, 1, 2, -1, 3, -1]
+classe.176.interp "<-1>"
+classe.176.lam -1
+classe.177.stmt "a"
+classe.177.meth "a"
+classe.177.blk "a"
+classe.177.arg [0, 1, 2, "a", 3, "a"]
+classe.177.interp "<a>"
+classe.177.lam "a"
+classe.178.stmt 3
+classe.178.meth 3
+classe.178.blk 3
+classe.178.arg [0, 1, 2, 3, 3, 3]
+classe.178.interp "<3>"
+classe.178.lam 3
+classe.179.stmt Array
+classe.180.stmt "A"
+classe.180.meth "A"
+classe.180.blk "A"
+classe.180.arg [0, 1, 2, "A", 3, "A"]
+classe.180.interp "<A>"
+classe.180.lam "A"
+classe.181.stmt ["A", "B"]
+classe.181.meth ["A", "B"]
+classe.181.blk ["A", "B"]
+classe.181.arg [0, 1, 2, ["A", "B"], 3, ["A", "B"]]
+classe.181.interp "<[\"A\", \"B\"]>"
+classe.181.lam ["A", "B"]
+classe.182.stmt [3]
+classe.182.meth [3]
+classe.182.blk [3]
+classe.182.arg [0, 1, 2, [3], 3, [3]]
+classe.182.interp "<[3]>"
+classe.182.lam [3]
+classe.183.stmt [11, 12]
+classe.183.meth [11, 12]
+classe.183.blk [11, 12]
+classe.183.arg [0, 1, 2, [11, 12], 3, [11, 12]]
+classe.183.interp "<[11, 12]>"
+classe.183.lam [11, 12]
+classe.185.stmt 1
+classe.185.meth 1
+classe.185.blk 1
+classe.185.arg [0, 1, 2, 1, 3, 1]
+classe.185.interp "<1>"
+classe.185.lam 1
+classe.186.stmt 3
+classe.186.meth 3
+classe.186.blk 3
+classe.186.arg [0, 1, 2, 3, 3, 3]
+classe.186.interp "<3>"
+classe.186.lam 3
+classe.187.stmt 8
+classe.187.meth 8
+classe.187.blk 8
+classe.187.arg [0, 1, 2, 8, 3, 8]
+classe.187.interp "<8>"
+classe.187.lam 8
+classe.188.stmt 7
+classe.188.meth 7
+classe.188.blk 7
+classe.188.arg [0, 1, 2, 7, 3, 7]
+classe.188.interp "<7>"
+classe.188.lam 7
+classe.189.stmt "BA"
+classe.189.meth "BA"
+classe.189.blk "BA"
+classe.189.arg [0, 1, 2, "BA", 3, "BA"]
+classe.189.interp "<BA>"
+classe.189.lam "BA"
+classe.190.stmt 3
+classe.190.meth 3
+classe.190.blk 3
+classe.190.arg [0, 1, 2, 3, 3, 3]
+classe.190.interp "<3>"
+classe.190.lam 3

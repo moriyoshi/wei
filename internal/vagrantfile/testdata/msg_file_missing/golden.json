@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "Errno::ENOENT",
+    "file": "$DIR/Vagrantfile",
+    "line": 3,
+    "message": "No such file or directory @ rb_sysopen - no-such-file.txt",
+    "backtrace": [
+      "$DIR/Vagrantfile:3"
+    ]
+  }
+}

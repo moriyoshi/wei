@@ -1,0 +1,28 @@
+# The log store's native files (packaging/imbh): restored from the cache when the inputs of the build are unchanged,
+# otherwise built from the pinned sources with packaging/imbh/build-native.sh (amd64; about 8 minutes, 5.2 GB), then
+# checked against packaging/imbh/native.sha256 and unpacked by `make native`. The build does not depend on the checkout's
+# path (--remap-path-prefix), so a runner reproduces the pinned checksum or the step fails.
+# Needs `make tools` first (the build uses Go for bao).
+name: imbh-native
+description: Build or restore the log store's native files and install them with make native
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: packaging/imbh/out/imbh-native.tar.xz
+        key: imbh-native-amd64-${{ hashFiles('packaging/imbh/native.sha256', 'packaging/imbh/pins.env', 'packaging/imbh/build-native.sh', 'packaging/imbh/merge.ld', 'packaging/imbh/shim/**') }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      name: Rust toolchain (the pinned one)
+      shell: bash
+      run: |
+        . packaging/imbh/pins.env
+        rustup toolchain install --profile minimal "$RUST_TOOLCHAIN"
+    - if: steps.cache.outputs.cache-hit != 'true'
+      name: Build the native files
+      shell: bash
+      run: PATH="$PWD/.tools/go/bin:$PATH" GOTOOLCHAIN=local JOBS=4 packaging/imbh/build-native.sh amd64
+    - name: Install them (checked against native.sha256)
+      shell: bash
+      run: make native NATIVE_URL="$PWD/packaging/imbh/out/imbh-native.tar.xz"

@@ -1,0 +1,26 @@
+Vagrant.require_version ">= 2.0.0", "< 3"
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+
+  # Plugins are never installed here, so the plugin branches don't run.
+  if Vagrant.has_plugin?("vagrant-vbguest")
+    config.vbguest.auto_update = false
+  end
+  if Vagrant.has_plugin?("vagrant-hostmanager", ">= 1.8")
+    config.hostmanager.enabled = true
+  end
+  config.vm.hostname = Vagrant.has_plugin?("vagrant-disksize") ? "with" : "without"
+
+  # Settings of plugins that the Vagrantfile doesn't guard are only warnings.
+  config.hostmanager.manage_host = true
+  config.hostmanager.aliases = %w[a.local b.local]
+  config.cache.scope = :box
+
+  config.vagrant.plugins = ["vagrant-disksize", "vagrant-vbguest"]
+  config.vagrant.host = :detect
+  config.vagrant.sensitive = ["s3cret", ENV["TOKEN_NOT_SET"]]
+
+  puts "Vagrant #{Vagrant::VERSION} #{Vagrant.version?(">= 2.2") ? "new" : "old"}"
+  puts Vagrant.plugin("2").manager.registered.inspect
+end

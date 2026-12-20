@@ -1,0 +1,79 @@
+# rustfs: RustFS, an S3-compatible object store, from the project's release binary, as a service of the catalog.
+name: rustfs
+title: RustFS
+description: A single-node RustFS server (an S3-compatible object store) from the project's release binary, installed and not started. At the machine's first start it listens on all interfaces for S3 on port 9000 (and its console on 9001), with an access key and a secret key that are kept in the machine's credentials volume. Objects are stored under /var/lib/rustfs.
+licence: Apache License 2.0 for RustFS (the project's licence, https://github.com/rustfs/rustfs/blob/main/LICENSE); Debian packages under their own free-software licences
+upstream: https://rustfs.com/
+# A young project: the release is 1.1 and its own notes list known limitations and S3 compatibility tests that still fail.
+status: preview
+
+# The release of the project's server that is current (https://github.com/rustfs/rustfs/releases, 1.1.0 of 2026-12-18, checked 2026-12-25; a
+# normal release, not marked pre-release). The files are the static musl builds (they need nothing of the system's libraries), pinned
+# below with the SHA-256 that the release publishes in its SHA256SUMS, for each architecture; moving to a newer release is a new version
+# here with new sums.
+versions:
+  - version: "1.1.0"
+    default: true
+
+type: container
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+# What the build reaches: Debian's packages (unzip, to open the release's file, and binutils, to strip the binary), the release
+# (github.com sends the file on to release-assets.githubusercontent.com), and nothing else.
+egress:
+  - deb.debian.org:80,443
+  - github.com:443
+  - release-assets.githubusercontent.com:443
+
+downloads:
+  - name: rustfs
+    urls:
+      amd64: https://github.com/rustfs/rustfs/releases/download/{{version}}/rustfs-linux-x86_64-musl-v{{version}}.zip
+      arm64: https://github.com/rustfs/rustfs/releases/download/{{version}}/rustfs-linux-aarch64-musl-v{{version}}.zip
+    sha256:
+      amd64: 13774255d281bd54e0b8d44c63dc9e6923b64fe347eedfd23a2177733a108018
+      arm64: 5677ac0ffcfbdf25a43242194afbe9d0f5f36a3f9d834deb75f3571b60cde1c5
+
+build:
+  - script: build.sh
+
+# What the box knows of the application inside it: its unit (how it is launched), how the agent tells it answers, where its data is, and the
+# hook that sets it up at a machine's first start. The hook is a file of this folder that the build copies into the image
+# (/usr/lib/wei/hooks/first-start.sh); the daemon sends no script text to a machine.
+lifecycle:
+  launcher:
+    unit: rustfs.service
+  ready:
+    tcp: 9000
+    # The server's own health route on its S3 port, which needs no credentials (bash's /dev/tcp: no client library, nothing in the log).
+    exec:
+      - bash
+      - -c
+      - 'exec 3<>/dev/tcp/127.0.0.1/9000 && printf "GET /health HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3 && head -n 1 <&3 | grep -q " 200 "'
+  data: /var/lib/rustfs
+  hooks:
+    first_start: { script: first-start.sh }
+
+service:
+  ports:
+    - { name: s3, guest: 9000 }
+    - { name: console, guest: 9001 }
+  credentials:
+    files:
+      access_key: "{{access_key}}"
+      secret_key: "{{password}}"
+      password: "{{password}}"
+      endpoint: "http://{{host}}:{{port}}"
+      host: "{{host}}"
+      port: "{{port}}"
+      region: us-east-1
+      url: "http://{{access_key}}:{{password}}@{{host}}:{{port}}"
+  connection: "http://{{host}}:{{port}}"
+
+parameters:
+  - name: access_key
+    title: Access key
+    description: The access key of the one account (the root account of the server); its secret key is the password.
+    default: app
+    pattern: "^[A-Za-z][A-Za-z0-9_-]{2,30}$"

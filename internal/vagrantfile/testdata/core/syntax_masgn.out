@@ -1,0 +1,374 @@
+masgn.0.stmt [1, 2]
+masgn.0.meth [1, 2]
+masgn.0.blk [1, 2]
+masgn.0.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.0.interp "<[1, 2]>"
+masgn.0.lam [1, 2]
+masgn.1.stmt [1, 2]
+masgn.1.meth [1, 2]
+masgn.1.blk [1, 2]
+masgn.1.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.1.interp "<[1, 2]>"
+masgn.1.lam [1, 2]
+masgn.2.stmt [1, nil]
+masgn.2.meth [1, nil]
+masgn.2.blk [1, nil]
+masgn.2.arg [0, 1, 2, [1, nil], 3, [1, nil]]
+masgn.2.interp "<[1, nil]>"
+masgn.2.lam [1, nil]
+masgn.3.stmt [1, 2]
+masgn.3.meth [1, 2]
+masgn.3.blk [1, 2]
+masgn.3.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.3.interp "<[1, 2]>"
+masgn.3.lam [1, 2]
+masgn.4.stmt [1, [2, 3]]
+masgn.4.meth [1, [2, 3]]
+masgn.4.blk [1, [2, 3]]
+masgn.4.arg [0, 1, 2, [1, [2, 3]], 3, [1, [2, 3]]]
+masgn.4.interp "<[1, [2, 3]]>"
+masgn.4.lam [1, [2, 3]]
+masgn.5.stmt [[1, 2], 3]
+masgn.5.meth [[1, 2], 3]
+masgn.5.blk [[1, 2], 3]
+masgn.5.arg [0, 1, 2, [[1, 2], 3], 3, [[1, 2], 3]]
+masgn.5.interp "<[[1, 2], 3]>"
+masgn.5.lam [[1, 2], 3]
+masgn.6.stmt [1, [2, 3], 4]
+masgn.6.meth [1, [2, 3], 4]
+masgn.6.blk [1, [2, 3], 4]
+masgn.6.arg [0, 1, 2, [1, [2, 3], 4], 3, [1, [2, 3], 4]]
+masgn.6.interp "<[1, [2, 3], 4]>"
+masgn.6.lam [1, [2, 3], 4]
+masgn.7.stmt [1, [], nil]
+masgn.7.meth [1, [], nil]
+masgn.7.blk [1, [], nil]
+masgn.7.arg [0, 1, 2, [1, [], nil], 3, [1, [], nil]]
+masgn.7.interp "<[1, [], nil]>"
+masgn.7.lam [1, [], nil]
+masgn.8.stmt [1, 2]
+masgn.8.meth [1, 2]
+masgn.8.blk [1, 2]
+masgn.8.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.8.interp "<[1, 2]>"
+masgn.8.lam [1, 2]
+masgn.9.stmt [nil]
+masgn.9.meth [nil]
+masgn.9.blk [nil]
+masgn.9.arg [0, 1, 2, [nil], 3, [nil]]
+masgn.9.interp "<[nil]>"
+masgn.9.lam [nil]
+masgn.10.stmt [1]
+masgn.10.meth [1]
+masgn.10.blk [1]
+masgn.10.arg [0, 1, 2, [1], 3, [1]]
+masgn.10.interp "<[1]>"
+masgn.10.lam [1]
+masgn.11.stmt 5
+masgn.11.meth 5
+masgn.11.blk 5
+masgn.11.arg [0, 1, 2, 5, 3, 5]
+masgn.11.interp "<5>"
+masgn.11.lam 5
+masgn.12.stmt [1, 2, 3, 4]
+masgn.12.meth [1, 2, 3, 4]
+masgn.12.blk [1, 2, 3, 4]
+masgn.12.arg [0, 1, 2, [1, 2, 3, 4], 3, [1, 2, 3, 4]]
+masgn.12.interp "<[1, 2, 3, 4]>"
+masgn.12.lam [1, 2, 3, 4]
+masgn.13.stmt [1, 2, [3, 4], 5]
+masgn.13.meth [1, 2, [3, 4], 5]
+masgn.13.blk [1, 2, [3, 4], 5]
+masgn.13.arg [0, 1, 2, [1, 2, [3, 4], 5], 3, [1, 2, [3, 4], 5]]
+masgn.13.interp "<[1, 2, [3, 4], 5]>"
+masgn.13.lam [1, 2, [3, 4], 5]
+masgn.14.stmt [1, 2, 3]
+masgn.14.meth [1, 2, 3]
+masgn.14.blk [1, 2, 3]
+masgn.14.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+masgn.14.interp "<[1, 2, 3]>"
+masgn.14.lam [1, 2, 3]
+masgn.15.stmt [1, 2, 3, 4]
+masgn.15.meth [1, 2, 3, 4]
+masgn.15.blk [1, 2, 3, 4]
+masgn.15.arg [0, 1, 2, [1, 2, 3, 4], 3, [1, 2, 3, 4]]
+masgn.15.interp "<[1, 2, 3, 4]>"
+masgn.15.lam [1, 2, 3, 4]
+masgn.16.stmt [nil, 1]
+masgn.16.meth [nil, 1]
+masgn.16.blk [nil, 1]
+masgn.16.arg [0, 1, 2, [nil, 1], 3, [1, 1]]
+masgn.16.interp "<[nil, 1]>"
+masgn.16.lam [nil, 1]
+masgn.17.stmt [2, 1]
+masgn.17.meth [2, 1]
+masgn.17.blk [2, 1]
+masgn.17.arg [0, 1, 2, [2, 1], 3, [2, 1]]
+masgn.17.interp "<[2, 1]>"
+masgn.17.lam [2, 1]
+masgn.18.stmt [3, 3]
+masgn.18.meth [3, 3]
+masgn.18.blk [3, 3]
+masgn.18.arg [0, 1, 2, [3, 3], 3, [3, 3]]
+masgn.18.interp "<[3, 3]>"
+masgn.18.lam [3, 3]
+masgn.19.stmt [1]
+masgn.19.meth [1]
+masgn.19.blk [1]
+masgn.19.arg [0, 1, 2, [1], 3, [1]]
+masgn.19.interp "<[1]>"
+masgn.19.lam [1]
+masgn.20.stmt []
+masgn.20.meth []
+masgn.20.blk []
+masgn.20.arg [0, 1, 2, [], 3, []]
+masgn.20.interp "<[]>"
+masgn.20.lam []
+masgn.21.stmt [1, 2]
+masgn.21.meth [1, 2]
+masgn.21.blk [1, 2]
+masgn.21.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.21.interp "<[1, 2]>"
+masgn.21.lam [1, 2]
+masgn.22.stmt [1, 2]
+masgn.22.meth [1, 2]
+masgn.22.blk [1, 2]
+masgn.22.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.22.interp "<[1, 2]>"
+masgn.22.lam [1, 2]
+masgn.23.stmt [1, 2, 3, 4]
+masgn.23.meth [1, 2, 3, 4]
+masgn.23.blk [1, 2, 3, 4]
+masgn.23.arg [0, 1, 2, [1, 2, 3, 4], 3, [1, 2, 3, 4]]
+masgn.23.interp "<[1, 2, 3, 4]>"
+masgn.23.lam [1, 2, 3, 4]
+masgn.24.stmt [1, 2]
+masgn.24.meth [1, 2]
+masgn.24.blk [1, 2]
+masgn.24.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.24.interp "<[1, 2]>"
+masgn.24.lam [1, 2]
+masgn.25.stmt {:a=>1, :b=>2}
+masgn.25.meth {:a=>1, :b=>2}
+masgn.25.blk {:a=>1, :b=>2}
+masgn.25.arg [0, 1, 2, {:a=>1, :b=>2}, 3, {:a=>1, :b=>2}]
+masgn.25.interp "<{a: 1, b: 2}>"
+masgn.25.lam {:a=>1, :b=>2}
+masgn.26.stmt [3, 4]
+masgn.27.stmt [5, 6]
+masgn.27.meth [5, 6]
+masgn.27.blk [5, 6]
+masgn.27.arg [0, 1, 2, [5, 6], 3, [5, 6]]
+masgn.27.interp "<[5, 6]>"
+masgn.27.lam [5, 6]
+masgn.28.stmt [{:x=>1}, nil]
+masgn.28.meth [{:x=>1}, nil]
+masgn.28.blk [{:x=>1}, nil]
+masgn.28.arg [0, 1, 2, [{:x=>1}, nil], 3, [{:x=>1}, nil]]
+masgn.28.interp "<[{x: 1}, nil]>"
+masgn.28.lam [{:x=>1}, nil]
+masgn.29.stmt [nil, nil]
+masgn.29.meth [nil, nil]
+masgn.29.blk [nil, nil]
+masgn.29.arg [0, 1, 2, [nil, nil], 3, [nil, nil]]
+masgn.29.interp "<[nil, nil]>"
+masgn.29.lam [nil, nil]
+masgn.30.stmt [nil, 1]
+masgn.30.meth [nil, 1]
+masgn.30.blk [nil, 1]
+masgn.30.arg [0, 1, 2, [nil, 1], 3, [nil, 1]]
+masgn.30.interp "<[nil, 1]>"
+masgn.30.lam [nil, 1]
+masgn.31.stmt [1, 2]
+masgn.31.meth [1, 2]
+masgn.31.blk [1, 2]
+masgn.31.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.31.interp "<[1, 2]>"
+masgn.31.lam [1, 2]
+masgn.32.stmt [1, 2]
+masgn.32.meth [1, 2]
+masgn.32.blk [1, 2]
+masgn.32.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.32.interp "<[1, 2]>"
+masgn.32.lam [1, 2]
+masgn.33.stmt [1, 2]
+masgn.33.blk [1, 2]
+masgn.33.interp "<[1, 2]>"
+masgn.34.stmt [1, 2, 3]
+masgn.34.blk [1, 2, 3]
+masgn.34.interp "<[1, 2, 3]>"
+masgn.35.stmt [1, 2]
+masgn.35.meth [1, 2]
+masgn.35.blk [1, 2]
+masgn.35.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.35.interp "<[1, 2]>"
+masgn.35.lam [1, 2]
+masgn.36.stmt [1, 2]
+masgn.36.meth [1, 2]
+masgn.36.blk [1, 2]
+masgn.36.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.36.interp "<[1, 2]>"
+masgn.36.lam [1, 2]
+masgn.37.stmt [1, 2]
+masgn.38.stmt [1, 2]
+masgn.38.meth [1, 2]
+masgn.38.blk [1, 2]
+masgn.38.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.38.interp "<[1, 2]>"
+masgn.38.lam [1, 2]
+masgn.39.stmt [1, 2, nil]
+masgn.39.meth [1, 2, nil]
+masgn.39.blk [1, 2, nil]
+masgn.39.arg [0, 1, 2, [1, 2, nil], 3, [1, 2, nil]]
+masgn.39.interp "<[1, 2, nil]>"
+masgn.39.lam [1, 2, nil]
+masgn.40.stmt [[1, 2], 3]
+masgn.40.meth [[1, 2], 3]
+masgn.40.blk [[1, 2], 3]
+masgn.40.arg [0, 1, 2, [[1, 2], 3], 3, [[1, 2], 3]]
+masgn.40.interp "<[[1, 2], 3]>"
+masgn.40.lam [[1, 2], 3]
+masgn.41.stmt [[], 1]
+masgn.41.meth [[], 1]
+masgn.41.blk [[], 1]
+masgn.41.arg [0, 1, 2, [[], 1], 3, [[], 1]]
+masgn.41.interp "<[[], 1]>"
+masgn.41.lam [[], 1]
+masgn.42.stmt [nil, []]
+masgn.42.meth [nil, []]
+masgn.42.blk [nil, []]
+masgn.42.arg [0, 1, 2, [nil, []], 3, [nil, []]]
+masgn.42.interp "<[nil, []]>"
+masgn.42.lam [nil, []]
+masgn.43.stmt [nil, []]
+masgn.43.meth [nil, []]
+masgn.43.blk [nil, []]
+masgn.43.arg [0, 1, 2, [nil, []], 3, [nil, []]]
+masgn.43.interp "<[nil, []]>"
+masgn.43.lam [nil, []]
+masgn.44.stmt [1, 2, nil]
+masgn.44.meth [1, 2, nil]
+masgn.44.blk [1, 2, nil]
+masgn.44.arg [0, 1, 2, [1, 2, nil], 3, [1, 2, nil]]
+masgn.44.interp "<[1, 2, nil]>"
+masgn.44.lam [1, 2, nil]
+masgn.45.stmt [1, nil, nil]
+masgn.45.meth [1, nil, nil]
+masgn.45.blk [1, nil, nil]
+masgn.45.arg [0, 1, 2, [1, nil, nil], 3, [1, nil, nil]]
+masgn.45.interp "<[1, nil, nil]>"
+masgn.45.lam [1, nil, nil]
+masgn.46.stmt [1, 2]
+masgn.46.meth [1, 2]
+masgn.46.blk [1, 2]
+masgn.46.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.46.interp "<[1, 2]>"
+masgn.46.lam [1, 2]
+masgn.47.stmt [2, 3]
+masgn.47.meth [2, 3]
+masgn.47.blk [2, 3]
+masgn.47.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+masgn.47.interp "<[2, 3]>"
+masgn.47.lam [2, 3]
+masgn.48.stmt [1, 2, [1, 2, 3]]
+masgn.48.meth [1, 2, [1, 2, 3]]
+masgn.48.blk [1, 2, [1, 2, 3]]
+masgn.48.arg [0, 1, 2, [1, 2, [1, 2, 3]], 3, [1, 2, [1, 2, 3]]]
+masgn.48.interp "<[1, 2, [1, 2, 3]]>"
+masgn.48.lam [1, 2, [1, 2, 3]]
+masgn.49.stmt ["ab", nil]
+masgn.49.meth ["ab", nil]
+masgn.49.blk ["ab", nil]
+masgn.49.arg [0, 1, 2, ["ab", nil], 3, ["ab", nil]]
+masgn.49.interp "<[\"ab\", nil]>"
+masgn.49.lam ["ab", nil]
+masgn.50.stmt ["a", ["b", "c"]]
+masgn.50.meth ["a", ["b", "c"]]
+masgn.50.blk ["a", ["b", "c"]]
+masgn.50.arg [0, 1, 2, ["a", ["b", "c"]], 3, ["a", ["b", "c"]]]
+masgn.50.interp "<[\"a\", [\"b\", \"c\"]]>"
+masgn.50.lam ["a", ["b", "c"]]
+masgn.51.stmt [[1], [2]]
+masgn.51.meth [[1], [2]]
+masgn.51.blk [[1], [2]]
+masgn.51.arg [0, 1, 2, [[1], [2]], 3, [[1], [2]]]
+masgn.51.interp "<[[1], [2]]>"
+masgn.51.lam [[1], [2]]
+masgn.52.stmt [:a, 1]
+masgn.52.meth [:a, 1]
+masgn.52.blk [:a, 1]
+masgn.52.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+masgn.52.interp "<[:a, 1]>"
+masgn.52.lam [:a, 1]
+masgn.53.stmt [3, 7]
+masgn.53.meth [3, 7]
+masgn.53.blk [3, 7]
+masgn.53.arg [0, 1, 2, [3, 7], 3, [3, 7]]
+masgn.53.interp "<[3, 7]>"
+masgn.53.lam [3, 7]
+masgn.54.stmt [[1, 2, 3]]
+masgn.54.meth [[1, 2, 3]]
+masgn.54.blk [[1, 2, 3]]
+masgn.54.arg [0, 1, 2, [[1, 2, 3]], 3, [[1, 2, 3]]]
+masgn.54.interp "<[[1, 2, 3]]>"
+masgn.54.lam [[1, 2, 3]]
+masgn.55.stmt [[1, [2, 3]]]
+masgn.55.meth [[1, [2, 3]]]
+masgn.55.blk [[1, [2, 3]]]
+masgn.55.arg [0, 1, 2, [[1, [2, 3]]], 3, [[1, [2, 3]]]]
+masgn.55.interp "<[[1, [2, 3]]]>"
+masgn.55.lam [[1, [2, 3]]]
+masgn.56.stmt [[[1, 2], 3]]
+masgn.56.meth [[[1, 2], 3]]
+masgn.56.blk [[[1, 2], 3]]
+masgn.56.arg [0, 1, 2, [[[1, 2], 3]], 3, [[[1, 2], 3]]]
+masgn.56.interp "<[[[1, 2], 3]]>"
+masgn.56.lam [[[1, 2], 3]]
+masgn.57.stmt [[:a, 1]]
+masgn.57.meth [[:a, 1]]
+masgn.57.blk [[:a, 1]]
+masgn.57.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+masgn.57.interp "<[[:a, 1]]>"
+masgn.57.lam [[:a, 1]]
+masgn.58.stmt [[:a, 1]]
+masgn.58.meth [[:a, 1]]
+masgn.58.blk [[:a, 1]]
+masgn.58.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+masgn.58.interp "<[[:a, 1]]>"
+masgn.58.lam [[:a, 1]]
+masgn.59.stmt [[1, 2, 0]]
+masgn.59.meth [[1, 2, 0]]
+masgn.59.blk [[1, 2, 0]]
+masgn.59.arg [0, 1, 2, [[1, 2, 0]], 3, [[1, 2, 0]]]
+masgn.59.interp "<[[1, 2, 0]]>"
+masgn.59.lam [[1, 2, 0]]
+masgn.60.stmt [1, 2]
+masgn.60.meth [1, 2]
+masgn.60.blk [1, 2]
+masgn.60.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.60.interp "<[1, 2]>"
+masgn.60.lam [1, 2]
+masgn.61.stmt [1, 2]
+masgn.61.meth [1, 2]
+masgn.61.blk [1, 2]
+masgn.61.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+masgn.61.interp "<[1, 2]>"
+masgn.61.lam [1, 2]
+masgn.62.stmt 1
+masgn.62.meth 1
+masgn.62.blk 1
+masgn.62.arg [0, 1, 2, 1, 3, 1]
+masgn.62.interp "<1>"
+masgn.62.lam 1
+masgn.63.stmt nil
+masgn.63.meth nil
+masgn.63.blk nil
+masgn.63.arg [0, 1, 2, nil, 3, nil]
+masgn.63.interp "<>"
+masgn.63.lam nil
+masgn.64.stmt [7, 8]
+masgn.64.blk [7, 8]
+masgn.64.interp "<[7, 8]>"
+masgn.65.stmt [7, 8]
+masgn.65.blk [7, 8]
+masgn.65.interp "<[7, 8]>"

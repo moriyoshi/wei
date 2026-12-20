@@ -1,0 +1,19 @@
+: open
+
+event: status
+data: {"machine": "web", "enabled": true, "source": "person", "state": "following", "reader": "systemd journal", "last_record_at": "2026-12-17T09:25:46.408346Z", "records": 10, "bytes": 4096, "oldest": "2026-12-17T09:25:46.407978Z", "dropped": {"rate": 5300, "control": 1, "truncated": 1}, "gaps": 1}
+
+id: 0000000000000002
+event: record
+data: {"id": "0000000000000002", "kind": "entry", "time": "2026-12-17T09:25:46.408298Z", "received_at": "2026-12-17T09:25:46.408303Z", "severity": "info", "unit": "nginx.service", "identifier": "nginx", "pid": 412, "boot": "00000000000547070000000000000001", "message": "listening on 0.0.0.0:80"}
+
+id: 0000000000000003
+event: record
+data: {"id": "0000000000000003", "kind": "entry", "time": "2026-12-17T09:25:46.408298Z", "received_at": "2026-12-17T09:25:46.408303Z", "severity": "err", "unit": "nginx.service", "identifier": "nginx", "pid": 412, "boot": "00000000000547070000000000000001", "message": "upstream timed out (110: Connection timed out)"}
+
+event: status
+data: {"machine": "web", "enabled": true, "source": "project", "state": "waiting", "reason": "the machine is not running", "records": 10, "bytes": 4096}
+
+event: lagged
+data: {}
+

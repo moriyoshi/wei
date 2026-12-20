@@ -1,0 +1,150 @@
+wei
+===============
+
+This product includes software developed by the Linux Containers project
+(https://linuxcontainers.org), used under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0).
+
+Imported as modules (unchanged)
+-------------------------------
+
+  github.com/lxc/incus/v7                 client, shared/api, shared/resources
+  github.com/lxc/incus-os/incus-osd/api   API types for the IncusOS-compatible API
+  github.com/lxc/incus-os/incus-osd/cli   used in tests only, to check that the
+                                          upstream `incus admin os` client can read
+                                          this daemon's replies
+
+Adapted from lxc/incus-os (incus-osd), Apache-2.0
+--------------------------------------------------
+
+The following files reimplement or adapt parts of incus-osd's REST server. They
+carry their own notice in the file header, and were changed as described.
+
+  internal/rest/osapi/respond.go   from incus-osd/internal/rest/response:
+                                   the Incus response envelope, trimmed to what
+                                   the IncusOS-compatible API sends.
+  internal/rest/osapi/proxy.go     from getAPIRoot in internal/rest/api_root.go:
+                                   X-IncusOS-Proxy prefixing of returned links.
+                                   Changed: the header is validated, and the
+                                   value incusd appended is used rather than a
+                                   client-supplied first value.
+  internal/rest/osapi/routes.go    the list of routes registered in
+                                   internal/rest/server.go, used to answer 501
+                                   for features this host doesn't have.
+  internal/system/journal.go       from apiDebugLog in internal/rest/api_debug.go.
+                                   Changed: every parameter is validated and
+                                   values are attached with "=" so none can be
+                                   read as an option; output is capped and
+                                   credentials are redacted.
+  internal/rest/osapi/*.go,
+  internal/incusapp/*.go           the shapes of the replies and the
+                                   reply-first-then-act behaviour of changes to
+                                   the primary application follow
+                                   internal/rest/api_*.go.
+
+Nothing was taken from lxc/incus-os's applyDefaults or its sysext, ZFS, TPM or
+Secure Boot code: this daemon runs on ordinary Linux hosts and does not claim
+to be IncusOS.
+
+Ported in part from ararat-web (Apache-2.0)
+-------------------------------------------
+
+The SPICE client in the browser (internal/screen/spice, internal/screen/client,
+cmd/wei-screen, compiled to WebAssembly) uses code ported in part from
+github.com/hyecompany/ararat-web, Apache-2.0,
+Copyright (C) 2026 Hye Hosting LLC & Hye Ararat contributors.
+Each of these files carries a "ported from" note in its header:
+
+  internal/screen/spice/constants.go  constant names and values follow
+                                      spice-native/src/wire/constants.rs
+  internal/screen/spice/link.go       link message layout and capability helpers:
+                                      spice-native/src/engine/link.rs
+  internal/screen/spice/display.go    display message layouts:
+                                      spice-native/src/wire/parsers.rs, display_draw.rs
+  internal/screen/spice/image.go      image descriptor and bitmap layout:
+                                      spice-native/src/display_draw.rs, codecs/bitmap.rs
+  internal/screen/spice/lz4.go        SPICE LZ4 image framing and checks:
+                                      spice-native/src/codecs/lz4.rs
+  internal/screen/spice/lz.go         SPICE LZ (LZ_RGB) decoder:
+                                      spice-native/src/codecs/lz.rs, codecs/util.rs
+
+The other files of those packages were written from the public SPICE protocol
+documentation; the message structures in internal/screen/spice/msgs.go were compared
+with spice-native/src/wire/parsers.rs. The agent capability numbers and the clipboard
+message layouts were checked against the BSD-licensed spice-protocol headers (vd_agent.h,
+enums.h, qxl_dev.h). No code from spice-gtk, spice-common or spice-html5 was used.
+
+Compiled into the guest agent (graphical desktop)
+-------------------------------------------------
+
+Their copyright and licence texts are in the source folders, next to the files:
+
+  internal/screen/compositor/fontdata/       Shinonome 16 dot font (public domain),
+                                             COPYRIGHT-shinonome
+  internal/screen/compositor/keymaps/        every keyboard layout and variant
+                                             of xkeyboard-config (MIT/X11 style),
+                                             COPYRIGHT-xkeyboard-config
+  internal/screen/compositor/wl/protocols/   Wayland protocol descriptions
+                                             (MIT), COPYRIGHT-wayland and
+                                             COPYRIGHT-wayland-protocols
+
+Linked into the daemon for the MCP endpoint (docs/mcp.md)
+---------------------------------------------------------
+
+  github.com/modelcontextprotocol/go-sdk   the Model Context Protocol server
+                                           (MIT, moving to Apache-2.0; its
+                                           LICENSE says which applies to which
+                                           contribution)
+  github.com/google/jsonschema-go          JSON schemas of the tools (MIT)
+  github.com/segmentio/encoding, asm       fast JSON, used by the SDK (MIT)
+  github.com/yosida95/uritemplate/v3       used by the SDK (BSD-3-Clause)
+  golang.org/x/oauth2, golang.org/x/time   used by the SDK (BSD-3-Clause)
+  github.com/mattn/go-runewidth            how many cells a character takes in
+                                           the terminal emulator (MIT)
+  github.com/clipperhouse/uax29            used by go-runewidth (MIT)
+
+The terminal emulator itself (internal/termsession/vt) is original code.
+
+Compiled into the command line program (reading Vagrantfiles without Ruby)
+---------------------------------------------------------------------------
+
+internal/mruby/mruby.wasm is mruby built for WebAssembly, and internal/mruby/wasm/ is that
+file translated to Go. scripts/ruby/versions.env names the versions, and
+scripts/ruby/build-wasm.sh and scripts/ruby/gen-go.sh make them again.
+
+  mruby 4.1.1 and the gems of its own release that we build in (MIT, Copyright (c) 2010- mruby
+                                 developers; the licence text is the LICENSE of the mruby
+                                 release). Its compiler is the Prism parser (MIT, Copyright
+                                 2022-present Shopify Inc.; checked in the release:
+                                 mrbgems/mruby-compiler/lib/prism/LICENSE.md).
+  wasi-libc, built into the file  from Debian's package wasi-libc (its own licences: Apache-2.0
+                                 with LLVM exceptions, MIT and BSD parts; dlmalloc is public
+                                 domain). The package's copyright file is the authority.
+  github.com/goccy/wasm2go       the translator, used when the Go code is made, and its runtime,
+                                 which is copied into internal/mruby/wasm/base (MIT, Copyright (c)
+                                 2026 Masaaki Goshima): internal/mruby/wasm/LICENSE.wasm2go
+  gopkg.in/yaml.v3               reads YAML for the built-in Ruby (internal/vagrantfile/yaml.go);
+                                 it is a dependency of the project already (MIT and Apache-2.0,
+                                 see its LICENSE and NOTICE in the Go module cache)
+
+The Ruby code that we added (internal/vagrantfile/prelude.rb and rblib/) and the glue in C
+(internal/mruby/c/gem/mruby-host) were written for this project from the public documentation
+of Ruby and Vagrant. They copy nothing from Vagrant, whose source is not under an open source
+licence.
+
+Bundled in the web UI
+---------------------
+
+  web/public/fonts/krub/   the Krub typeface (SIL Open Font License 1.1), Copyright 2018 The
+                        Krub Project Authors (https://github.com/cadsondemak/Krub), by Cadson
+                        Demak. Subset and converted to WOFF2; the licence is OFL.txt there.
+  docs/.vitepress/theme/fonts/  the same files, for the documentation website (not in the package).
+
+The wei logo
+------------
+
+The mark (assets/logo.svg, a 维 character) is the project's own artwork. It is in the web UI (inline, in its
+colours of each theme, and as the tab icon), in the WSL image (the distribution's icon) and in the MSIX
+package's logos, drawn from that one file by scripts/logo/render.sh. The files assets/logo.ai and
+assets/logo.webp are sources and are not in any package. The Apache License covers the artwork as it covers the
+code; as its section 6 says, it gives no right to use the project's name or logo as a mark of your own.

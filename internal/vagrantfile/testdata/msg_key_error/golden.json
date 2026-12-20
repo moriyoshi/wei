@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "KeyError",
+    "file": "$DIR/Vagrantfile",
+    "line": 2,
+    "message": "key not found: \"DEFINITELY_NOT_SET_VAR\"",
+    "backtrace": [
+      "$DIR/Vagrantfile:2"
+    ]
+  }
+}

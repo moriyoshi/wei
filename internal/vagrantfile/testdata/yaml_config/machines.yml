@@ -1,0 +1,11 @@
+box: images:ubuntu/24.04/cloud
+machines:
+  - name: alpha
+    ip: 192.168.60.11
+    cpus: 2
+    memory: 1024
+    ports:
+      - {guest: 80, host: 8081}
+  - name: beta
+    ip: 192.168.60.12
+    memory: 2GB

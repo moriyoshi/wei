@@ -1,0 +1,110 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "b",
+        "line": 39,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 2,
+        "memory_mib": 512,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "d(1/256) c(1/1024) a(2/512) b(2/512) NoMethodError true b(2/512) d(1/256)"
+            },
+            "line": 43
+          }
+        ]
+      },
+      {
+        "name": "a",
+        "line": 39,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 2,
+        "memory_mib": 512,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "d(1/256) c(1/1024) a(2/512) b(2/512) NoMethodError true b(2/512) d(1/256)"
+            },
+            "line": 43
+          }
+        ]
+      },
+      {
+        "name": "c",
+        "line": 39,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 1,
+        "memory_mib": 1024,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "d(1/256) c(1/1024) a(2/512) b(2/512) NoMethodError true b(2/512) d(1/256)"
+            },
+            "line": 43
+          }
+        ]
+      },
+      {
+        "name": "d",
+        "line": 39,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 1,
+        "memory_mib": 256,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "d(1/256) c(1/1024) a(2/512) b(2/512) NoMethodError true b(2/512) d(1/256)"
+            },
+            "line": 43
+          }
+        ]
+      }
+    ]
+  }
+}

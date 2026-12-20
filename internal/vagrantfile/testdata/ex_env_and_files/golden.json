@@ -1,0 +1,58 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "prod-host",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": "$DIR/scripts",
+            "guest": "/opt/scripts",
+            "line": 14
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "a.sh",
+            "options": {
+              "path": "scripts/a.sh"
+            },
+            "line": 12
+          },
+          {
+            "type": "shell",
+            "name": "b.sh",
+            "options": {
+              "path": "scripts/b.sh"
+            },
+            "line": 12
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "2 lines, 17 bytes, [\"x\", \"y\", \"z\"]"
+            },
+            "line": 13
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "Vagrantfile,.rb,a/b,false,true,/tmp/x,true"
+            },
+            "line": 15
+          }
+        ]
+      }
+    ]
+  }
+}

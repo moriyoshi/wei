@@ -1,0 +1,107 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "app",
+        "line": 5,
+        "primary": true,
+        "autostart": true,
+        "box": "images:debian/12/cloud",
+        "hostname": "app",
+        "cpus": 2,
+        "memory_mib": 2048,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo outer-1"
+            },
+            "line": 4
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo outer-2"
+            },
+            "line": 14
+          },
+          {
+            "type": "shell",
+            "run": "once",
+            "options": {
+              "inline": "echo outer-3"
+            },
+            "line": 28
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo app-1"
+            },
+            "line": 7
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo app-2"
+            },
+            "line": 16
+          }
+        ]
+      },
+      {
+        "name": "worker",
+        "line": 21,
+        "primary": false,
+        "autostart": false,
+        "box": "images:ubuntu/24.04/cloud",
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "private_network",
+            "line": 23
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo outer-1"
+            },
+            "line": 4
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo outer-2"
+            },
+            "line": 14
+          },
+          {
+            "type": "shell",
+            "run": "once",
+            "options": {
+              "inline": "echo outer-3"
+            },
+            "line": 28
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+new 192.168.1.5 ["192.168.1.5", "192.168.1.5", 3232235781, "#<IPAddr: IPv4:192.168.1.5/255.255.255.255>", 32, true, false, 2]
+new 192.168.1.5/24 ["192.168.1.0", "192.168.1.0", 3232235776, "#<IPAddr: IPv4:192.168.1.0/255.255.255.0>", 24, true, false, 2]
+new 10.0.0.0/8 ["10.0.0.0", "10.0.0.0", 167772160, "#<IPAddr: IPv4:10.0.0.0/255.0.0.0>", 8, true, false, 2]
+new 0.0.0.0/0 ["0.0.0.0", "0.0.0.0", 0, "#<IPAddr: IPv4:0.0.0.0/0.0.0.0>", 0, true, false, 2]
+new 255.255.255.255 ["255.255.255.255", "255.255.255.255", 4294967295, "#<IPAddr: IPv4:255.255.255.255/255.255.255.255>", 32, true, false, 2]
+new 1.2.3.4/32 ["1.2.3.4", "1.2.3.4", 16909060, "#<IPAddr: IPv4:1.2.3.4/255.255.255.255>", 32, true, false, 2]
+new 10.1.2.3/255.255.0.0 ["10.1.0.0", "10.1.0.0", 167837696, "#<IPAddr: IPv4:10.1.0.0/255.255.0.0>", 16, true, false, 2]
+new ::1 ["::1", "0000:0000:0000:0000:0000:0000:0000:0001", 1, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new :: ["::", "0000:0000:0000:0000:0000:0000:0000:0000", 0, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0000/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 3ffe:505:2::1 ["3ffe:505:2::1", "3ffe:0505:0002:0000:0000:0000:0000:0001", 85060308944708794891899627827609206785, "#<IPAddr: IPv6:3ffe:0505:0002:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 3ffe:505:2::1/48 ["3ffe:505:2::", "3ffe:0505:0002:0000:0000:0000:0000:0000", 85060308944708794891899627827609206784, "#<IPAddr: IPv6:3ffe:0505:0002:0000:0000:0000:0000:0000/ffff:ffff:ffff:0000:0000:0000:0000:0000>", 48, false, true, 10]
+new fe80::1 ["fe80::1", "fe80:0000:0000:0000:0000:0000:0000:0001", 338288524927261089654018896841347694593, "#<IPAddr: IPv6:fe80:0000:0000:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 2001:db8::/32 ["2001:db8::", "2001:0db8:0000:0000:0000:0000:0000:0000", 42540766411282592856903984951653826560, "#<IPAddr: IPv6:2001:0db8:0000:0000:0000:0000:0000:0000/ffff:ffff:0000:0000:0000:0000:0000:0000>", 32, false, true, 10]
+new 2001:db8:0:0:1:0:0:1 ["2001:db8::1:0:0:1", "2001:0db8:0000:0000:0001:0000:0000:0001", 42540766411282592856904266426630537217, "#<IPAddr: IPv6:2001:0db8:0000:0000:0001:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 2001:0db8:0000:0000:0000:0000:0000:0001 ["2001:db8::1", "2001:0db8:0000:0000:0000:0000:0000:0001", 42540766411282592856903984951653826561, "#<IPAddr: IPv6:2001:0db8:0000:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new ::ffff:1.2.3.4 ["::ffff:1.2.3.4", "0000:0000:0000:0000:0000:ffff:0102:0304", 281470698652420, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:ffff:0102:0304/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new ::1.2.3.4 ["::1.2.3.4", "0000:0000:0000:0000:0000:0000:0102:0304", 16909060, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0102:0304/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new ::a:b ["::0.10.0.11", "0000:0000:0000:0000:0000:0000:000a:000b", 655371, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:000a:000b/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new ::ffff:a:b ["::ffff:0.10.0.11", "0000:0000:0000:0000:0000:ffff:000a:000b", 281470682398731, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:ffff:000a:000b/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 1:2:3:4:5:6:7:8 ["1:2:3:4:5:6:7:8", "0001:0002:0003:0004:0005:0006:0007:0008", 5192455318486707404433266433261576, "#<IPAddr: IPv6:0001:0002:0003:0004:0005:0006:0007:0008/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 1:0:0:0:0:0:0:8 ["1::8", "0001:0000:0000:0000:0000:0000:0000:0008", 5192296858534827628530496329220104, "#<IPAddr: IPv6:0001:0000:0000:0000:0000:0000:0000:0008/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 1:0:0:2:0:0:0:8 ["1:0:0:2::8", "0001:0000:0000:0002:0000:0000:0000:0008", 5192296858534864522018643748323336, "#<IPAddr: IPv6:0001:0000:0000:0002:0000:0000:0000:0008/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 0:0:0:0:0:0:0:0 ["::", "0000:0000:0000:0000:0000:0000:0000:0000", 0, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0000/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new 1:0:2:0:3:0:4:0 ["1:0:2:0:3:0:4:0", "0001:0000:0002:0000:0003:0000:0004:0000", 5192296860952679268604179609026560, "#<IPAddr: IPv6:0001:0000:0002:0000:0003:0000:0004:0000/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new [::1] ["::1", "0000:0000:0000:0000:0000:0000:0000:0001", 1, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new ::1/128 ["::1", "0000:0000:0000:0000:0000:0000:0000:0001", 1, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new ::/0 ["::", "0000:0000:0000:0000:0000:0000:0000:0000", 0, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0000/0000:0000:0000:0000:0000:0000:0000:0000>", 0, false, true, 10]
+new ABCD::EF ["abcd::ef", "abcd:0000:0000:0000:0000:0000:0000:00ef", 228362408135220253930399759055429042415, "#<IPAddr: IPv6:abcd:0000:0000:0000:0000:0000:0000:00ef/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+new fe80::1%eth0 ["fe80::1%eth0", "fe80:0000:0000:0000:0000:0000:0000:0001%eth0", 338288524927261089654018896841347694593, "#<IPAddr: IPv6:fe80:0000:0000:0000:0000:0000:0000:0001%eth0/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>", 128, false, true, 10]
+bad "" !! IPAddr::InvalidAddressError
+bad "1.2.3" !! IPAddr::InvalidAddressError
+bad "1.2.3.4.5" !! IPAddr::InvalidAddressError
+bad "256.1.1.1" !! IPAddr::InvalidAddressError
+bad "1.2.3.-4" !! IPAddr::InvalidAddressError
+bad "01.2.3.4" !! IPAddr::InvalidAddressError
+bad "a.b.c.d" !! IPAddr::InvalidAddressError
+bad "1.2.3.4/33" !! IPAddr::InvalidPrefixError
+bad "1.2.3.4/-1" !! IPAddr::InvalidAddressError
+bad "1.2.3.4/x" !! IPAddr::InvalidAddressError
+bad "::1/129" !! IPAddr::InvalidPrefixError
+bad ":::" !! IPAddr::InvalidAddressError
+bad "1::2::3" !! IPAddr::InvalidAddressError
+bad "12345::" !! IPAddr::InvalidAddressError
+bad "1:2:3:4:5:6:7" !! IPAddr::InvalidAddressError
+bad "1:2:3:4:5:6:7:8:9" !! IPAddr::InvalidAddressError
+bad "::g" !! IPAddr::InvalidAddressError
+bad "1.2.3.4/255.0.255.0" !! IPAddr::InvalidPrefixError
+bad "::1.2.3" !! IPAddr::InvalidAddressError
+bad "1.2.3.4 " !! IPAddr::InvalidAddressError
+bad " 1.2.3.4" !! IPAddr::InvalidAddressError
+bad "1.2.3.4/" !! IPAddr::InvalidAddressError
+bad "nope" !! IPAddr::InvalidAddressError
+bad "::ffff:1.2.3.256" !! IPAddr::InvalidAddressError
+int4 "192.168.1.1"
+int6 "::1"
+int nofamily !! IPAddr::AddressFamilyError
+int toobig !! IPAddr::InvalidAddressError
+int neg !! IPAddr::InvalidAddressError
+family bad !! IPAddr::AddressFamilyError
+family mismatch !! IPAddr::InvalidAddressError
+family mismatch2 !! IPAddr::AddressFamilyError
+default "::"
+nil !! IPAddr::AddressFamilyError
+error classes [ArgumentError, IPAddr::Error, IPAddr::Error, IPAddr::InvalidAddressError]
+include [true, false, true, false, false]
+include obj [true, true, true, false]
+include int [true, false]
+include bad !! IPAddr::InvalidAddressError
+include6 true
+include6b [false, true]
+range ["192.168.1.0", "192.168.1.255", Range, IPAddr]
+range6 ["2001:db8::", "2001:db8::3"]
+range host ["1.2.3.4", "1.2.3.4"]
+range each ["10.0.0.0", "10.0.0.1", "10.0.0.2", "10.0.0.3"]
+range each2 1
+range to_a ["10.0.0.1", "10.0.0.2", "10.0.0.3", "10.0.0.4"]
+range count 256
+range include true
+succ ["10.0.1.0", "10.0.0.1", "::0.1.0.0"]
+succ edge !! IPAddr::InvalidAddressError
+succ edge6 !! IPAddr::InvalidAddressError
+or ["10.0.1.1", "10.0.0.7", "10.0.0.3"]
+and ["10.1.0.0", "10.0.0.0", "0.0.0.3"]
+not ["245.255.255.254", "ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffe"]
+shift ["0.0.1.0", "0.1.0.0", "0.0.0.0"]
+mask ["192.168.1.0", "192.168.0.0", "192.168.0.0", "#<IPAddr: IPv4:192.168.1.0/255.255.255.0>"]
+mask6 ["2001:db8:1::", "#<IPAddr: IPv6:2001:0db8:0001:0000:0000:0000:0000:0000/ffff:ffff:ffff:0000:0000:0000:0000:0000>"]
+mask bad !! IPAddr::InvalidPrefixError
+mask bad2 !! IPAddr::InvalidAddressError
+mask bad3 !! IPAddr::InvalidPrefixError
+mask bad4 !! IPAddr::InvalidPrefixError
+mask frozen ["1.2.3.4", "1.0.0.0"]
+prefix [8, 24, 0, 33, 32]
+prefix= ["10.1.0.0", 16, "#<IPAddr: IPv4:10.1.0.0/255.255.0.0>"]
+prefix= bad !! IPAddr::InvalidPrefixError
+cmp [-1, 0, nil, nil, 1, 1]
+cmp ops [true, true, true, "1.2.3.5"]
+cmp bad !! ArgumentError
+sort ["1.1.1.1", "9.0.0.1", "10.0.0.2", "10.0.0.10"]
+minmax ["9.0.0.1", "10.0.0.10"]
+eq [true, true, false, false, true, true, true, false]
+eql hash [true, true, 1, 1]
+native ["1.2.3.4", true, true, false, "::1", "1.2.3.4"]
+mapped ["::ffff:1.2.3.4", "::1.2.3.4", true, "#<IPAddr: IPv6:0000:0000:0000:0000:0000:ffff:0102:0304/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>"]
+mapped bad !! IPAddr::InvalidAddressError
+compat bad !! IPAddr::InvalidAddressError
+hton ["\x01\x02\x03\x04", "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01", "ASCII-8BIT"]
+ntop ["1.2.3.4", "2001:0db8:0000:0000:0000:0000:0000:0001", "127.0.0.1"]
+ntop bad !! IPAddr::AddressFamilyError
+loopback [true, true, false, true, false, true]
+private [true, true, true, false, true, false, false, true, true, false, true]
+link_local [true, false, true, true, true, false]
+reverse ["4.3.2.1.in-addr.arpa", "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa", "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa", "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.int"]
+ip6_arpa bad !! IPAddr::InvalidAddressError
+netmask ["255.255.240.0", "ffff:ffff:ffff:fff0:0000:0000:0000:0000"]
+dup ["1.2.3.4", "1.2.3.5"]
+string fmt "10.0.0.0 ::1"
+format "10.0.0.1|#<IPAddr: IPv4:10.0.0.1/255.255.255.255>"
+zone ["%eth0", nil, "fe80::1%eth0", "fe80:0000:0000:0000:0000:0000:0000:0001%eth0"]
+zone4 !! IPAddr::InvalidAddressError: not an IPv6 address
+zone set "fe80::1%wlan0"
+zone set4 !! IPAddr::InvalidAddressError
+zone set bad !! IPAddr::InvalidAddressError
+consts [4294967295, 340282366920938463463374607431768211455]
+hosts ["10.0.0.1", "10.0.0.2", "10.0.0.3", "10.0.0.4", "10.0.0.5", "10.0.0.6"]
+subnet math ["10.20.0.0", "10.20.255.255", 65536]
+each_slice [100, 100, 56]
+mixed true
+int list [167772161, 1, 340282366920938463463374607431768211455]
+pack [10, 0, 0, 1]
+json "[\"10.0.0.1\"]"
+case :in
+case2 :out
+select ["10.0.0.1", "10.0.0.9"]
+frozen false
+is_a [true, true, IPAddr]
+inspect6 "#<IPAddr: IPv6:0000:0000:0000:0000:0000:0000:0000:0001/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff>"
+inspect6b "#<IPAddr: IPv6:2001:0db8:0000:0000:0000:0000:0000:0000/ffff:ffff:0000:0000:0000:0000:0000:0000>"

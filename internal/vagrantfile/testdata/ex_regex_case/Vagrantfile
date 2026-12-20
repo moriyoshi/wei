@@ -1,0 +1,15 @@
+# $1 and $~ after case/when on a regular expression: Ruby sets them, mruby doesn't. The built-in
+# Ruby must say so (see builtin-missing) and not give nil.
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  [ "web-12", "db-3", "cache" ].each do |name|
+    case name
+    when /\A(web|db)-(\d+)\z/
+      config.vm.define name do |m|
+        m.vm.hostname = "#{$1}#{$2.to_i * 10}"
+      end
+    else
+      config.vm.define(name) { |m| m.vm.hostname = "other" }
+    end
+  end
+end

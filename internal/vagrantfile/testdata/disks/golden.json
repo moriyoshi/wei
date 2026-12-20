@@ -1,0 +1,52 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "more",
+        "line": 4,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "disk_gib": 40,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      },
+      {
+        "name": "small",
+        "line": 8,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "disk_gib": 1,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 5,
+        "setting": "config.vm.disk disk",
+        "message": "only the primary disk (primary: true) can be configured; additional disks are not supported"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 6,
+        "setting": "config.vm.disk dvd",
+        "message": "dvd is not supported; only disks are"
+      }
+    ]
+  }
+}

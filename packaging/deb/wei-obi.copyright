@@ -1,0 +1,42 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: wei-obi
+Comment:
+ This package holds two programs. wei-obi is a small program of the wei project (Apache License, Version 2.0: the file
+ /usr/share/common-licenses/Apache-2.0 on Debian systems, and the file LICENSE of the wei package) that runs the second
+ one, OBI (OpenTelemetry eBPF Instrumentation), for the containers of a person who turned on the eBPF tracing of a machine.
+ OBI is the release binary of the OpenTelemetry project, installed as it comes. THIRD_PARTY_NOTICES.txt, in this directory,
+ reproduces the licence text of what is compiled into wei-obi (the Go standard library and one Go module) and the texts
+ beyond the Apache License that concern OBI; the directory obi/ holds the release's own LICENSE, NOTICE and its NOTICES folder
+ (the licence text of every module compiled into OBI, as the release ships it).
+ .
+ The source of OBI. The release binary contains kernel-side eBPF programs and Go modules under several licences (below),
+ some of them GPL, LGPL and MPL, which ask that the source be available. The source of the release is the file
+ obi-v1.0.1-source-generated.tar.gz of https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v1.0.1
+ (sha256 557d402af2d35b198f10e82b365326e3178943dd275d8d3058cb54b6b79bf63b), and it is published next to this package in the
+ release of wei, under the same name, with the other files of that release: the .deb files of wei and of wei-obi, and the
+ WSL image. That file is the exact source of the program installed here; nothing of OBI was changed.
+
+Files: *
+Copyright: 2026 the wei authors
+License: Apache-2.0
+ On Debian systems the full text of the Apache License, Version 2.0 is in
+ /usr/share/common-licenses/Apache-2.0 .
+
+Files: usr/libexec/wei/obi
+Copyright: The OpenTelemetry Authors, Grafana Labs, The Libbpf Authors, and the authors of the Go modules in the release's NOTICES folder
+License: Apache-2.0 and BSD-3-Clause and BSD-2-Clause and MIT and ISC and MPL-2.0 and LGPL-2.1-only and GPL-2.0-only
+ OBI (OpenTelemetry eBPF Instrumentation) 1.0.1, the release binary of
+ https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation, installed unmodified as a program of its own: no program of ours
+ links it, and it runs only when a person turns on the eBPF tracing of a machine. The program is under the Apache License 2.0; many Go
+ modules are compiled into it, each under its own licence (the texts are in /usr/share/doc/wei-obi/obi/NOTICES, from the release; two
+ modules of HashiCorp are MPL-2.0 and are unmodified). The eBPF programs inside it, which it loads into the kernel, say "Dual MIT/GPL" or
+ "GPL" in their licence section so that the kernel lets them call its GPL-only helpers, and the headers of libbpf compiled into them are
+ LGPL-2.1-only OR BSD-2-Clause (compiler.h: GPL-2.0-only OR BSD-2-Clause); they are the release's own files and have not been changed.
+ The source is the file named in the comment above, published next to this package. The release's LICENSE, NOTICE and NOTICES folder are
+ in /usr/share/doc/wei-obi/obi/.
+
+Files: usr/libexec/wei/wei-obi
+Copyright: 2026 the wei authors, and the authors of github.com/alecthomas/kong and of the Go standard library
+License: Apache-2.0 and MIT and BSD-3-Clause
+ The helper is built from this project's files, the Go standard library and one Go module (kong, MIT); the licence texts are in
+ THIRD_PARTY_NOTICES.txt.

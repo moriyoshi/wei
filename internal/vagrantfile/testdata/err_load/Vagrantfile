@@ -1,0 +1,2 @@
+require "a_gem_that_does_not_exist"
+Vagrant.configure("2") { |config| config.vm.box = "x" }

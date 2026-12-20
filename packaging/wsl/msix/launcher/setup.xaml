@@ -1,0 +1,44 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="*"/>
+    <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Padding="28,22,28,16" Spacing="14" MaxWidth="640" HorizontalAlignment="Stretch">
+      <Grid ColumnSpacing="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Image x:Name="SetupLogo" Width="48" Height="48" Source="ms-appx:///Assets/Square150x150Logo.png"
+               Stretch="Uniform" AutomationProperties.AccessibilityView="Raw"/>
+        <TextBlock Grid.Column="1" Text="Set up wei" Style="{ThemeResource TitleTextBlockStyle}"
+                   VerticalAlignment="Center" TextWrapping="Wrap"/>
+      </Grid>
+      <StackPanel x:Name="Intro" Spacing="12">
+        <TextBlock Text="Create the Linux account you’ll use in wei. This password is separate from your Windows sign-in." TextWrapping="Wrap"/>
+        <TextBox x:Name="Username" Header="Unix username" AutomationProperties.Name="Unix username" MaxLength="32" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"/>
+        <PasswordBox x:Name="Password" Header="Password" AutomationProperties.Name="Password" PasswordRevealMode="Peek"/>
+        <PasswordBox x:Name="Confirm" Header="Confirm password" AutomationProperties.Name="Confirm password" PasswordRevealMode="Peek"/>
+        <TextBlock x:Name="Validation" Visibility="Collapsed" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" AutomationProperties.LiveSetting="Assertive"/>
+        <TextBlock Text="If another Incus distribution is running, it may already be using ports 8443 and 8460." Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+      </StackPanel>
+      <StackPanel x:Name="Waiting" Visibility="Collapsed" Spacing="16">
+        <ProgressBar IsIndeterminate="True" AutomationProperties.Name="Waiting for WSL setup"/>
+        <TextBlock Text="Setting up wei" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap"/>
+        <TextBlock Text="Installing the Linux distribution and configuring your account. The tray icon will show when Incus is ready." TextWrapping="Wrap"/>
+        <TextBlock Text="Keep this window open until setup finishes." TextWrapping="Wrap"/>
+      </StackPanel>
+      <StackPanel x:Name="Problem" Visibility="Collapsed" Spacing="10">
+        <TextBlock Text="Setup could not finish" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Failure" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+  <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="16,12,24,20">
+    <Button x:Name="Dismiss" Tag="dismiss" Content="Dismiss" MinWidth="90"/>
+    <Button x:Name="Install" Tag="install" Content="Install wei" Style="{ThemeResource AccentButtonStyle}" MinWidth="112"/>
+  </StackPanel>
+</Grid>

@@ -1,0 +1,16 @@
+# Outside in: outer provisioners first, then the machine's; naming overrides.
+Vagrant.configure("2") do |config|
+  config.vm.provision "shell", inline: "echo foo"
+  config.vm.provision "named", type: "shell", inline: "echo ORIGINAL", run: "always"
+
+  config.vm.define "web" do |web|
+    web.vm.provision "shell", inline: "echo bar"
+    web.vm.provision "named", type: "shell", inline: "echo OVERRIDDEN"
+  end
+
+  config.vm.define "db" do |db|
+    db.vm.provision "named", inline: "echo SHORT FORM", args: "x"
+  end
+
+  config.vm.provision "shell", inline: "echo baz"
+end

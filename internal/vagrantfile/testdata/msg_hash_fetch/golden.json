@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "KeyError",
+    "file": "$DIR/Vagrantfile",
+    "line": 4,
+    "message": "key not found: :large",
+    "backtrace": [
+      "$DIR/Vagrantfile:4"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+bad "" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1.2.3" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1.2.3.4.5" !! IPAddr::InvalidAddressError: invalid address: 
+bad "256.1.1.1" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1.2.3.-4" !! IPAddr::InvalidAddressError: invalid address: 
+bad "01.2.3.4" !! IPAddr::InvalidAddressError: zero-filled number in IPv4 address is ambiguous: 
+bad "a.b.c.d" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1.2.3.4/33" !! IPAddr::InvalidPrefixError: invalid length
+bad "1.2.3.4/-1" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1.2.3.4/x" !! IPAddr::InvalidAddressError: invalid address: 
+bad "::1/129" !! IPAddr::InvalidPrefixError: invalid length
+bad ":::" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1::2::3" !! IPAddr::InvalidAddressError: invalid address: 
+bad "12345::" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1:2:3:4:5:6:7" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1:2:3:4:5:6:7:8:9" !! IPAddr::InvalidAddressError: invalid address: 
+bad "::g" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1.2.3.4/255.0.255.0" !! IPAddr::InvalidPrefixError: invalid mask 255.0.255.0
+bad "::1.2.3" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1.2.3.4 " !! IPAddr::InvalidAddressError: invalid address: 
+bad " 1.2.3.4" !! IPAddr::InvalidAddressError: invalid address: 
+bad "1.2.3.4/" !! IPAddr::InvalidAddressError: invalid address: 
+bad "nope" !! IPAddr::InvalidAddressError: invalid address: 
+bad "::ffff:1.2.3.256" !! IPAddr::InvalidAddressError: invalid address: 
+int toobig !! IPAddr::InvalidAddressError: invalid address: 4294967296
+int neg !! IPAddr::InvalidAddressError: invalid address: -1
+int nofamily !! IPAddr::AddressFamilyError: address family must be specified
+family bad !! IPAddr::AddressFamilyError: address family mismatch
+family mismatch !! IPAddr::InvalidAddressError: invalid address: 
+family mismatch2 !! IPAddr::AddressFamilyError: address family mismatch
+nil !! IPAddr::AddressFamilyError: address family must be specified
+include bad !! NameError: undefined local variable or method 'n' for main
+mask bad !! IPAddr::InvalidPrefixError: invalid length
+mask bad2 !! IPAddr::InvalidAddressError: invalid address: 
+mask bad3 !! IPAddr::InvalidPrefixError: invalid length
+mask bad4 !! IPAddr::InvalidPrefixError: address family is not same
+mapped bad !! IPAddr::InvalidAddressError: not an IPv4 address: 1
+compat bad !! IPAddr::InvalidAddressError: not an IPv4 address: 1
+ntop bad !! IPAddr::AddressFamilyError: unsupported address family
+ip6_arpa bad !! IPAddr::InvalidAddressError: not an IPv6 address: 16909060
+succ edge !! IPAddr::InvalidAddressError: invalid address: 4294967296
+succ edge6 !! IPAddr::InvalidAddressError: invalid address: 340282366920938463463374607431768211456
+zone set bad !! IPAddr::InvalidAddressError: invalid zone identifier for address
+zone set4 !! IPAddr::InvalidAddressError: not an IPv6 address
+prefix= bad !! IPAddr::InvalidPrefixError: prefix must be an integer
+cmp bad !! ArgumentError: comparison of IPAddr with IPAddr failed

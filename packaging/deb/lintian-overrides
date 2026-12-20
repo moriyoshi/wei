@@ -1,0 +1,19 @@
+# The daemon and the command line are static Go programs by design: the daemon
+# embeds the guest agent and the web UI, and neither has a C library dependency.
+wei: statically-linked-binary [usr/bin/weid]
+wei: statically-linked-binary [usr/bin/wei]
+# The host program of the Tailscale feature is a static Go program too (it has no C code and does not use the C library).
+wei: statically-linked-binary [usr/libexec/wei/wei-tailscale]
+# So is the program that keeps the firewall table of isolated networks.
+wei: statically-linked-binary [usr/libexec/wei/wei-isolate]
+# LICENSE (the Apache License, Version 2.0) is shipped next to NOTICE on purpose, though the copyright file also points to
+# /usr/share/common-licenses/Apache-2.0: the documents tell the user to read /usr/share/doc/wei/LICENSE (install.md),
+# and the WSL image and its verifier (packaging/wsl/verify-tar.py), which have no other copy to point to, check for it.
+wei: extra-license-file [usr/share/doc/wei/LICENSE]
+# The store program of the logs plugin is a Go program that uses a Rust library (IMBH) through the C library of the plugin's box image; it is large on
+# purpose (the whole of IMBH, DataFusion and Tantivy are in it), and Go programs have no build id or hardening flags that lintian looks for. It does not run
+# on this computer: the daemon pushes it into the plugin's container.
+wei: hardening-no-pie [usr/libexec/wei/wei-logd]
+wei: hardening-no-relro [usr/libexec/wei/wei-logd]
+wei: hardening-no-bindnow [usr/libexec/wei/wei-logd]
+wei: hardening-no-fortify-functions [usr/libexec/wei/wei-logd]

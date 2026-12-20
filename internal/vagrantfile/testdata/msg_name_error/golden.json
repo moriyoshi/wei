@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "NameError",
+    "file": "$DIR/Vagrantfile",
+    "line": 3,
+    "message": "undefined local variable or method 'confg' for main",
+    "backtrace": [
+      "$DIR/Vagrantfile:3"
+    ]
+  }
+}

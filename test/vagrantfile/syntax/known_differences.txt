@@ -1,0 +1,79 @@
+6626 compared; 26 snippets differ
+--- alias_.87 (1 ctx) | begin (Integer('x') rescue $!.class.ancestors.first(3)) end
+   builtin: [ArgumentError, StandardError, Exception]
+   ruby:    [ErrorHighlight::CoreExt, ArgumentError, StandardError]
+--- args.66 (3 ctx) | begin o = Object.new; def o.coerce(n); [n, 5]; end; 3 + o end
+   builtin: !! TypeError
+   ruby:    8
+--- args.68 (3 ctx) | begin o = Object.new; def o.to_str; 'y'; end; 'a' + o end
+   builtin: !! TypeError
+   ruby:    "ay"
+--- args.79 (6 ctx) | begin ->(a:) { }.arity end
+   builtin: !! NotImplementedError
+   ruby:    1
+--- args.80 (6 ctx) | begin ->(a, b: 1) { }.arity end
+   builtin: !! NotImplementedError
+   ruby:    -2
+--- args.81 (6 ctx) | begin ->(a, b:) { }.arity end
+   builtin: !! NotImplementedError
+   ruby:    2
+--- args.130 (1 ctx) | begin {a: 1}.map { it } end
+   builtin: [[:a, 1]]\nERROR /tmp/pmx/syn/out/args.rb: the Vagrantfile needs more than the built-in Ruby has: Proc#arity of a method with keyword arguments. Instal
+   ruby:    [[:a, 1]]
+--- classe.41 (1 ctx) | begin class R6; def self.s; :s; end; private_class_method :s; end; (R6.s rescue :nm) end
+   builtin: !! NoMethodError
+   ruby:    :nm
+--- classe.42 (1 ctx) | begin class R7; private_constant; X = 1; end; R7::X end
+   builtin: !! NoMethodError
+   ruby:    1
+--- classe.43 (1 ctx) | begin class R8; X = 1; private_constant :X; end; (R8::X rescue :nc) end
+   builtin: !! NoMethodError
+   ruby:    :nc
+--- classe.62 (1 ctx) | begin class U6; def coerce(o); [o, 10]; end; end; 5 * U6.new end
+   builtin: !! TypeError
+   ruby:    50
+--- classe.135 (6 ctx) | begin a = [1].freeze; a.clone(freeze: false).frozen? end
+   builtin: !! NotImplementedError
+   ruby:    false
+--- classe.184 (6 ctx) | begin method(:p).to_proc.arity end
+   builtin: !! NotImplementedError
+   ruby:    -1
+--- classe.191 (1 ctx) | begin [1, 2, 3].each_entry.to_a rescue :e end
+   builtin: [1, 2, 3]\nERROR /tmp/pmx/syn/out/classes.rb: the Vagrantfile needs more than the built-in Ruby has: method Class#private_class_method, method Class#pr
+   ruby:    [1, 2, 3]
+--- collec.195 (1 ctx) | begin h = {a: 1}; h.compare_by_identity.class end
+   builtin: !! NotImplementedError
+   ruby:    Hash
+--- collec.221 (6 ctx) | begin {a: 1}.compare_by_identity? end
+   builtin: !! NoMethodError
+   ruby:    false
+--- collec.281 (1 ctx) | begin require 'set'; Set[1, 2].frozen? end
+   builtin: false\nERROR /tmp/pmx/syn/out/collections.rb: the Vagrantfile needs more than the built-in Ruby has: Hash#compare_by_identity, method Hash#compare_by_i
+   ruby:    false
+--- ensure.31 (3 ctx) | begin def f(&b); b; end; f { |a, b = 2, *c, d, e: 5, **g| }.arity end
+   builtin: !! NotImplementedError
+   ruby:    -3
+--- ensure.84 (1 ctx) | begin def f; yield; ensure; puts 'f'; end; [1, 2].each { |a| f { next } }; 0 end
+   builtin: "<0>"\nERROR /tmp/pmx/syn/out/ensure_retry_redo.rb: the Vagrantfile needs more than the built-in Ruby has: Proc#arity of a method with keyword argument
+   ruby:    "<0>"
+--- ranges.125 (6 ctx) | begin 1.5.rationalize(Rational(1, 100)) end
+   builtin: !! NoMethodError
+   ruby:    (3/2)
+--- ranges.145 (1 ctx) | begin 7.ceildiv(2) end
+   builtin: 4\nERROR /tmp/pmx/syn/out/ranges_flipflop.rb: the Vagrantfile needs more than the built-in Ruby has: method Float#rationalize. Install Ruby 2.7 or newe
+   ruby:    4
+--- string.136 (6 ctx) | begin 'abc'.crypt('ab') rescue :nc end
+   builtin: :nc
+   ruby:    "abFZSxKKdq5s6"
+--- string.150 (6 ctx) | begin '3.7'.to_r end
+   builtin: !! NoMethodError
+   ruby:    (37/10)
+--- string.151 (6 ctx) | begin '1/3'.to_r end
+   builtin: !! NoMethodError
+   ruby:    (1/3)
+--- string.152 (6 ctx) | begin '1+2i'.to_c end
+   builtin: !! NotImplementedError
+   ruby:    (1+2i)
+--- string.184 (1 ctx) | begin 'title case here'.split.map(&:capitalize).join(' ') end
+   builtin: "Title Case Here"\nERROR /tmp/pmx/syn/out/strings.rb: the Vagrantfile needs more than the built-in Ruby has: method String#crypt, method String#to_r, S
+   ruby:    "Title Case Here"

@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "ArgumentError",
+    "file": "$DIR/Vagrantfile",
+    "line": 7,
+    "message": "the incus block failed",
+    "backtrace": [
+      "$DIR/Vagrantfile:7"
+    ]
+  }
+}

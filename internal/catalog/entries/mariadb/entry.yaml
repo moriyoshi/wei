@@ -1,0 +1,64 @@
+# mariadb: the MariaDB server from Debian 13's own packages, as a service of the catalog. (Decision 2 of the plan: MariaDB, from Debian, and
+# not MySQL from Oracle's repository.)
+name: mariadb
+title: MariaDB
+description: A MariaDB server from Debian 13's packages, installed and not started. At the machine's first start it makes the data directory, a database and a user whose password is made by the daemon and kept in the machine's credentials volume, and listens on all interfaces for the machines of its environment's network.
+licence: GPL-2.0 for the server (LGPL-2.1 for its client library); Debian packages under their own free-software licences (see /usr/share/doc/*/copyright in the box)
+upstream: https://mariadb.org/
+
+# Debian 13 ships MariaDB 11.8 (mariadb-server 1:11.8.9+ds with the security updates of the release, checked 2026-12-25). 11.8 is a long-term
+# series that the project maintains until 2028-06-04 (https://mariadb.org/about/#maintenance-policy, checked 2026-12-25); the box takes
+# what Debian keeps current, and the version here is the series.
+versions:
+  - version: "11.8"
+    default: true
+
+type: container
+base: images:debian/13/cloud
+arch: [amd64, arm64]
+
+# Only Debian's packages: what the build fetched is checked in e2e/scenarios/catalog_service_mariadb.star.
+egress:
+  - deb.debian.org:80,443
+
+build:
+  - script: build.sh
+
+# What the box knows of the application inside it: its unit (how it is launched), how the agent tells it answers, where its data is, and the
+# hook that sets it up at a machine's first start. The hook is a file of this folder that the build copies into the image
+# (/usr/lib/wei/hooks/first-start.sh); the daemon sends no script text to a machine.
+lifecycle:
+  launcher:
+    unit: mariadb.service
+  ready:
+    tcp: 3306
+    # The server's own ping over its socket as root (the first boot made root's account the one that the operating system's root uses).
+    exec: [mariadb-admin, --protocol=socket, ping]
+  data: /var/lib/mysql
+  hooks:
+    first_start: { script: first-start.sh }
+
+service:
+  ports:
+    - { name: mysql, guest: 3306 }
+  credentials:
+    files:
+      user: "{{user}}"
+      password: "{{password}}"
+      database: "{{database}}"
+      host: "{{host}}"
+      port: "{{port}}"
+      url: "mysql://{{user}}:{{password}}@{{host}}:{{port}}/{{database}}"
+  connection: "mysql://{{user}}@{{host}}:{{port}}/{{database}}"
+
+parameters:
+  - name: database
+    title: Database
+    description: The database that is made at the first start, with every privilege on it for the user.
+    default: app
+    pattern: "^[a-z][a-z0-9_]{0,30}$"
+  - name: user
+    title: User
+    description: The account that owns the database and may log in with the password, from the machines of this machine's network and from the machine itself.
+    default: app
+    pattern: "^[a-z][a-z0-9_]{0,30}$"

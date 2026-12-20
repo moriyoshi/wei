@@ -1,0 +1,10 @@
+# Both programs are static Go programs: the helper is ours, and OBI is the release binary of its project, installed as it comes.
+wei-obi: statically-linked-binary [usr/libexec/wei/wei-obi]
+wei-obi: statically-linked-binary [usr/libexec/wei/obi]
+# The release binary of OBI is built by its project, with its debug information, and is installed as it is, so that its checksum is the one the release
+# publishes (scripts/obi.sha256); stripping it would save about 27 MB of the package and make the file one that nobody else has.
+wei-obi: unstripped-binary-or-object [usr/libexec/wei/obi]
+# The folder holds the release's notices folder as it comes: the licence texts of the modules, in the paths of the modules, with a .gitignore of one of them.
+wei-obi: extra-license-file [usr/share/doc/wei-obi/obi/*]
+wei-obi: repeated-path-segment * [usr/share/doc/wei-obi/obi/NOTICES/*]
+wei-obi: package-contains-vcs-control-file [usr/share/doc/wei-obi/obi/NOTICES/*]

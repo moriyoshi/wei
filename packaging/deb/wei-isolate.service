@@ -1,0 +1,63 @@
+[Unit]
+Description=Firewall table of the isolated networks of wei
+Documentation=file:///usr/share/doc/wei/egress.md
+# Started before the daemon, so that the table is in force before a machine on an isolated network starts. The daemon pulls
+# it in (Wants=) and, if it is not running, refuses to start a machine on an isolated network (it never starts one that
+# is not isolated).
+Before=weid.service incus.service
+
+[Service]
+Type=notify
+NotifyAccess=main
+# The one thing this program does: keep the nftables table "wei_isolate" (family inet), which drops what comes in from, goes
+# out through and is forwarded by the bridges of isolated networks (internal/isolate). It has the capability that a firewall
+# needs and no other, in a user of its own, so that the daemon, which reads what guests write, needs none of it.
+ExecStart=/usr/libexec/wei/wei-isolate --socket=/run/wei-isolate/isolate.sock --state=/var/lib/wei-isolate
+User=wei-isolate
+Group=wei-isolate
+RuntimeDirectory=wei-isolate
+RuntimeDirectoryMode=0755
+StateDirectory=wei-isolate
+StateDirectoryMode=0700
+# The table is not removed when the program stops: machines on isolated networks may be running, and a stop must never
+# open them. It is made again (from the list in the state folder) at the next start.
+Restart=always
+RestartSec=1
+
+MemoryMax=128M
+TasksMax=64
+LimitNOFILE=256
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+# Routed peers (peer_network: routed): the program writes one switch, net.ipv4.conf.<bridge>.forwarding of a bridge of ours, so that the host
+# routes between the machines of the bridge (the host's global forwarding stays as it is). /proc/sys is read-only for the unit
+# (ProtectKernelTunables=yes), except the folder of the per-interface settings; the unit used to have ProcSubset=pid, which hides /proc/sys
+# altogether, so it is not set now. The unit cannot narrow the folder to one file; the program writes only the file of a name that is the
+# shape of an isolated bridge (ProcForwarding).
+ReadWritePaths=/proc/sys/net/ipv4/conf
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

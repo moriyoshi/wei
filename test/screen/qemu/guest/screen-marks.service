@@ -1,0 +1,7 @@
+[Unit]
+Description=Mark the boot on the serial port
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/marks.sh

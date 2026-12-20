@@ -1,0 +1,44 @@
+#!/bin/sh
+# The daemon's source of ssh-agent keys in the WSL distribution: the OpenSSH Authentication Agent of Windows.
+# /etc/wei/config.yaml names it as `ssh_agent.command`; the daemon starts one copy for each connection and speaks the agent
+# protocol with it on standard input and output (internal/sshagent).
+#
+# It starts wei-pipe-relay.exe, which copies standard input and output to the Windows named pipe \\.\pipe\openssh-ssh-agent.
+# The program is started by systemd as a unit of its own (systemd-run --pipe), not as a child of the daemon, because WSL's
+# interop needs an AF_VSOCK socket and the daemon's unit does not allow one: keeping vsock out of the daemon keeps it from being
+# a way to run Windows programs. The unit gets only AF_UNIX and AF_VSOCK, no new privileges and the usual system call filter.
+# Interop finds its server without WSL_INTEROP (a service has none), so nothing is set here.
+#
+# What it says on standard error is shown by the daemon as the reason the agent is down, so each message names what to do.
+# Exit status: 0 the relay ended when its input did, 1 the Windows agent or the way to it is not available.
+#
+# WEI_PIPE_RELAY, WEI_BINFMT_DIR and WEI_SYSTEMD_RUN are for the tests (packaging/wsl/test-windows-ssh-agent.sh).
+set -u
+
+relay=${WEI_PIPE_RELAY:-/usr/lib/wei/wei-pipe-relay.exe}
+binfmt=${WEI_BINFMT_DIR:-/proc/sys/fs/binfmt_misc}
+systemd_run=${WEI_SYSTEMD_RUN:-systemd-run}
+
+fail() { echo "the Windows ssh-agent is not available: $*" >&2; exit 1; }
+
+[ -x "$relay" ] || fail "$relay is missing or not executable (the image is damaged: import wei.wsl again)."
+
+# Interop is a binfmt entry (WSLInterop or WSLInterop-late). Only when the directory is readable and holds none is it said to be off:
+# a directory that can't be read proves nothing.
+if [ -d "$binfmt" ] && [ -r "$binfmt" ]; then
+    found=
+    for f in "$binfmt"/WSLInterop*; do
+        [ -e "$f" ] && found=1
+    done
+    [ -n "$found" ] || fail "Windows interop is switched off in this distribution (no WSLInterop entry in $binfmt). Remove \"enabled=false\" from the [interop] section of /etc/wsl.conf and restart WSL."
+fi
+
+exec "$systemd_run" --pipe --wait --quiet --collect \
+    --description="wei: the Windows ssh-agent for one connection" \
+    -p NoNewPrivileges=yes \
+    -p RestrictAddressFamilies=AF_UNIX -p RestrictAddressFamilies=AF_VSOCK \
+    -p SystemCallFilter=@system-service -p SystemCallErrorNumber=EPERM \
+    -p LockPersonality=yes -p RestrictRealtime=yes -p RestrictSUIDSGID=yes -p RestrictNamespaces=yes \
+    -p ProtectKernelTunables=yes -p ProtectKernelModules=yes -p ProtectControlGroups=yes \
+    -p WorkingDirectory=/ \
+    -- "$relay"

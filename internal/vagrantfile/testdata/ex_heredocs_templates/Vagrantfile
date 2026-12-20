@@ -1,0 +1,33 @@
+require "erb"
+require "json"
+name = "demo"
+script = <<-SH
+  echo "plain #{name}"
+SH
+squiggly = <<~EOS
+  indented
+    nested #{name.upcase}
+  \ttab
+EOS
+raw = <<~'EOS'
+  no #{interpolation} \n here
+EOS
+tpl = ERB.new(<<~T, trim_mode: "-")
+  <%- 2.times do |i| -%>
+  line <%= i %> of <%= name %>
+  <%- end -%>
+T
+cfg = JSON.pretty_generate("name" => name, "ports" => [80, 443], "opts" => { "debug" => false, "ratio" => 0.5 })
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.provision "shell", inline: script
+  config.vm.provision "shell", inline: squiggly + raw
+  config.vm.provision "shell", inline: tpl.result(binding)
+  config.vm.provision "shell", inline: cfg
+  config.vm.provision "shell", inline: JSON.parse(cfg).fetch("ports").sum.to_s
+  config.vm.provision "shell", inline: [<<~A, <<~B].join("+")
+    first
+  A
+    second
+  B
+end

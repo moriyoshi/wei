@@ -1,0 +1,135 @@
+# wei supervisor configuration (/etc/wei/config.yaml).
+#
+# Every setting is optional and shown here with its default. An unknown key is
+# an error, so a misspelt setting never goes unnoticed. Restart the service
+# after changing this file:  systemctl restart weid
+
+# Serve the IncusOS-compatible API (what `incus admin os` and the Incus web
+# UI's "Incus OS" pages talk to). Turning this on switches incusd into IncusOS
+# mode, which disables some of its features, so leave it off on a normal host.
+# incusos_api: false
+
+# Create the storage pool, bridge and default profile on first start. Off, so
+# an existing Incus setup is never touched.
+# bootstrap: false
+
+# Where new machines are stored.
+# storage:
+#   pool: ""        # empty: the pool of Incus's default profile
+#   path: ""        # a new directory, as an absolute path, for the pool that
+#                   # `bootstrap` creates; required when bootstrap is on
+
+# Address that forwarded ports listen on unless a machine says otherwise.
+# forward_address: 127.0.0.1
+
+# The web UI. Only loopback addresses are accepted. Empty turns the UI off.
+# Get a login link with:  weid ui
+# ui:
+#   listen: 127.0.0.1:8460
+#   # Terminals that the web UI keeps while nobody looks at them (the page
+#   # reconnects to them). See web-terminal.md in /usr/share/doc/wei.
+#   terminals:
+#     detach_minutes: 10     # how long a terminal without a viewer is kept (1 to 1440; 0: 10)
+#     max: 8                 # terminals in all (1 to 64; 0: 8)
+#     max_per_machine: 4     # on one machine (1 to 32; 0: 4)
+
+# Isolated machines (see egress.md in /usr/share/doc/wei). force_isolation is the least isolation any machine gets, whatever
+# its Vagrantfile says: peers (the machines of its environment only) or alone (no network card). Empty: each machine has
+# what its own settings say.
+# A machine that is isolated may have a way out that the daemon decides for, asking a person the first time (wei egress
+# pending): transparent (the default of peers: every program, no settings) or a proxy in the machine (the default of alone). Everything here only makes it smaller: the host's own addresses, private ranges and
+# the daemon's endpoints are never reachable, whatever this file says.
+# egress:
+#   force_isolation: ""
+#   isolate_socket: /run/wei-isolate/isolate.sock   # the program wei-isolate (its service is part of the package)
+#   enabled: true            # false: no machine has a way out
+#   allow_via: [proxy, transparent]   # the ways out machines may have
+#   allow_open_peers: true   # false: refuse peer_network: open (peers whose machines the host does not hold to their own MAC and IP address); filtered and routed stay allowed
+#   transparent_port: 3129   # where the daemon listens on each isolated network for the connections the firewall redirects
+#   transparent_dns_port: 5300   # the same, for DNS
+#   ask: true                # false: nobody is asked; what no rule allows is refused
+#   hold_seconds: 120        # how long a connection waits for a person (5 to 3600)
+#   once_seconds: 300        # how long "allow once" lasts (10 to 86400)
+#   inspect_wait_seconds: 30 # how long an inspected connection waits for a certs plugin that is starting or stopped (0 to 300; 0: refuse at once)
+#   spec_rules: honor        # the allow rules of a Vagrantfile: honor (within the cap), propose, ignore
+#   cap:
+#     allow: []              # when not empty, the only destinations rules may allow (names, *.names, **.names, addresses, CIDRs)
+#     deny: []               # destinations that are refused whatever a rule says
+#     ports: []              # when not empty, the only ports rules may allow
+#     max_rules_per_env: 200
+#   limits:                  # caps that keep one machine from using the daemon up (0: the default of each)
+#     connections_per_machine: 64
+#     pending_per_machine: 8
+#     connections_total: 512
+#     pending_total: 64
+#     bytes_per_second: 0    # the most bytes a second any machine may carry through the host, each way (0: no limit; or 1024 and up)
+#   dns:
+#     gate: strict           # strict: a name no rule covers is a question; connect: lookups are answered, the question comes with the connection
+#     limits:                # with gate: connect, the most different names a minute a machine may look up that no rule covers (0: the default of each; -1: no limit)
+#       unmatched_names_per_minute: 120
+#       long_label_names_per_minute: 20   # of those, the names with a label of 40 characters or more
+
+# Let a person make machines members of a Tailscale network. Needs the package
+# wei-tailscale (Suggested), an auth key in the file named here, and
+# its service started. See tailscale.md in /usr/share/doc/wei.
+# tailscale:
+#   enabled: false
+#   authkey_file: /etc/wei/tailscale.authkey   # absolute; readable by root only
+#   funnel: allow   # forbid: no machine's service can be made public on the internet with Funnel
+
+# What machines use (processors, memory, disk, network), sampled from Incus for
+# the charts. One request for all machines; nothing is read while none runs.
+# metrics:
+#   disabled: false
+#   interval_seconds: 15   # 5 to 300; longer with many machines (0: 15)
+
+# What machines write to their journal, kept for search. Off for every machine until
+# a person (wei observe logs --on) or the Vagrantfile turns it on, because
+# logs contain secrets. The store is the plugin imbh, shipped in this package and turned on
+# per environment (the Plugins tab, or wei plugin enable imbh).
+# logs:
+#   store: plugin          # plugin: the plugin imbh of each environment; off: keep no logs;
+#                          # memory: for trying out, records are lost at a stop
+#   retention_hours: 168   # for memory only: 1 to 8760 (0: 168); the plugin has its own settings
+#   max_mib: 512           # for memory only: 16 to 1048576 (0: 512), with a share for each machine
+
+# Forwarding the person's ssh-agent into machines (see ssh-agent.md in /usr/share/doc/wei). A machine opts in itself
+# (config.ssh.forward_agent in its Vagrantfile, or the web UI); `wei ssh` and `wei exec` offer the agent of their own terminal. This is the daemon's
+# own agent, which every session of an opted-in machine may use, web terminals and provisioners included. The daemon never uses its own
+# SSH_AUTH_SOCK. A machine's policy (which keys, which hosts, whether a person confirms each signature) decides what is signed.
+# ssh_agent:
+#   enabled: true
+#   socket: /run/user/1000/ssh-agent.socket      # an agent's socket, or
+#   command: ["/usr/local/bin/my-agent-relay"]   # a program that speaks the agent protocol on its standard input and output
+#   known_hosts: [/etc/ssh/ssh_known_hosts]      # where bare host names of a machine's `hosts` policy are looked up
+#   confirm_seconds: 60      # how long a signature waits for a person (5 to 3600)
+#   max_grant_minutes: 60    # the longest "allow for N minutes" (1 to 1440)
+#   refuse_leases: false     # true: take no agent from a command line
+
+# A machine's `incus_config` is applied only for the Incus options on a built-in list of safe ones; the others wait until a person allows them
+# (wei incus-config allow; see vagrant-compat.md in /usr/share/doc/wei). This adds to the list for every machine: exact keys, or `name.*`.
+# The daemon's own keys (user.wei.*, volatile.*, image.*, raw.idmap, limits.cpu, limits.memory, boot.autostart, migration.stateful) cannot be added.
+# incus_config:
+#   allow: []
+
+# The AI agent inside a machine can use some of the host's MCP tools through the guest agent (`wei-agent mcp`), as far as a person granted
+# (wei introspect grant). The endpoint is off, and the list of grants empty, until a person or the machine's Vagrantfile says otherwise.
+# introspection:
+#   enabled: true            # false: no machine has an endpoint, nothing can be granted
+#   spec: propose            # what a Vagrantfile's requests count for: propose (a person adopts them), honor (grants, within the caps) or ignore
+#   allow_tools: []          # only these tools or groups can be granted (empty: all that ever can)
+#   max_scope: environment   # the widest scope of any grant: self, machines or environment
+#   log_entries: 2000        # calls kept in memory for `wei introspect log`
+#   calls_per_minute: 300    # per machine
+#   concurrent: 8            # calls of one machine at once
+#   call_seconds: 300        # the longest a call may take
+
+# Plugins (see plugins.md in /usr/share/doc/wei). A plugin whose process or container ended is started again after a wait that doubles
+# at each failure in a row. When that many starts in a row fail fast, the plugin is left in the state `error` until a person enables it again.
+# The numbers are whole seconds, and 0 (or no line) is the default.
+# plugins:
+#   restart:
+#     initial_seconds: 1       # the first wait (1 to 300)
+#     max_seconds: 30          # the longest wait (1 to 3600, not less than initial_seconds)
+#     max_fast_failures: 5     # how many fast failures in a row end the retrying (1 to 1000; it can't be turned off)
+#     fast_seconds: 30         # a start that ended within this many seconds is a fast failure (1 to 86400)

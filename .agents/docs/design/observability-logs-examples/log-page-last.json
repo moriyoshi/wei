@@ -1,0 +1,40 @@
+{
+  "type": "sync",
+  "status": "Success",
+  "status_code": 200,
+  "metadata": {
+    "records": [
+      {
+        "id": "0000000000000003",
+        "kind": "entry",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "severity": "err",
+        "unit": "nginx.service",
+        "identifier": "nginx",
+        "pid": 412,
+        "boot": "00000000000547070000000000000001",
+        "message": "upstream timed out (110: Connection timed out)"
+      },
+      {
+        "id": "0000000000000002",
+        "kind": "entry",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "severity": "info",
+        "unit": "nginx.service",
+        "identifier": "nginx",
+        "pid": 412,
+        "boot": "00000000000547070000000000000001",
+        "message": "listening on 0.0.0.0:80"
+      },
+      {
+        "id": "0000000000000001",
+        "kind": "started",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "message": "following the journal from its end: what was written before is not read"
+      }
+    ]
+  }
+}

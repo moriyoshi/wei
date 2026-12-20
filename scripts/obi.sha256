@@ -1,0 +1,13 @@
+# SHA-256 of what scripts/obi.sh fetches and unpacks into build/obi/. It unpacks nothing whose checksum differs. Format: sha256sum's ("HASH  FILE").
+#
+# The tarballs: from the SHA256SUMS of the release,
+# https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v1.0.1
+4c2fdc99a876106b25820d710da4729b6143656f22590c3874cf38ecb16a6715  obi-v1.0.1-linux-amd64.tar.gz
+caa4553aaaa2308ece0d3bdecbf2ba85cdd1a940f68ecd757f7c29f09afd0d87  obi-v1.0.1-linux-arm64.tar.gz
+# The program inside each (the file "obi" of the tarball), computed from the tarball above after its checksum matched. The Makefile and
+# packaging/deb/build.sh check the program they install against these, so a replaced file in build/obi/ is noticed.
+4461d6104abf9262adc1d54842c45a66585caf74bae89fc372ad0dce61377a66  obi-v1.0.1-linux-amd64/obi
+b00ca46c71299c824585b5942f913633760374a4bd08487d5b513812fa8d5f89  obi-v1.0.1-linux-arm64/obi
+# The source of the release's generated files (the kernel-side programs, in C, that are compiled into the program; GPL-2.0-only). It is not fetched and
+# not shipped; packaging/deb/copyright names it and this is its checksum, from the same SHA256SUMS.
+557d402af2d35b198f10e82b365326e3178943dd275d8d3058cb54b6b79bf63b  obi-v1.0.1-source-generated.tar.gz

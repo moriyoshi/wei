@@ -1,0 +1,8 @@
+# SHA-256 of the downloads that scripts/tools.sh unpacks into .tools/. It
+# unpacks nothing that does not match. Format: sha256sum's ("HASH  FILE").
+#
+# Go: from go.dev's published list, https://go.dev/dl/?mode=json&include=all
+174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91  go1.27.5.linux-amd64.tar.gz
+# og: from the SHA256SUMS of the release,
+# https://github.com/moriyoshi/oganesson/releases/tag/v0.4.0
+ca44c55c51c3f1e8b3dcc5892bf9b08d608ee155ad302f851041d9847657cdb6  og-v0.4.0-linux-amd64.tar.gz

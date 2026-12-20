@@ -1,0 +1,9 @@
+# OBI (OpenTelemetry eBPF Instrumentation), the pinned release that the package wei ships as /usr/libexec/wei/obi. Plain NAME=value lines: read by the
+# Makefile (include) and by scripts/obi.sh (sh source).
+#
+# OBI_VERSION must equal the constant Version of internal/obi (a test, TestPinnedVersion, checks it), and packaging/notices/bundled.txt says the same.
+# The checksums of the release's files are in scripts/obi.sha256; change both together. To bump: .agents/docs/packaging.md, "OBI".
+OBI_VERSION=1.0.1
+# The release's files are OBI_URL_BASE/v<version>/obi-v<version>-linux-<arch>.tar.gz. For a mirror, set OBI_URL_BASE (file:// works); the checksums are
+# still enforced.
+OBI_URL_BASE=https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/download

@@ -1,0 +1,47 @@
+# Hash#inspect differs between Ruby versions: write it out.
+def show(x)
+  case x
+  when Hash then "{" + x.map { |k, v| "#{show(k)}=>#{show(v)}" }.join(",") + "}"
+  when Array then "[" + x.map { |v| show(v) }.join(",") + "]"
+  else x.inspect
+  end
+end
+require "yaml"
+doc = <<~YAML
+  defaults: &d
+    cpus: 2
+    memory: 1024
+  machines:
+    - name: alpha
+      <<: *d
+      ports: [80, 443]
+    - name: beta
+      <<: *d
+      cpus: 4
+      env: { TZ: "Asia/Tokyo", EMPTY: "", NUM: 5, FLAG: yes, NOTHING: ~ }
+    - name: gamma
+      note: |
+        line one
+        line two
+      list:
+        - a
+        - [b, c]
+        - {d: 1}
+YAML
+data = YAML.load(doc, aliases: true)
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  data["machines"].each do |m|
+    config.vm.define m["name"] do |vm|
+      vm.vm.provider "incus" do |p|
+        p.cpus = m["cpus"]
+        p.memory = m["memory"]
+      end
+      (m["ports"] || []).each { |pt| vm.vm.network "forwarded_port", guest: pt, host: pt + 10_000 }
+      vm.vm.provision "shell", inline: "echo #{m["note"].to_s.inspect} #{show(m["list"])}", env: m["env"] || {}
+      vm.vm.provision "shell", inline: m.reject { |k, _| k == "name" }.to_yaml
+    end
+  end
+  config.vm.provision "shell", inline: data.to_yaml.lines.first(3).join
+  config.vm.provision "shell", inline: { "a" => [1, { "b" => nil }], :sym => "yes", "t" => true }.to_yaml
+end

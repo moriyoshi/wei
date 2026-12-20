@@ -1,0 +1,402 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "web-01",
+        "line": 9,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "web-01.example.test",
+        "cpus": 1,
+        "memory_mib": 512,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 8001,
+            "host": 9001,
+            "line": 21
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 8002,
+            "host": 9002,
+            "line": 21
+          },
+          {
+            "kind": "private_network",
+            "ip": "10.20.30.11",
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k1",
+            "disabled": true,
+            "line": 20
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k3",
+            "disabled": true,
+            "line": 20
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "counter",
+            "options": {
+              "inline": "i=3"
+            },
+            "line": 24
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo web-01|  0.0|-1"
+            },
+            "line": 16
+          }
+        ]
+      },
+      {
+        "name": "db-01",
+        "line": 9,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "db-01.example.test",
+        "cpus": 2,
+        "memory_mib": 768,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 8001,
+            "host": 9001,
+            "line": 21
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 8002,
+            "host": 9002,
+            "line": 21
+          },
+          {
+            "kind": "private_network",
+            "ip": "10.20.30.21",
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k1",
+            "disabled": true,
+            "line": 20
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k3",
+            "disabled": true,
+            "line": 20
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "counter",
+            "options": {
+              "inline": "i=3"
+            },
+            "line": 24
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo db-01 |  0.3|-1"
+            },
+            "line": 16
+          }
+        ]
+      },
+      {
+        "name": "db-02",
+        "line": 9,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "db-02.example.test",
+        "cpus": 2,
+        "memory_mib": 768,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 8001,
+            "host": 9001,
+            "line": 21
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 8002,
+            "host": 9002,
+            "line": 21
+          },
+          {
+            "kind": "private_network",
+            "ip": "10.20.30.22",
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k1",
+            "disabled": true,
+            "line": 20
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k3",
+            "disabled": true,
+            "line": 20
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "counter",
+            "options": {
+              "inline": "i=3"
+            },
+            "line": 24
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo db-02 |  0.3|+0"
+            },
+            "line": 16
+          }
+        ]
+      },
+      {
+        "name": "cache-01",
+        "line": 9,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "cache-01.example.test",
+        "cpus": 4,
+        "memory_mib": 1152,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 8001,
+            "host": 9001,
+            "line": 21
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 8002,
+            "host": 9002,
+            "line": 21
+          },
+          {
+            "kind": "private_network",
+            "ip": "10.20.30.31",
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k1",
+            "disabled": true,
+            "line": 20
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k3",
+            "disabled": true,
+            "line": 20
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "counter",
+            "options": {
+              "inline": "i=3"
+            },
+            "line": 24
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo cache-01|  0.7|-1"
+            },
+            "line": 16
+          }
+        ]
+      },
+      {
+        "name": "cache-02",
+        "line": 9,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "cache-02.example.test",
+        "cpus": 4,
+        "memory_mib": 1152,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 8001,
+            "host": 9001,
+            "line": 21
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 8002,
+            "host": 9002,
+            "line": 21
+          },
+          {
+            "kind": "private_network",
+            "ip": "10.20.30.32",
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k1",
+            "disabled": true,
+            "line": 20
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k3",
+            "disabled": true,
+            "line": 20
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "counter",
+            "options": {
+              "inline": "i=3"
+            },
+            "line": 24
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo cache-02|  0.7|+0"
+            },
+            "line": 16
+          }
+        ]
+      },
+      {
+        "name": "cache-03",
+        "line": 9,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "cache-03.example.test",
+        "cpus": 4,
+        "memory_mib": 1152,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "forwarded_port",
+            "guest": 8001,
+            "host": 9001,
+            "line": 21
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 8002,
+            "host": 9002,
+            "line": 21
+          },
+          {
+            "kind": "private_network",
+            "ip": "10.20.30.33",
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k1",
+            "disabled": true,
+            "line": 20
+          },
+          {
+            "host": ".",
+            "guest": "/mnt/k3",
+            "disabled": true,
+            "line": 20
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "counter",
+            "options": {
+              "inline": "i=3"
+            },
+            "line": 24
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo cache-03|  0.7|+1"
+            },
+            "line": 16
+          }
+        ]
+      }
+    ]
+  }
+}
