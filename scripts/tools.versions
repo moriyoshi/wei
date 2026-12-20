@@ -1,0 +1,11 @@
+# The pinned toolchain, in one place. Read by the Makefile (include) and by
+# scripts/tools.sh (sh source), so keep it to plain NAME=value lines.
+#
+# GO_VERSION must equal the "go" line of go.mod: scripts/tools.sh refuses to
+# run when they differ. The expected checksums of both downloads are in
+# scripts/tools.sha256, and need updating together with a version.
+GO_VERSION=1.27.5
+OG_VERSION=0.4.0
+# golangci-lint is built from source with the pinned Go by `make lint` (go install verifies the module against Go's
+# checksum database, so it has no line in tools.sha256).
+GOLANGCI_LINT_VERSION=2.16.0

@@ -1,0 +1,13 @@
+# The daemon and the command line are static Go programs by design: the daemon
+# embeds the guest agent and the web UI, and neither has a C library dependency.
+wei: statically-linked-binary [usr/bin/weid]
+wei: statically-linked-binary [usr/bin/wei]
+# The program is a static Go program: it has no symbols to strip, no build id, and none of the hardening flags that lintian
+# looks for in C programs.
+wei: statically-linked-binary [usr/libexec/wei/wei-tailscale]
+wei: no-symbols [usr/libexec/wei/wei-tailscale]
+wei: hardening-no-pie [usr/libexec/wei/wei-tailscale]
+wei: hardening-no-relro [usr/libexec/wei/wei-tailscale]
+wei: hardening-no-bindnow [usr/libexec/wei/wei-tailscale]
+wei: hardening-no-fortify-functions [usr/libexec/wei/wei-tailscale]
+wei: no-manual-page [usr/libexec/wei/wei-tailscale]

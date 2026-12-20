@@ -1,0 +1,104 @@
+# The environment that test/incus/run.sh boots: Debian trixie with systemd, the
+# pinned Zabbly Incus (the same package and key check as the WSL image) and our
+# own .deb. It runs as a rootless podman container with --privileged and
+# --systemd=always, so incusd inside it is real: real containers, a real bridge,
+# the real /os proxy.
+#
+# The test binary is NOT in the image. run.sh mounts it at run time, so an edit
+# to a test needs no image build; an edit to the daemon only rebuilds the last
+# layer (the .deb).
+#
+# Build context (made by run.sh):
+#   wei.deb   the package built by packaging/deb/build.sh
+#
+# Build arguments (run.sh reads the three Zabbly ones from packaging/wsl, so the
+# WSL image and this one can never pin different things):
+#   INCUS_VERSION   the exact package version, packaging/wsl/incus-version.txt
+#   ZABBLY_KEY_URL, ZABBLY_KEY_FPR   see packaging/wsl/Containerfile
+
+ARG BASE_IMAGE=docker.io/library/debian:trixie
+
+# ---------------------------------------------------------------------------
+# Stage 1: fetch the Zabbly repository key and refuse anything but the pinned
+# key. The same checks as packaging/wsl/Containerfile.
+# ---------------------------------------------------------------------------
+FROM ${BASE_IMAGE} AS keys
+ARG ZABBLY_KEY_URL
+ARG ZABBLY_KEY_FPR
+RUN set -eu; \
+    test -n "$ZABBLY_KEY_URL" && test -n "$ZABBLY_KEY_FPR"; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates curl gpg; \
+    curl -fsSL --retry 3 -o /zabbly.asc "$ZABBLY_KEY_URL"; \
+    colons=$(gpg --batch --show-keys --with-colons /zabbly.asc); \
+    test "$(printf '%s\n' "$colons" | grep -c '^pub:')" = 1; \
+    test "$(printf '%s\n' "$colons" | awk -F: '$1=="pub"{print $2}')" != e; \
+    test "$(printf '%s\n' "$colons" | awk -F: '$1=="pub"{p=1;next} $1=="fpr"&&p{print $10; exit}')" = "$ZABBLY_KEY_FPR"; \
+    echo "Zabbly key verified: $ZABBLY_KEY_FPR"
+
+# ---------------------------------------------------------------------------
+# Stage 2: the test environment.
+# ---------------------------------------------------------------------------
+FROM ${BASE_IMAGE}
+LABEL org.opencontainers.image.title="wei test environment"
+ENV DEBIAN_FRONTEND=noninteractive
+ARG INCUS_VERSION
+
+# There is deliberately no ruby here: the command line reads Vagrantfiles with the Ruby that is built
+# into it, and the scenarios that run it on real Vagrantfiles (cli_*) prove that. ansible-core is for
+# the one that runs an ansible provisioner on the host (cli_ansible); it adds about 60 MB.
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        systemd systemd-sysv dbus \
+        ca-certificates openssh-client \
+        btrfs-progs util-linux mount kmod iproute2 nftables libcap2-bin \
+        iputils-ping curl procps less jq python3 xz-utils ansible-core; \
+    rm -rf /var/lib/apt/lists/*
+
+COPY --from=keys /zabbly.asc /etc/apt/keyrings/zabbly.asc
+RUN set -eux; \
+    version="$INCUS_VERSION"; \
+    case "$version" in ''|*[!A-Za-z0-9.+:~-]*) echo "bad version '$version'"; exit 1;; esac; \
+    printf '%s\n' \
+        'Enabled: yes' \
+        'Types: deb' \
+        'URIs: https://pkgs.zabbly.com/incus/stable' \
+        'Suites: trixie' \
+        'Components: main' \
+        'Architectures: amd64' \
+        'Signed-By: /etc/apt/keyrings/zabbly.asc' \
+        > /etc/apt/sources.list.d/zabbly-incus-stable.sources; \
+    printf '%s\n' \
+        'Package: incus incus-base incus-client incus-extra incus-ui-canonical' \
+        "Pin: version $version" \
+        'Pin-Priority: 1001' \
+        > /etc/apt/preferences.d/incus-pin; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        "incus=$version" "incus-base=$version" "incus-client=$version"; \
+    rm -rf /var/lib/apt/lists/*; \
+    echo "$version" > /usr/lib/wei-test-incus-version
+
+# Nothing in a test container needs these.
+RUN systemctl mask console-getty.service getty.target \
+        systemd-networkd.service systemd-resolved.service NetworkManager.service \
+        incus-user.service incus-user.socket
+
+# Last layer: the package under test. Docs paths are skipped in the base image.
+COPY wei.deb /tmp/wei.deb
+RUN set -eux; \
+    echo 'path-include=/usr/share/doc/wei/*' > /etc/dpkg/dpkg.cfg.d/zz-wei-docs; \
+    apt-get update; \
+    pkg=$(dpkg-deb -f /tmp/wei.deb Package); \
+    apt-get install -y --no-install-recommends /tmp/wei.deb; \
+    rm -f /tmp/wei.deb; \
+    rm -rf /var/lib/apt/lists/*; \
+    dpkg -s "$pkg" | grep -E '^(Package|Version|Status):'; \
+    # The daemon starts only when the harness says so (the harness writes the
+    # configuration first), and so does incus.
+    # (packaging/deb/test-rename-env.sh bakes in the package of the name before wei, whose unit is incus-provisiond.)
+    systemctl disable weid.service incus-provisiond.service incus.service incus.socket 2>&1 || true
+
+STOPSIGNAL SIGRTMIN+3
+CMD ["/sbin/init"]

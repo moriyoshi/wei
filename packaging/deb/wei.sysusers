@@ -1,0 +1,7 @@
+# The group that owns the provisioning socket. Incus's own packages create the
+# same group; creating it twice is harmless.
+g incus-admin - -
+# The user of the Tailscale host program, and the group that owns the daemon's narrow socket (the daemon gives the
+# socket to the group of this name). It is made at installation, so the program is there when a person turns the
+# feature on; it owns nothing and runs nothing until then. Never removed with the package (policy: a system user may own files).
+u wei-tailscale - "wei Tailscale devices" /var/lib/wei-tailscale /usr/sbin/nologin

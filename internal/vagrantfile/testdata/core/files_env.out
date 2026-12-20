@@ -1,0 +1,278 @@
+true
+8
+"one\ntwo\n"
+["one\n", "two\n"]
+["one", "two"]
+["one\n", "two\n"]
+["one", "two"]
+"one\n"
+["one\n", "two\n"]
+["one", "\nt", false]
+4
+"one\ntwo\nthree\nxyz\nw\nv\n"
+22
+false
+true
+true
+true
+false
+"c.rb"
+"c"
+"c"
+"/a/b"
+"."
+".gz"
+""
+""
+"a/b/c"
+"a/b"
+"/x"
+["/a/b", "c"]
+"/a/b/x"
+"/a/x"
+"/a/c"
+true
+true
+true
+true
+true
+true
+false
+true
+true
+0
+0
+0
+1
+1
+1
+["a.txt", "b.rb", "sub"]
+["b.rb"]
+["b.rb", "sub/c.rb", "sub/deep/d.rb"]
+["a.txt", "b.rb", "sub", "sub/c.rb", "sub/deep", "sub/deep/d.rb"]
+[".", ".dot", "a.txt", "b.rb", "sub"]
+["a.txt", "b.rb"]
+["sub/c.rb", "sub/deep"]
+["sub/c.rb", "sub/deep/d.rb"]
+[]
+["a.txt", "b.rb"]
+["c.rb"]
+["a.txt", "b.rb"]
+[".dot", "a.txt", "b.rb", "sub"]
+[".", "..", "c.rb", "deep"]
+["c.rb", "deep"]
+true
+false
+["c.rb", "deep"]
+[".", "..", "c.rb", "deep"]
+"a/b/c"
+"/a"
+"one\ntwo\nthree\nxyz\nw\nv\n"
+"c.rb"
+".rb"
+false
+"/a/b"
+"/b"
+"../b"
+"a/c"
+["sub/c.rb", "sub/deep"]
+true
+true
+["a", "b"]
+false
+["x/y/z"]
+true
+["x/y/z/f"]
+nil
+22
+nil
+["x2/a2.txt", "x2/y", "x2/y/z", "x2/y/z/f"]
+0
+false
+["x3"]
+false
+["nonexistent"]
+["x/a2.txt"]
+0
+true
+"a.txt"
+true
+true
+22
+true
+true
+1
+384
+false
+true
+true
+Time
+0
+true
+1
+1
+3
+[1, 2, 255]
+"ASCII-8BIT"
+[1, 2, 255]
+"one\nTWO\n"
+"\nv\n"
+0
+"one\n"
+0
+["o", "n"]
+"o"
+"o"
+[111, 110]
+"a.txt"
+false
+true
+!! IOError
+""
+"\na\nb\nc\n\n"
+10
+"日本語\n"
+4
+4
+4
+3
+6
+22
+22
+22
+1
+"xabc"
+"xZbc"
+"1"
+"1"
+"d"
+!! KeyError
+nil
+true
+"1"
+false
+!! TypeError
+"a"
+true
+{"X_A"=>"a"}
+true
+["a"]
+Object
+String
+Array
+Object
+String
+String
+"x"
+Array
+String
+String
+[IO, IO, IO]
+false
+1
+true
+"\"\\n\""
+"nil"
+"nil"
+true
+String
+String
+String
+Integer
+Float
+Integer
+Time
+Float
+Integer
+true
+true
+[1, 2, 3]
+"1.3"
+true
+false
+0
+1
+"hi\n"
+Process::Status
+true
+0
+3
+true
+false
+2
+nil
+a b
+true
+bar
+true
+true
+["a\n", "b"]
+"out"
+"x"
+"pop\n"
+"o3\n"
+["in", true]
+["out\n", "err\n", 4]
+true
+["a", "b c", "d"]
+"a\\ b\\'c"
+"a b\\ c"
+8
+5
+"aGVsbG8="
+"hello"
+"__4="
+"ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+"0cc175b9c0f1b6a831c399e269772661"
+"86f7e437faa5a7fce15d1ddcb9eaeaea377667b8"
+"ypeBEsobvcr6wjGzmiPcTaeG7/gUfE5yuYB3ha/uSLs="
+Integer
+String
+[1, 2, {:a=>1, :b=>2}, 1, true]
+"#<OpenStruct a=1>"
+"x=3!"
+"i1\ni2\n"
+"i1\ni2\n"
+"ab <% x %%>"
+"5"
+"&lt;a&amp;b&gt;"
+"n"
+[3, 1, 3]
+true
+!! NoMethodError
+[2, 1, [2, 3]]
+:ok
+INFO:hi
+DEBUG:dbg
+WARN:w
+nil
+"a\nbc1"
+["l1\n", "l2\n", true]
+["a", "b"]
+["a", "b", 2]
+"captured\n"
+"w\n"
+Float
+1577934245
+1577934245
+18
+"2020-01-02T03:04:05Z"
+"2020-02-29"
+29
+"2020-02-29"
+3
+false
+true
+[1, 2, 3]
+"Jan  1 2020"
+["https", "example.com", 8443, "/p/a", "q=1", "f", "user"]
+80
+"http://a/d"
+"a=1&b=x+y"
+"a b c"
+!! URI::InvalidURIError
+{"a"=>[1, 2, {"b"=>nil}]}
+"{\"a\":[1,null,\"x\"]}"
+"{\"a\":1}"
+{"a"=>1, "b"=>["x", "y"]}
+"---\na: 1\nb:\n- x\n"

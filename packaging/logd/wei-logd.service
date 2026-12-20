@@ -1,0 +1,64 @@
+[Unit]
+Description=Log store of wei (IMBH)
+Documentation=file:///usr/share/doc/wei/logs.md
+# Started by the first connection to the socket (wei-logd.socket); there is no [Install] section.
+# The daemon goes on without this and says that the logs are not available.
+Requires=wei-logd.socket
+After=wei-logd.socket
+
+[Service]
+Environment=MALLOC_ARENA_MAX=2
+# Retention and size of the store (and a few more settings): see /etc/wei/logd.env.
+EnvironmentFile=-/etc/wei/logd.env
+Type=notify
+# The socket comes from systemd (the unit above); the program listens on --socket only when it is started by hand.
+ExecStart=/usr/libexec/wei/wei-logd --socket=/run/wei-logd/logd.sock --dir=/var/lib/wei-logd --allow-uid=0 $LOGD_ARGS
+User=wei-logd
+Group=wei-logd
+StateDirectory=wei-logd
+StateDirectoryMode=0700
+WatchdogSec=60
+# a restart that fails again waits longer (systemd 254 and later; older ones use RestartSec only)
+Restart=always
+RestartSec=2
+RestartSteps=6
+RestartMaxDelaySec=60
+TimeoutStopSec=60
+
+# limits: the program is for logs and must not take the machine's memory or processes
+MemoryHigh=768M
+MemoryMax=1G
+TasksMax=512
+LimitNOFILE=4096
+CPUWeight=50
+Nice=5
+IOWeight=50
+
+# what it may do: read and write its own directory, and speak on the socket it is given
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+PrivateUsers=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077

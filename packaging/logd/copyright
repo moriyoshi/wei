@@ -1,0 +1,43 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: wei
+Comment:
+ wei's own code is under the Apache License, Version 2.0: the file
+ LICENSE in this directory.
+ .
+ The program in this package, wei-logd, contains much more than
+ this repository's own files: IMBH (a database for logs, traces and metrics,
+ written in Rust, with the crates it uses: Apache DataFusion, Arrow, Parquet,
+ Tantivy and others), turned into Go files and object code by bao, the Go
+ standard library and a few Go modules. THIRD_PARTY_NOTICES.txt, in this
+ directory, reproduces the licence text of every one of them. It is made by
+ packaging/logd/notices.py when the package is built, and checked by verify.sh.
+ .
+ The Rust part is linked statically; the program uses the C library of the
+ system (glibc 2.35 or newer, a dependency of the package).
+
+Files: *
+Copyright: 2026 the wei authors
+License: Apache-2.0
+ On Debian systems the full text of the Apache License, Version 2.0 is in
+ /usr/share/common-licenses/Apache-2.0 .
+
+Files: usr/libexec/wei/wei-logd
+Copyright: IMBH authors
+License: Apache-2.0
+ IMBH, the database inside the program (LICENSE-IMBH.txt, in
+ THIRD_PARTY_NOTICES.txt). The crates it is built from are under permissive
+ licences (MIT, Apache-2.0, BSD, Unicode-3.0, Zlib, ISC and a few others); the
+ licence of each, with the text, is in THIRD_PARTY_NOTICES.txt. Three crates
+ offer a copyleft choice besides a permissive one; the permissive one is taken
+ (self_cell: Apache-2.0 or GPL-2.0; htmlescape: MIT, Apache-2.0 or MPL-2.0;
+ fastdivide: MIT or zlib-acknowledgement). libgcc is linked statically under
+ the GPL with the GCC Runtime Library Exception. On Debian systems the full
+ text of the Apache License, Version 2.0 is in
+ /usr/share/common-licenses/Apache-2.0 .
+
+Files: usr/libexec/wei/wei-logd
+Copyright: the bao authors, the PureGo authors (Ebitengine), the Go authors
+License: Apache-2.0 and BSD-3-Clause
+ The start-up code that bao writes for calling the Rust library without cgo
+ (derived from PureGo and from the Go runtime). The texts are LICENSE-PUREGO,
+ LICENSE-GO and NOTICE-BAO-BOOTSTRAP in THIRD_PARTY_NOTICES.txt.

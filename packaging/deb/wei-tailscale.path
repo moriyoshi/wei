@@ -1,0 +1,11 @@
+[Unit]
+Description=Take a new auth key into the Tailscale host program
+Documentation=file:///usr/share/doc/wei/tailscale-setup.md
+# The host program gets the host-wide auth key when its service starts. When the file changes (the web UI or the API set a key, or
+# a person replaced it), wei-tailscale-reload.service restarts the service, so that the new key is used by the next
+# device that joins. Started and stopped by weid together with the service, while the feature is on; it has no
+# [Install] section, so nothing watches the file while the feature is off.
+
+[Path]
+PathChanged=/etc/wei/tailscale.authkey
+Unit=wei-tailscale-reload.service

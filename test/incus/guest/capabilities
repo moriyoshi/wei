@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Detects what this test environment can do and writes it as JSON.
+
+    capabilities [output-file]       (default /run/incus-test/caps.json)
+
+Every capability is {"ok": bool, "reason": str}: the reason says what is
+missing, and is what the tests print when they skip a case. The checks are
+deliberately about the environment (ID maps, device nodes, mounts), not about
+Incus, so they can run before Incus does. Tests that need a capability also
+check what the daemon itself reports.
+"""
+import json, os, subprocess, sys, tempfile
+
+MIN_IDS = 65536      # Incus gives an unprivileged container this many IDs ...
+MIN_HOST = 65536     # ... starting at this ID or above (shared/idmap Split).
+
+
+def idmap_rows(path):
+    """The (first ID inside, count) of every line of a user namespace's ID map."""
+    rows = []
+    with open(path) as f:
+        for line in f:
+            inside, _outside, count = (int(x) for x in line.split())
+            rows.append((inside, count))
+    return sorted(rows)
+
+
+def best_range(path):
+    """The largest run of IDs from MIN_HOST up that a single map line provides.
+
+    Incus builds its allocation from entries (map lines, or the /etc/subuid
+    lines written from them) one at a time (shared/idmap Split), so IDs spread
+    over several lines don't add up.
+    """
+    best = (0, 0)
+    for start, count in idmap_rows(path):
+        lo = max(start, MIN_HOST)
+        n = start + count - lo
+        if n > best[1]:
+            best = (lo, n)
+    return best
+
+
+def unprivileged():
+    out = {"ok": False, "reason": "", "start": 0, "count": 0}
+    try:
+        u, g = best_range("/proc/self/uid_map"), best_range("/proc/self/gid_map")
+    except OSError as e:
+        out["reason"] = "cannot read the ID maps: %s" % e
+        return out
+    if u[1] >= MIN_IDS and g[1] >= MIN_IDS:
+        out.update(ok=True, start=max(u[0], g[0]), count=min(u[1], g[1]))
+        return out
+    total = sum(c for _, c in idmap_rows("/proc/self/uid_map"))
+    out["reason"] = (
+        "unprivileged containers need %d IDs starting at ID %d or above inside this environment, "
+        "but its user namespace has %d IDs (podman gives a rootless container only the host user's "
+        "/etc/subuid range, so it ends at about %d); enlarge the host user's /etc/subuid and /etc/subgid"
+        % (MIN_IDS, MIN_HOST, total, total))
+    return out
+
+
+def vm():
+    missing = []
+    try:
+        fd = os.open("/dev/kvm", os.O_RDWR)
+        os.close(fd)
+    except OSError as e:
+        missing.append("/dev/kvm is not usable (%s)" % (e.strerror or e))
+    if not (os.path.exists("/dev/vhost-vsock") or os.path.exists("/dev/vsock")):
+        missing.append("vsock is not available (no /dev/vhost-vsock)")
+    elif not os.access("/dev/vhost-vsock", os.R_OK | os.W_OK) and os.path.exists("/dev/vhost-vsock"):
+        missing.append("/dev/vhost-vsock is not accessible")
+    if not any(os.path.exists(p) for p in ("/opt/incus/bin/qemu-system-x86_64", "/usr/bin/qemu-system-x86_64")):
+        missing.append("no QEMU is installed")
+    return {"ok": not missing, "reason": "; ".join(missing)}
+
+
+def sh(*cmd):
+    return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+
+def btrfs():
+    try:
+        fs = open("/proc/filesystems").read().split()
+    except OSError:
+        fs = []
+    if "btrfs" not in fs:
+        return {"ok": False, "reason": "the kernel has no btrfs support loaded (not in /proc/filesystems)"}
+    # The module is there; an image to put it on needs a loop device or a
+    # filesystem that already is btrfs. Try it for real, then undo it.
+    d = tempfile.mkdtemp(prefix="btrfs-probe.", dir="/var/tmp")
+    img, mnt = os.path.join(d, "img"), os.path.join(d, "mnt")
+    os.mkdir(mnt)
+    try:
+        with open(img, "wb") as f:
+            f.truncate(512 << 20)
+        r = sh("mkfs.btrfs", "-q", img)
+        if r.returncode:
+            return {"ok": False, "reason": "mkfs.btrfs failed: " + r.stdout.strip()[:200]}
+        r = sh("mount", "-o", "loop", img, mnt)
+        if r.returncode:
+            return {"ok": False, "reason": "a btrfs image can't be mounted (no usable loop device): " + r.stdout.strip()[:200]}
+        sh("umount", mnt)
+        return {"ok": True, "reason": ""}
+    finally:
+        sh("umount", mnt)
+        for p in (img,):
+            try: os.remove(p)
+            except OSError: pass
+        for p in (mnt, d):
+            try: os.rmdir(p)
+            except OSError: pass
+
+
+def internet():
+    r = sh("curl", "-fsS", "-m", "10", "-o", "/dev/null", "https://images.linuxcontainers.org/streams/v1/index.json")
+    return {"ok": r.returncode == 0, "reason": "" if r.returncode == 0 else
+            "images.linuxcontainers.org is not reachable: " + r.stdout.strip()[:200]}
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else "/run/incus-test/caps.json"
+    caps = {"unprivileged": unprivileged(), "vm": vm(), "btrfs": btrfs(), "internet": internet()}
+    caps["kernel"] = os.uname().release
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    tmp = out + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(caps, f, indent=2)
+    os.rename(tmp, out)
+    for k in ("unprivileged", "vm", "btrfs", "internet"):
+        c = caps[k]
+        print("capability %-13s %s%s" % (k, "yes" if c["ok"] else "NO", "" if c["ok"] else "  (" + c["reason"] + ")"))
+
+
+main()

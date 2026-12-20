@@ -1,0 +1,560 @@
+safena.0.stmt nil
+safena.0.meth nil
+safena.0.blk nil
+safena.0.arg [0, 1, 2, nil, 3, nil]
+safena.0.interp "<>"
+safena.0.lam nil
+safena.1.stmt nil
+safena.1.meth nil
+safena.1.blk nil
+safena.1.arg [0, 1, 2, nil, 3, nil]
+safena.1.interp "<>"
+safena.1.lam nil
+safena.2.stmt nil
+safena.2.meth nil
+safena.2.blk nil
+safena.2.arg [0, 1, 2, nil, 3, nil]
+safena.2.interp "<>"
+safena.2.lam nil
+safena.3.stmt "A"
+safena.3.meth "A"
+safena.3.blk "A"
+safena.3.arg [0, 1, 2, "A", 3, "A"]
+safena.3.interp "<A>"
+safena.3.lam "A"
+safena.4.stmt "a"
+safena.4.meth "a"
+safena.4.blk "a"
+safena.4.arg [0, 1, 2, "a", 3, "a"]
+safena.4.interp "<a>"
+safena.4.lam "a"
+safena.5.stmt nil
+safena.5.meth nil
+safena.5.blk nil
+safena.5.arg [0, 1, 2, nil, 3, nil]
+safena.5.interp "<>"
+safena.5.lam nil
+safena.6.stmt 0
+safena.6.meth 0
+safena.6.blk 0
+safena.6.arg [0, 1, 2, 0, 3, 0]
+safena.6.interp "<0>"
+safena.6.lam 0
+safena.7.stmt [nil, 2]
+safena.7.meth [nil, 2]
+safena.7.blk [nil, 2]
+safena.7.arg [0, 1, 2, [nil, 2], 3, [nil, 2]]
+safena.7.interp "<[nil, 2]>"
+safena.7.lam [nil, 2]
+safena.8.stmt nil
+safena.8.meth nil
+safena.8.blk nil
+safena.8.arg [0, 1, 2, nil, 3, nil]
+safena.8.interp "<>"
+safena.8.lam nil
+safena.9.stmt 1
+safena.10.stmt nil
+safena.10.meth nil
+safena.10.blk nil
+safena.10.arg [0, 1, 2, nil, 3, nil]
+safena.10.interp "<>"
+safena.10.lam nil
+safena.11.stmt []
+safena.11.meth []
+safena.11.blk []
+safena.11.arg [0, 1, 2, [], 3, []]
+safena.11.interp "<[]>"
+safena.11.lam []
+safena.12.stmt nil
+safena.12.meth nil
+safena.12.blk nil
+safena.12.arg [0, 1, 2, nil, 3, nil]
+safena.12.interp "<>"
+safena.12.lam nil
+safena.13.stmt 1
+safena.13.meth 1
+safena.13.blk 1
+safena.13.arg [0, 1, 2, 1, 3, 1]
+safena.13.interp "<1>"
+safena.13.lam 1
+safena.14.stmt nil
+safena.14.meth nil
+safena.14.blk nil
+safena.14.arg [0, 1, 2, nil, 3, nil]
+safena.14.interp "<>"
+safena.14.lam nil
+safena.15.stmt [1]
+safena.15.meth [1]
+safena.15.blk [1]
+safena.15.arg [0, 1, 2, [1], 3, [1]]
+safena.15.interp "<[1]>"
+safena.15.lam [1]
+safena.16.stmt 0
+safena.16.meth 0
+safena.16.blk 0
+safena.16.arg [0, 1, 2, 0, 3, 0]
+safena.16.interp "<0>"
+safena.16.lam 0
+safena.17.stmt :nf
+safena.17.meth :nf
+safena.17.blk :nf
+safena.17.arg [0, 1, 2, :nf, 3, :nf]
+safena.17.interp "<nf>"
+safena.17.lam :nf
+safena.18.stmt "r"
+safena.18.blk "r"
+safena.18.interp "<r>"
+safena.19.stmt "r"
+safena.19.blk "r"
+safena.19.interp "<r>"
+safena.20.stmt "nm"
+safena.20.meth "nm"
+safena.20.blk "nm"
+safena.20.arg [0, 1, 2, "nm", 3, "nm"]
+safena.20.interp "<nm>"
+safena.20.lam "nm"
+safena.21.stmt !! Exception
+safena.21.meth !! Exception
+safena.21.blk !! Exception
+safena.21.arg !! Exception
+safena.21.interp !! Exception
+safena.21.lam !! Exception
+safena.22.stmt 1
+safena.22.meth 1
+safena.22.blk 1
+safena.22.arg [0, 1, 2, 1, 3, 1]
+safena.22.interp "<1>"
+safena.22.lam 1
+safena.23.stmt nil
+safena.23.meth nil
+safena.23.blk nil
+safena.23.arg [0, 1, 2, nil, 3, nil]
+safena.23.interp "<>"
+safena.23.lam nil
+safena.24.stmt nil
+safena.24.meth nil
+safena.24.blk nil
+safena.24.arg [0, 1, 2, nil, 3, nil]
+safena.24.interp "<>"
+safena.24.lam nil
+safena.25.stmt 1
+safena.25.meth 1
+safena.25.blk 1
+safena.25.arg [0, 1, 2, 1, 3, 1]
+safena.25.interp "<1>"
+safena.25.lam 1
+safena.26.stmt :big
+safena.26.meth :big
+safena.26.blk :big
+safena.26.arg [0, 1, 2, :big, 3, :big]
+safena.26.interp "<big>"
+safena.26.lam :big
+safena.27.stmt :a
+safena.27.meth :a
+safena.27.blk :a
+safena.27.arg [0, 1, 2, :a, 3, :a]
+safena.27.interp "<a>"
+safena.27.lam :a
+safena.28.stmt 2
+safena.28.meth 2
+safena.28.blk 2
+safena.28.arg [0, 1, 2, 2, 3, 2]
+safena.28.interp "<2>"
+safena.28.lam 2
+safena.29.stmt 1
+safena.29.meth 1
+safena.29.blk 1
+safena.29.arg [0, 1, 2, 1, 3, 1]
+safena.29.interp "<1>"
+safena.29.lam 1
+safena.30.stmt 3
+safena.30.meth 3
+safena.30.blk 3
+safena.30.arg [0, 1, 2, 3, 3, 3]
+safena.30.interp "<3>"
+safena.30.lam 3
+safena.31.stmt 3
+safena.31.meth 3
+safena.31.blk 3
+safena.31.arg [0, 1, 2, 3, 3, 3]
+safena.31.interp "<3>"
+safena.31.lam 3
+safena.32.stmt 3
+safena.32.meth 3
+safena.32.blk 3
+safena.32.arg [0, 1, 2, 3, 3, 3]
+safena.32.interp "<3>"
+safena.32.lam 3
+safena.33.stmt false
+safena.33.meth false
+safena.33.blk false
+safena.33.arg [0, 1, 2, false, 3, false]
+safena.33.interp "<false>"
+safena.33.lam false
+safena.34.stmt false
+safena.34.meth false
+safena.34.blk false
+safena.34.arg [0, 1, 2, false, 3, false]
+safena.34.interp "<false>"
+safena.34.lam false
+safena.35.stmt 1
+safena.35.meth 1
+safena.35.blk 1
+safena.35.arg [0, 1, 2, 1, 3, 1]
+safena.35.interp "<1>"
+safena.35.lam 1
+safena.36.stmt :one
+safena.36.meth :one
+safena.36.blk :one
+safena.36.arg [0, 1, 2, :one, 3, :one]
+safena.36.interp "<one>"
+safena.36.lam :one
+safena.37.stmt :n
+safena.37.meth :n
+safena.37.blk :n
+safena.37.arg [0, 1, 2, :n, 3, :n]
+safena.37.interp "<n>"
+safena.37.lam :n
+safena.38.stmt :mid
+safena.38.meth :mid
+safena.38.blk :mid
+safena.38.arg [0, 1, 2, :mid, 3, :mid]
+safena.38.interp "<mid>"
+safena.38.lam :mid
+safena.39.stmt 1
+safena.39.meth 1
+safena.39.blk 1
+safena.39.arg [0, 1, 2, 1, 3, 1]
+safena.39.interp "<1>"
+safena.39.lam 1
+safena.40.stmt :i
+safena.40.meth :i
+safena.40.blk :i
+safena.40.arg [0, 1, 2, :i, 3, :i]
+safena.40.interp "<i>"
+safena.40.lam :i
+safena.41.stmt :m
+safena.41.meth :m
+safena.41.blk :m
+safena.41.arg [0, 1, 2, :m, 3, :m]
+safena.41.interp "<m>"
+safena.41.lam :m
+safena.42.stmt :big
+safena.42.meth :big
+safena.42.blk :big
+safena.42.arg [0, 1, 2, :big, 3, :big]
+safena.42.interp "<big>"
+safena.42.lam :big
+safena.43.stmt :arr
+safena.43.meth :arr
+safena.43.blk :arr
+safena.43.arg [0, 1, 2, :arr, 3, :arr]
+safena.43.interp "<arr>"
+safena.43.lam :arr
+safena.44.stmt :nil
+safena.44.meth :nil
+safena.44.blk :nil
+safena.44.arg [0, 1, 2, :nil, 3, :nil]
+safena.44.interp "<nil>"
+safena.44.lam :nil
+safena.45.stmt :b
+safena.45.meth :b
+safena.45.blk :b
+safena.45.arg [0, 1, 2, :b, 3, :b]
+safena.45.interp "<b>"
+safena.45.lam :b
+safena.46.stmt :b
+safena.46.meth :b
+safena.46.blk :b
+safena.46.arg [0, 1, 2, :b, 3, :b]
+safena.46.interp "<b>"
+safena.46.lam :b
+safena.47.stmt :ab
+safena.47.meth :ab
+safena.47.blk :ab
+safena.47.arg [0, 1, 2, :ab, 3, :ab]
+safena.47.interp "<ab>"
+safena.47.lam :ab
+safena.48.stmt :in
+safena.48.meth :in
+safena.48.blk :in
+safena.48.arg [0, 1, 2, :in, 3, :in]
+safena.48.interp "<in>"
+safena.48.lam :in
+safena.49.stmt 1
+safena.49.meth 1
+safena.49.blk 1
+safena.49.arg [0, 1, 2, 1, 3, 1]
+safena.49.interp "<1>"
+safena.49.lam 1
+safena.50.stmt 1
+safena.50.meth 1
+safena.50.blk 1
+safena.50.arg [0, 1, 2, 1, 3, 1]
+safena.50.interp "<1>"
+safena.50.lam 1
+safena.51.stmt :eq
+safena.51.meth :eq
+safena.51.blk :eq
+safena.51.arg [0, 1, 2, :eq, 3, :eq]
+safena.51.interp "<eq>"
+safena.51.lam :eq
+safena.52.stmt :eq
+safena.52.meth :eq
+safena.52.blk :eq
+safena.52.arg [0, 1, 2, :eq, 3, :eq]
+safena.52.interp "<eq>"
+safena.52.lam :eq
+safena.53.stmt nil
+safena.53.meth nil
+safena.53.blk nil
+safena.53.arg [0, 1, 2, nil, 3, nil]
+safena.53.interp "<>"
+safena.53.lam nil
+safena.54.stmt 5
+safena.54.meth 5
+safena.54.blk 5
+safena.54.arg [0, 1, 2, 5, 3, 5]
+safena.54.interp "<5>"
+safena.54.lam 5
+safena.55.stmt 5
+safena.55.meth 5
+safena.55.blk 5
+safena.55.arg [0, 1, 2, 5, 3, 5]
+safena.55.interp "<5>"
+safena.55.lam 5
+safena.56.stmt -2
+safena.56.meth -2
+safena.56.blk -2
+safena.56.arg [0, 1, 2, -2, 3, -2]
+safena.56.interp "<-2>"
+safena.56.lam -2
+safena.57.stmt 1
+safena.57.meth 1
+safena.57.blk 1
+safena.57.arg [0, 1, 2, 1, 3, 1]
+safena.57.interp "<1>"
+safena.57.lam 1
+safena.58.stmt 1
+safena.58.meth 1
+safena.58.blk 1
+safena.58.arg [0, 1, 2, 1, 3, 1]
+safena.58.interp "<1>"
+safena.58.lam 1
+safena.59.stmt [2, 4, 6]
+safena.59.meth [2, 4, 6]
+safena.59.blk [2, 4, 6]
+safena.59.arg [0, 1, 2, [2, 4, 6], 3, [2, 4, 6]]
+safena.59.interp "<[2, 4, 6]>"
+safena.59.lam [2, 4, 6]
+q
+safena.60.stmt nil
+q
+safena.60.meth nil
+q
+safena.60.blk nil
+q
+q
+safena.60.arg [0, 1, 2, nil, 3, nil]
+q
+safena.60.interp "<>"
+q
+safena.60.lam nil
+5
+safena.61.stmt 5
+5
+safena.61.meth 5
+5
+safena.61.blk 5
+5
+5
+safena.61.arg [0, 1, 2, 5, 3, 5]
+5
+safena.61.interp "<5>"
+5
+safena.61.lam 5
+safena.62.stmt nil
+safena.62.meth nil
+safena.62.blk nil
+safena.62.arg [0, 1, 2, nil, 3, nil]
+safena.62.interp "<>"
+safena.62.lam nil
+safena.63.stmt nil
+safena.63.meth nil
+safena.63.blk nil
+safena.63.arg [0, 1, 2, nil, 3, nil]
+safena.63.interp "<>"
+safena.63.lam nil
+safena.64.stmt "local-variable"
+safena.64.meth "local-variable"
+safena.64.blk "local-variable"
+safena.64.arg [0, 1, 2, "local-variable", 3, "local-variable"]
+safena.64.interp "<local-variable>"
+safena.64.lam "local-variable"
+safena.65.stmt "method"
+safena.65.meth "method"
+safena.65.blk "method"
+safena.65.arg [0, 1, 2, "method", 3, "method"]
+safena.65.interp "<method>"
+safena.65.lam "method"
+safena.66.stmt "constant"
+safena.66.meth "constant"
+safena.66.blk "constant"
+safena.66.arg [0, 1, 2, "constant", 3, "constant"]
+safena.66.interp "<constant>"
+safena.66.lam "constant"
+safena.67.stmt nil
+safena.67.meth nil
+safena.67.blk nil
+safena.67.arg [0, 1, 2, nil, 3, nil]
+safena.67.interp "<>"
+safena.67.lam nil
+safena.68.stmt "instance-variable"
+safena.68.meth "instance-variable"
+safena.68.blk "instance-variable"
+safena.68.arg [0, 1, 2, "instance-variable", 3, "instance-variable"]
+safena.68.interp "<instance-variable>"
+safena.68.lam "instance-variable"
+safena.69.stmt nil
+safena.69.meth nil
+safena.69.blk nil
+safena.69.arg [0, 1, 2, nil, 3, nil]
+safena.69.interp "<>"
+safena.69.lam nil
+safena.70.stmt "global-variable"
+safena.70.meth "global-variable"
+safena.70.blk "global-variable"
+safena.70.arg [0, 1, 2, "global-variable", 3, "global-variable"]
+safena.70.interp "<global-variable>"
+safena.70.lam "global-variable"
+safena.71.stmt nil
+safena.71.meth nil
+safena.71.blk nil
+safena.71.arg [0, 1, 2, nil, 3, nil]
+safena.71.interp "<>"
+safena.71.lam nil
+safena.73.stmt nil
+safena.73.meth nil
+safena.73.blk nil
+safena.73.arg [0, 1, 2, nil, 3, nil]
+safena.73.interp "<>"
+safena.73.lam nil
+safena.74.stmt nil
+safena.74.meth nil
+safena.74.blk nil
+safena.74.arg [0, 1, 2, nil, 3, nil]
+safena.74.interp "<>"
+safena.74.lam nil
+safena.75.stmt "nil"
+safena.75.meth "nil"
+safena.75.blk "nil"
+safena.75.arg [0, 1, 2, "nil", 3, "nil"]
+safena.75.interp "<nil>"
+safena.75.lam "nil"
+safena.76.stmt "self"
+safena.76.meth "self"
+safena.76.blk "self"
+safena.76.arg [0, 1, 2, "self", 3, "self"]
+safena.76.interp "<self>"
+safena.76.lam "self"
+safena.77.stmt "true"
+safena.77.meth "true"
+safena.77.blk "true"
+safena.77.arg [0, 1, 2, "true", 3, "true"]
+safena.77.interp "<true>"
+safena.77.lam "true"
+safena.78.stmt "assignment"
+safena.78.meth "assignment"
+safena.78.blk "assignment"
+safena.78.arg [0, 1, 2, "assignment", 3, "assignment"]
+safena.78.interp "<assignment>"
+safena.78.lam "assignment"
+safena.81.stmt nil
+safena.81.meth nil
+safena.81.blk nil
+safena.81.arg [0, 1, 2, nil, 3, nil]
+safena.81.interp "<>"
+safena.81.lam nil
+safena.82.stmt "constant"
+safena.82.meth "constant"
+safena.82.blk "constant"
+safena.82.arg [0, 1, 2, "constant", 3, "constant"]
+safena.82.interp "<constant>"
+safena.82.lam "constant"
+safena.83.stmt nil
+safena.83.meth nil
+safena.83.blk nil
+safena.83.arg [0, 1, 2, nil, 3, nil]
+safena.83.interp "<>"
+safena.83.lam nil
+safena.86.stmt "method"
+safena.87.stmt "expression"
+safena.87.meth "expression"
+safena.87.blk "expression"
+safena.87.arg [0, 1, 2, "expression", 3, "expression"]
+safena.87.interp "<expression>"
+safena.87.lam "expression"
+safena.88.stmt "expression"
+safena.88.meth "expression"
+safena.88.blk "expression"
+safena.88.arg [0, 1, 2, "expression", 3, "expression"]
+safena.88.interp "<expression>"
+safena.88.lam "expression"
+safena.89.stmt "expression"
+safena.89.meth "expression"
+safena.89.blk "expression"
+safena.89.arg [0, 1, 2, "expression", 3, "expression"]
+safena.89.interp "<expression>"
+safena.89.lam "expression"
+safena.90.stmt "assignment"
+safena.90.meth "assignment"
+safena.90.blk "assignment"
+safena.90.arg [0, 1, 2, "assignment", 3, "assignment"]
+safena.90.interp "<assignment>"
+safena.90.lam "assignment"
+safena.92.stmt [nil, "yield"]
+safena.92.blk [nil, "yield"]
+safena.92.interp "<[nil, \"yield\"]>"
+safena.93.stmt "super"
+safena.95.stmt "expression"
+safena.95.meth "expression"
+safena.95.blk "expression"
+safena.95.arg [0, 1, 2, "expression", 3, "expression"]
+safena.95.interp "<expression>"
+safena.95.lam "expression"
+safena.96.stmt "expression"
+safena.96.meth "expression"
+safena.96.blk "expression"
+safena.96.arg [0, 1, 2, "expression", 3, "expression"]
+safena.96.interp "<expression>"
+safena.96.lam "expression"
+safena.97.stmt "expression"
+safena.97.meth "expression"
+safena.97.blk "expression"
+safena.97.arg [0, 1, 2, "expression", 3, "expression"]
+safena.97.interp "<expression>"
+safena.97.lam "expression"
+safena.98.stmt "local-variable"
+safena.98.meth "local-variable"
+safena.98.blk "local-variable"
+safena.98.arg [0, 1, 2, "local-variable", 3, "local-variable"]
+safena.98.interp "<local-variable>"
+safena.98.lam "local-variable"
+safena.100.stmt "method"
+safena.100.meth "method"
+safena.100.blk "method"
+safena.100.arg [0, 1, 2, "method", 3, "method"]
+safena.100.interp "<method>"
+safena.100.lam "method"
+safena.101.stmt "constant"
+safena.101.meth "constant"
+safena.101.blk "constant"
+safena.101.arg [0, 1, 2, "constant", 3, "constant"]
+safena.101.interp "<constant>"
+safena.101.lam "constant"
+safena.102.stmt nil
+safena.102.meth nil
+safena.102.blk nil
+safena.102.arg [0, 1, 2, nil, 3, nil]
+safena.102.interp "<>"
+safena.102.lam nil

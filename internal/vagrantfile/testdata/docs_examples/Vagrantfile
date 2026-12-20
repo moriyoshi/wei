@@ -1,0 +1,37 @@
+# Examples from the documentation, in our own words.
+Vagrant.configure("2") do |config|
+  config.vm.box = "hashicorp/bionic64"
+  config.vm.box_url = "https://example.com/boxes/bionic.box"
+  config.vm.box_version = ">= 1.0, < 2.0"
+  config.vm.box_download_checksum = "0123abcd"
+  config.vm.box_download_checksum_type = "sha256"
+
+  # The default folder can be switched off, others mounted.
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+  config.vm.synced_folder "src/", "/srv/website", type: "rsync", rsync__exclude: ".git/", rsync__auto: true
+  config.vm.synced_folder "~/share", "/mnt/share", mount_options: ["dmode=775", "fmode=664"], id: "share"
+
+  # Private network by DHCP and by address, with an IPv6 prefix.
+  config.vm.network "private_network", type: "dhcp"
+  config.vm.network "private_network", ip: "fde4:8dba:82e1::c4", netmask: 96
+  config.vm.network "private_network", ip: "172.28.128.5", netmask: "255.255.255.0", auto_config: false
+
+  # Provisioners with every run mode.
+  config.vm.provision "shell", inline: "echo once"
+  config.vm.provision "hello", type: "shell", inline: "echo always", run: "always"
+  config.vm.provision "optional", type: "shell", run: "never" do |s|
+    s.inline = "echo optional"
+    s.env = { "A" => "1", :B => 2 }
+  end
+  config.vm.provision "file", source: "~/.gitconfig", destination: ".gitconfig"
+  config.vm.provision :shell, name: "by-option", inline: "true"
+  config.vm.provision "C", after: "hello", type: "shell", inline: "echo C"
+  config.vm.provision "A", before: :all, type: "shell", inline: "echo A"
+  config.vm.provision "S", after: :each, type: "shell", inline: "echo ---"
+
+  config.vm.provision "ansible_local" do |ansible|
+    ansible.playbook = "playbook.yml"
+    ansible.extra_vars = { ntp_server: "pool.ntp.org" }
+    ansible.install_mode = :default
+  end
+end

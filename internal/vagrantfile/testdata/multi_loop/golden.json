@@ -1,0 +1,214 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "lb",
+        "line": 8,
+        "primary": true,
+        "autostart": true,
+        "box": "images:ubuntu/24.04/cloud",
+        "hostname": "lb",
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "private_network",
+            "ip": "10.0.0.2",
+            "line": 10
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 80,
+            "host": 8080,
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo common"
+            },
+            "line": 6
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo last outer"
+            },
+            "line": 34
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo lb"
+            },
+            "line": 12
+          }
+        ]
+      },
+      {
+        "name": "web1",
+        "line": 16,
+        "primary": false,
+        "autostart": true,
+        "box": "images:ubuntu/24.04/cloud",
+        "hostname": "web1",
+        "cpus": 1,
+        "memory_mib": 1024,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "private_network",
+            "ip": "10.0.0.11",
+            "line": 18
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo common"
+            },
+            "line": 6
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo last outer"
+            },
+            "line": 34
+          }
+        ]
+      },
+      {
+        "name": "web2",
+        "line": 16,
+        "primary": false,
+        "autostart": false,
+        "box": "images:ubuntu/24.04/cloud",
+        "hostname": "web2",
+        "cpus": 2,
+        "memory_mib": 2048,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "private_network",
+            "ip": "10.0.0.12",
+            "line": 18
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo common"
+            },
+            "line": 6
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo last outer"
+            },
+            "line": 34
+          }
+        ]
+      },
+      {
+        "name": "web3",
+        "line": 16,
+        "primary": false,
+        "autostart": false,
+        "box": "images:ubuntu/24.04/cloud",
+        "hostname": "web3",
+        "cpus": 3,
+        "memory_mib": 3072,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "private_network",
+            "ip": "10.0.0.13",
+            "line": 18
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo common"
+            },
+            "line": 6
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo last outer"
+            },
+            "line": 34
+          }
+        ]
+      },
+      {
+        "name": "db",
+        "line": 26,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/12/cloud",
+        "disk_gib": 20,
+        "vm": true,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo common"
+            },
+            "line": 6
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo last outer"
+            },
+            "line": 34
+          }
+        ]
+      }
+    ]
+  }
+}

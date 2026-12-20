@@ -1,0 +1,126 @@
+{
+  "type": "sync",
+  "status": "Success",
+  "status_code": 200,
+  "metadata": {
+    "records": [
+      {
+        "id": "0000000000000009",
+        "kind": "dropped",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "message": "the machine wrote more than the limit of 500 records a second: 5300 were not taken",
+        "dropped": {
+          "rate": 5300
+        }
+      },
+      {
+        "id": "0000000000000008",
+        "kind": "restored",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "message": "the machine was restored to an earlier state: its journal went back in time"
+      },
+      {
+        "id": "0000000000000007",
+        "kind": "gap",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "message": "the journal no longer has what followed the last record kept",
+        "gap": {
+          "reason": "vacuumed",
+          "entries": 1204,
+          "from": "2026-12-17T08:55:00Z",
+          "to": "2026-12-17T09:20:00Z"
+        }
+      },
+      {
+        "id": "0000000000000006",
+        "kind": "entry",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "severity": "info",
+        "unit": "big.service",
+        "identifier": "big",
+        "pid": 412,
+        "boot": "00000000000547070000000000000001",
+        "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ... (the first 64 KiB of a longer message)",
+        "truncated": true
+      },
+      {
+        "id": "0000000000000005",
+        "kind": "entry",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "severity": "notice",
+        "unit": "evil.service",
+        "identifier": "evil",
+        "pid": 412,
+        "boot": "00000000000547070000000000000001",
+        "message": "cleared the screen: \u001b[2J then wrote \u202egnp.exe",
+        "control": 4
+      },
+      {
+        "id": "0000000000000004",
+        "kind": "entry",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "severity": "warning",
+        "unit": "app.service",
+        "identifier": "app",
+        "pid": 412,
+        "boot": "00000000000547070000000000000001",
+        "message": "first line of a stack trace\n  at main.go:12\n  at main.go:40"
+      },
+      {
+        "id": "0000000000000003",
+        "kind": "entry",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "severity": "err",
+        "unit": "nginx.service",
+        "identifier": "nginx",
+        "pid": 412,
+        "boot": "00000000000547070000000000000001",
+        "message": "upstream timed out (110: Connection timed out)"
+      },
+      {
+        "id": "0000000000000002",
+        "kind": "entry",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "severity": "info",
+        "unit": "nginx.service",
+        "identifier": "nginx",
+        "pid": 412,
+        "boot": "00000000000547070000000000000001",
+        "message": "listening on 0.0.0.0:80"
+      },
+      {
+        "id": "0000000000000001",
+        "kind": "started",
+        "time": "2026-12-17T09:25:46.408298Z",
+        "received_at": "2026-12-17T09:25:46.408303Z",
+        "message": "following the journal from its end: what was written before is not read"
+      }
+    ],
+    "next": "0000000000000001",
+    "status": {
+      "machine": "web",
+      "enabled": true,
+      "source": "person",
+      "state": "following",
+      "reader": "systemd journal",
+      "last_record_at": "2026-12-17T09:25:46.408346Z",
+      "records": 10,
+      "bytes": 4096,
+      "oldest": "2026-12-17T09:25:46.407978Z",
+      "dropped": {
+        "rate": 5300,
+        "control": 1,
+        "truncated": 1
+      },
+      "gaps": 1
+    }
+  }
+}

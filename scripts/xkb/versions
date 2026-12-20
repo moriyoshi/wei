@@ -1,0 +1,7 @@
+# Pinned inputs of scripts/xkb/gen.sh (sourced by it). Change them together with the
+# generated data (make keymaps) and say why in the journal.
+DEBIAN_DIGEST=sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+LIBXKBCOMMON_TOOLS=1.7.0-2
+XKB_DATA=2.42-1
+# sha256 of /var/lib/dpkg/info/xkb-data.md5sums: the md5 of every file of the package
+XKB_DATA_MD5SUMS_SHA256=caf8fa0ad32a4b6e0925066f12825c62a3ea18309dac0342eab3fb7b880d3ae4

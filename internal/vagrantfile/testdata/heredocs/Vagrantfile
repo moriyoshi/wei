@@ -1,0 +1,25 @@
+$script = <<-SCRIPT
+  echo "I am provisioning..."
+  date > /etc/vagrant_provisioned_at
+SCRIPT
+
+$squiggly = <<~SH
+  set -eu
+  apt-get update
+    apt-get install -y "nginx"
+  echo 'it\'s done' #{1 + 1}
+SH
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.provision "shell", inline: $script
+  config.vm.provision "shell", inline: $squiggly, privileged: false
+  config.vm.provision "shell", inline: <<-SHELL
+    cat > /etc/motd <<'MOTD'
+    Welcome, ünïcödé 日本
+    MOTD
+  SHELL
+  config.vm.post_up_message = <<~MSG
+    Visit http://localhost:8080
+  MSG
+end

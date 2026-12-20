@@ -1,0 +1,7 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.hostname = "häst"
+  config.vm.post_up_message = "Grüße, 日本語 \u{1F600} \"quoted\" \\ back\tslash"
+  config.vm.provision "shell", inline: "echo 'ünïcödé'"
+  config.vm.provision "shell", inline: "echo #{File.basename(__dir__)}", env: { "É" => "è", "n" => nil, "f" => 1.5, "sym" => :value, "arr" => [1, "2", :three] }
+end

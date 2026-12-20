@@ -1,0 +1,16 @@
+#!/bin/sh
+# The keyboard layout comes from the kernel command line: keymap=us or keymap=jp.
+for p in $(cat /proc/cmdline); do
+	case "$p" in
+	keymap=*) map=${p#keymap=} ;;
+	esac
+done
+setxkbmap "${map:-us}"
+xsetroot -solid '#203040' 2>/dev/null
+spice-vdagent -x -d &
+/usr/local/bin/clipwatch.sh &
+/usr/local/bin/modewatch.sh &
+xterm -fa Monospace -fs 14 -geometry 80x20+10+10 -bg black -fg white -e /usr/local/bin/typed.sh &
+/usr/local/bin/diag.sh &
+echo "X-READY layout=${map:-us}" > /dev/ttyS0
+wait

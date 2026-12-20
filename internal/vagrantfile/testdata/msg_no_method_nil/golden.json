@@ -1,0 +1,13 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "NoMethodError",
+    "file": "$DIR/Vagrantfile",
+    "line": 1,
+    "message": "undefined method 'upcase' for nil",
+    "backtrace": [
+      "$DIR/Vagrantfile:1",
+      "$DIR/Vagrantfile:4"
+    ]
+  }
+}

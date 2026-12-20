@@ -1,0 +1,16 @@
+require "fileutils"
+require "pathname"
+here = Pathname.new(__dir__)
+files = Dir.glob(File.join(__dir__, "scripts", "*.sh")).sort.map { |f| File.basename(f) }
+body = File.read(File.join(__dir__, "scripts", "a.sh"))
+count = File.readlines(File.join(__dir__, "scripts", "a.sh"), chomp: true).size
+mode = ENV.fetch("EX_MODE", "dev")
+extra = ENV["EX_EXTRA"].to_s.split(",").map(&:strip).reject(&:empty?)
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.hostname = "#{mode}-host"
+  files.each { |f| config.vm.provision "shell", name: f, path: "scripts/#{f}" }
+  config.vm.provision "shell", inline: "#{count} lines, #{body.bytesize} bytes, #{extra.inspect}"
+  config.vm.synced_folder (here + "scripts").to_s, "/opt/scripts", disabled: !File.directory?(here + "scripts")
+  config.vm.provision "shell", inline: [File.basename(__FILE__), File.extname("a/b.rb"), File.join("a", "b"), here.basename.to_s.empty?, __dir__ == here.to_s, File.expand_path("x", "/tmp"), Dir.pwd == __dir__].join(",")
+end

@@ -1,0 +1,94 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "web",
+        "line": 6,
+        "primary": false,
+        "autostart": true,
+        "box": "",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo foo"
+            },
+            "line": 3
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo baz"
+            },
+            "line": 15
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo bar"
+            },
+            "line": 7
+          },
+          {
+            "type": "shell",
+            "name": "named",
+            "run": "always",
+            "options": {
+              "inline": "echo OVERRIDDEN"
+            },
+            "line": 8
+          }
+        ]
+      },
+      {
+        "name": "db",
+        "line": 11,
+        "primary": false,
+        "autostart": true,
+        "box": "",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo foo"
+            },
+            "line": 3
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo baz"
+            },
+            "line": 15
+          },
+          {
+            "type": "shell",
+            "name": "named",
+            "run": "always",
+            "options": {
+              "args": "x",
+              "inline": "echo SHORT FORM"
+            },
+            "line": 12
+          }
+        ]
+      }
+    ]
+  }
+}

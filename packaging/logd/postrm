@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+if [ -d /run/systemd/system ]; then
+    systemctl --system daemon-reload >/dev/null || true
+fi
+
+if [ "$1" = "remove" ]; then
+    echo "wei-logs: removed. The logs it kept are still in /var/lib/wei-logd;"
+    echo "installing the package again finds them. Purging the package deletes them."
+fi
+
+if [ "$1" = "purge" ]; then
+    if command -v deb-systemd-helper >/dev/null 2>&1; then
+        deb-systemd-helper purge 'wei-logd.socket' >/dev/null || true
+        deb-systemd-helper unmask 'wei-logd.socket' >/dev/null || true
+    fi
+    # The data: every machine's logs, and what was set aside as damaged (quarantine/). This is the whole point of purge.
+    rm -rf -- /var/lib/wei-logd
+    # The settings file is a conffile: dpkg has removed it already.
+    rmdir /etc/wei 2>/dev/null || true
+    echo "wei-logs: purged. DELETED the logs of all machines in /var/lib/wei-logd,"
+    echo "with everything that was set aside there as damaged."
+    echo "Not touched: the wei-logd user (a system user is never removed by a package),"
+    echo "and the machines, which belong to Incus."
+fi
+
+exit 0

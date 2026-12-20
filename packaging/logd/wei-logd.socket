@@ -1,0 +1,21 @@
+[Unit]
+Description=Log store of wei (socket)
+Documentation=file:///usr/share/doc/wei/logs.md
+
+# The socket is listened on from boot and the program is started by the first connection, so a computer
+# that never keeps logs never runs it. The daemon is the one client, and runs as root: nobody else is let in
+# (mode 0600, and the program checks who is on the other end as well).
+[Socket]
+ListenStream=/run/wei-logd/logd.sock
+SocketMode=0600
+SocketUser=root
+SocketGroup=root
+DirectoryMode=0700
+# One program serves it: a second connection is the same program's.
+Accept=no
+# The socket file goes when the socket is stopped (remove): a stale file would make the daemon see "connection
+# refused" ("the program is not running") where nothing is installed ("no such file", which it says so for).
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

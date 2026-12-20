@@ -1,0 +1,44 @@
+# A small DSL built with method_missing, instance_eval, Struct and Comparable.
+class Cluster
+  Node = Struct.new(:name, :cpus, :mem) do
+    include Comparable
+    def <=>(o) = [cpus, mem, name] <=> [o.cpus, o.mem, o.name]
+    def to_s = "#{name}(#{cpus}/#{mem})"
+  end
+
+  def self.build(&blk) = new.tap { |c| c.instance_eval(&blk) }
+  attr_reader :nodes
+  def initialize; @nodes = []; end
+
+  def method_missing(name, *args, **kw, &blk)
+    if name.to_s.start_with?("node_")
+      @nodes << Node.new(name.to_s.sub("node_", ""), kw.fetch(:cpus, 1), kw[:mem] || 256)
+    else
+      super
+    end
+  end
+
+  def respond_to_missing?(n, ip = false) = n.to_s.start_with?("node_") || super
+end
+
+c = Cluster.build do
+  node_b cpus: 2, mem: 512
+  node_a cpus: 2, mem: 512
+  node_c mem: 1024
+  node_d
+end
+sorted = c.nodes.sort
+begin
+  c.bogus
+rescue NoMethodError => e
+  err = e.class.name
+end
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  sorted.reverse_each do |n|
+    config.vm.define n.name do |m|
+      m.vm.provider("incus") { |p| p.cpus = n.cpus; p.memory = n.mem }
+    end
+  end
+  config.vm.provision "shell", inline: sorted.map(&:to_s).join(" ") + " #{err} #{c.respond_to?(:node_x)} #{c.nodes.max} #{c.nodes.min_by(&:mem)}"
+end

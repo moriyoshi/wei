@@ -1,0 +1,48 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    # The user of the program. Its data directory is made by the unit (StateDirectory=).
+    if command -v systemd-sysusers >/dev/null 2>&1; then
+        systemd-sysusers ${DPKG_ROOT:+--root="$DPKG_ROOT"} wei-logd.conf
+    elif ! getent passwd wei-logd >/dev/null 2>&1; then
+        adduser --system --group --no-create-home --home /var/lib/wei-logd \
+            --gecos "wei log store" wei-logd
+    fi
+fi
+
+# The package of the name before wei (incus-provision-logs) was replaced by this one: its socket link and enabling state go
+# (the state folder was moved by the wei package's postinst, `weid migrate`, which runs before this one: wei is a dependency).
+if [ "$1" = "configure" ]; then
+    for u in incus-provision-logd.socket incus-provision-logd.service; do
+        deb-systemd-helper purge "$u" >/dev/null 2>&1 || true
+        deb-systemd-helper unmask "$u" >/dev/null 2>&1 || true
+    done
+fi
+
+# The socket is enabled and listened on, the program is not started: the first connection of the daemon does that.
+# Enabled on install, following the dh_installsystemd conventions: a unit the administrator has disabled stays
+# disabled when the package is upgraded.
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] ; then
+    deb-systemd-helper unmask 'wei-logd.socket' >/dev/null || true
+    if deb-systemd-helper --quiet was-enabled 'wei-logd.socket'; then
+        deb-systemd-helper enable 'wei-logd.socket' >/dev/null || true
+    else
+        deb-systemd-helper update-state 'wei-logd.socket' >/dev/null || true
+    fi
+fi
+
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] ; then
+    if [ -d /run/systemd/system ]; then
+        systemctl --system daemon-reload >/dev/null || true
+        # start does nothing when the socket is listening already (an upgrade): the daemon's connection waits
+        # in the socket while the program restarts, so nothing is refused.
+        deb-systemd-invoke start 'wei-logd.socket' >/dev/null || true
+        if [ -n "$2" ]; then
+            # an upgrade: the running program is replaced by the new one (no effect when it is not running)
+            deb-systemd-invoke try-restart 'wei-logd.service' >/dev/null || true
+        fi
+    fi
+fi
+
+exit 0

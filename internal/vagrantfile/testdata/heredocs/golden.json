@@ -1,0 +1,45 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "post_up_message": "Visit http://localhost:8080\n",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "  echo \"I am provisioning...\"\n  date \u003e /etc/vagrant_provisioned_at\n"
+            },
+            "line": 15
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "set -eu\napt-get update\n  apt-get install -y \"nginx\"\necho 'it's done' 2\n",
+              "privileged": false
+            },
+            "line": 16
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "    cat \u003e /etc/motd \u003c\u003c'MOTD'\n    Welcome, ünïcödé 日本\n    MOTD\n"
+            },
+            "line": 17
+          }
+        ]
+      }
+    ]
+  }
+}

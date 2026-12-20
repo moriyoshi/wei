@@ -1,0 +1,83 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "box_url": [
+          "file:///tmp/a.box",
+          "https://example.com/b.box"
+        ],
+        "box_version": "\u003e= 1.0, \u003c 2",
+        "boot_timeout": 300,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": "data",
+            "guest": "/data",
+            "line": 7
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "run": "always",
+            "options": {
+              "inline": "x"
+            },
+            "line": 8
+          },
+          {
+            "type": "shell",
+            "options": {
+              "binary": true,
+              "inline": "y",
+              "upload_path": "/tmp/x"
+            },
+            "line": 9
+          },
+          {
+            "type": "docker",
+            "options": {
+              "run": [
+                [
+                  "nginx",
+                  {
+                    "args": "-p 80:80"
+                  }
+                ],
+                "redis"
+              ]
+            },
+            "line": 14
+          },
+          {
+            "type": "shell",
+            "options": {
+              "env": {
+                "P": null
+              },
+              "inline": "z"
+            },
+            "line": 18
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 18,
+        "setting": "config.vm.provision",
+        "message": "a Proc can't be represented in the result and is dropped"
+      }
+    ]
+  }
+}

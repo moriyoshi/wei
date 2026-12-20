@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1000px; height: 590px; overflow: hidden; font-family: "DejaVu Sans", "Noto Sans", Arial, sans-serif; }
+  body { background: #303a46; position: relative; }
+  .win { position: absolute; border: 3px solid #555b63; box-sizing: content-box; overflow: hidden; }
+  .win.on { border-color: #386fa4; }
+  .bar { height: 28px; display: flex; align-items: center; font-size: 13px; background: #555b63; color: #d0d0d0; }
+  .on .bar { background: #386fa4; color: #fff; }
+  .bar span { flex: 1; padding-left: 8px; }
+  .bar b { width: 28px; height: 28px; position: relative; flex: none; }
+  .bar b.max::after { content: ""; position: absolute; left: 9px; top: 9px; width: 8px; height: 8px; border: 1.5px solid #fff; }
+  .bar b.x::before, .bar b.x::after { content: ""; position: absolute; left: 6px; top: 13px; width: 16px; height: 2px; background: #fff; transform: rotate(45deg); }
+  .bar b.x::after { transform: rotate(-45deg); }
+  #term { left: 46px; top: 54px; width: 520px; height: 330px; background: #1d2227; }
+  
+  #term pre { margin: 0; padding: 12px 14px; color: #cfd6dc; font: 14px/1.45 "DejaVu Sans Mono", "Liberation Mono", monospace; }
+  #term .p { color: #7fd18b; } #term .d { color: #7fb4ff; } #term .c { display: inline-block; width: 9px; height: 16px; background: #cfd6dc; vertical-align: -3px; }
+  #edit { left: 380px; top: 190px; width: 540px; height: 330px; background: #fbfaf7; }
+  
+  #edit .ln { display: flex; font: 14px/1.6 "DejaVu Sans Mono", "Liberation Mono", monospace; color: #2a2a2a; }
+  #edit .ln b { width: 38px; text-align: right; padding-right: 12px; color: #9a968c; font-weight: normal; }
+  #edit .body { padding: 10px 0; }
+  .sel { background: #cfe3f7; }
+</style>
+<div id="term" class="win">
+  <div class="bar"><span>Terminal</span><b class="max"></b><b class="x"></b></div>
+  <pre><span class="p">vagrant@web</span>:<span class="d">~</span>$ ls
+notes.txt  projects  public_html
+<span class="p">vagrant@web</span>:<span class="d">~</span>$ cd projects &amp;&amp; ls
+blog  shop  todo
+<span class="p">vagrant@web</span>:<span class="d">~/projects</span>$ uname -sr
+Linux 6.12.0
+<span class="p">vagrant@web</span>:<span class="d">~/projects</span>$ date
+Fri Dec 18 14:32:07 UTC 2026
+<span class="p">vagrant@web</span>:<span class="d">~/projects</span>$ <span class="c"></span></pre>
+</div>
+<div id="edit" class="win on">
+  <div class="bar"><span>notes.txt</span><b class="max"></b><b class="x"></b></div>
+  <div class="body">
+    <div class="ln"><b>1</b>Things to do this week</div>
+    <div class="ln"><b>2</b></div>
+    <div class="ln sel"><b>3</b>- write the release notes</div>
+    <div class="ln"><b>4</b>- check the backups ran</div>
+    <div class="ln"><b>5</b>- move the blog to the new box</div>
+    <div class="ln"><b>6</b>- order a spare disk</div>
+    <div class="ln"><b>7</b></div>
+    <div class="ln"><b>8</b>Ideas</div>
+    <div class="ln"><b>9</b>- a page that shows what each</div>
+    <div class="ln"><b>10</b>  machine uses over a day</div>
+  </div>
+</div>

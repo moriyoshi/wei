@@ -1,0 +1,24 @@
+.screen-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.screen-view[data-fit="none"] { overflow: auto; align-items: flex-start; justify-content: flex-start; }
+.screen-view:fullscreen { width: 100vw; height: 100vh; }
+.screen-view canvas.screen-canvas { display: block; background: #000; outline: none; touch-action: none; image-rendering: auto; }
+.screen-view[data-readonly] canvas.screen-canvas { cursor: default; }
+.screen-view canvas.screen-canvas:focus-visible { outline: 2px solid var(--focus, #0b57d0); outline-offset: -2px; }
+/* The guest's pointer, drawn by us while the browser's own is hidden by pointer lock. */
+.screen-view .screen-pointer { position: absolute; left: 0; top: 0; pointer-events: none; display: none; }
+/* Takes the keyboard for input methods (Japanese and the like); sits where the guest's text cursor is. */
+.screen-view .screen-ime {
+  position: absolute; left: 0; top: 0; width: 2px; height: 20px; padding: 0; margin: 0; border: 0;
+  background: transparent; color: transparent; caret-color: transparent; opacity: 0.01;
+  pointer-events: none; outline: none; resize: none; overflow: hidden; display: none;
+}

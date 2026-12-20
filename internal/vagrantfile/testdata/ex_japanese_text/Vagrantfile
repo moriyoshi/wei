@@ -1,0 +1,16 @@
+# Non-ASCII text in names, comments, paths and strings.
+label = "開発サーバー"
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.define "日本語-#{label.length}" do |m|
+    m.vm.hostname = "jp-host"
+    m.vm.provision "shell", name: label, inline: <<~SH
+      echo "#{label}は#{label.bytesize}バイトです"
+      echo '#{label.reverse}' '#{label[1, 3]}' '#{label.center(12, "＊")}'
+    SH
+    m.vm.provision "shell", inline: "printf '%-8s|%8s|' 日本 語"
+    m.vm.provision "shell", inline: ("%-8s|" % "日本") + ("%5.2s|" % "語彙") + "é".upcase + "ÀÉ".downcase + "ß".upcase
+    m.vm.provision "shell", inline: ["ａｂｃ".length, "😀".bytesize, "あ".ord, 0x3042.chr("UTF-8"), "日本語".encode("UTF-16LE").bytesize].join(",")
+    m.vm.provision "shell", inline: %w[b あ a ア é].sort.join + "日本語".sub("本", "ホン").tr("日", "月")
+  end
+end

@@ -1,0 +1,94 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: wei
+Comment:
+ wei's own code is under the Apache License, Version 2.0: the file
+ LICENSE in the source tree and in this directory.
+ .
+ The programs in this package are statically linked, and contain much more than
+ this repository's own files: the Go standard library, Go modules, the
+ Ruby interpreter mruby with the C library it was built against, the npm
+ packages of the web UI, and a few data files. THIRD_PARTY_NOTICES.txt, in
+ this directory, reproduces the licence text of every one of them. It is made by
+ packaging/notices/notices.py, which also checks, when the package is built,
+ that the list of what is compiled in has been reviewed.
+ .
+ The stanzas below cover the third-party files that are in the source tree. The
+ modules and packages are not files of the source tree (the Go modules are
+ downloaded when the programs are built, the npm packages when the web UI is),
+ so they are not listed here; see THIRD_PARTY_NOTICES.txt.
+ .
+ One module has files under two licences: github.com/cyphar/filepath-securejoin
+ is BSD-3-Clause and MPL-2.0, file by file. Only files under BSD-3-Clause are in
+ these programs; packaging/notices/notices.py checks that when the package is built.
+
+Files: *
+Copyright: 2026 the wei authors
+License: Apache-2.0
+ On Debian systems the full text of the Apache License, Version 2.0 is in
+ /usr/share/common-licenses/Apache-2.0 .
+
+Files: internal/rest/osapi/* internal/system/journal.go internal/incusapp/*
+Copyright: the Linux Containers project and the incus-os contributors
+License: Apache-2.0
+ Adapted from lxc/incus-os (incus-osd); see NOTICE. On Debian systems the
+ full text of the Apache License, Version 2.0 is in
+ /usr/share/common-licenses/Apache-2.0 .
+
+Files: internal/screen/spice/*
+Copyright: 2026 Hye Hosting LLC and Hye Ararat contributors (the ported parts)
+License: Apache-2.0
+ Parts are ported from ararat-web (spice-native); NOTICE lists the files, each
+ of which says so in its header. The rest of the directory is wei's
+ own code, as in the first stanza.
+
+Files: internal/mruby/mruby.wasm internal/mruby/wasm/*
+Copyright: 2010- mruby developers
+ 2022-present Shopify Inc. (Prism, the parser of mruby's compiler)
+ 2008-2016 Wojciech Mula (a string search in src/string.c)
+ Dave Hylands (float printing, public domain)
+ 2018-2020 Dan Gohman and wasi-libc contributors
+ 2005-2019 Rich Felker and other contributors to musl
+ Nuxi and contributors (cloudlibc)
+ LLVM contributors (compiler-rt builtins)
+ 2026 Masaaki Goshima (the wasm2go runtime in wasm/base)
+License: MIT and BSD-2-Clause and BSD-3-Clause and ISC and CC0-1.0 and Apache-2.0 and public-domain
+ mruby 4.1.1 is a program built to WebAssembly with wasi-libc, and translated
+ to Go. The licence of each part is in THIRD_PARTY_NOTICES.txt: mruby and its
+ gems (MIT, with the exceptions that mruby's LEGAL file lists), wasi-libc (the
+ Debian copyright file of the package, which names the licence of each of
+ its files), and the LLVM runtime library (Apache-2.0 with LLVM-exception).
+
+Files: internal/screen/compositor/fontdata/*
+Copyright: Yasuyuki Furukawa and the /efont/ project, 2001-2004
+License: public-domain
+ The Shinonome font is released into the public domain by its authors; the
+ declaration, in Japanese, is the first stanza of COPYRIGHT-shinonome, which
+ is reproduced in THIRD_PARTY_NOTICES.txt.
+
+Files: web/public/fonts/krub/*
+Copyright: 2018 The Krub Project Authors (https://github.com/cadsondemak/Krub)
+License: OFL-1.1
+ The Krub typeface of the web UI, subset and converted to WOFF2. The licence has
+ no Reserved Font Name. Its text is reproduced in THIRD_PARTY_NOTICES.txt.
+
+Files: internal/screen/compositor/keymaps/data/* internal/kblayouts/layouts_gen.go
+Copyright: the authors listed in COPYRIGHT-xkeyboard-config
+License: X11 and HPND and MIT
+ Every layout and variant of xkeyboard-config, compiled (data) and their
+ names (layouts_gen.go). Each notice is a permissive, X11-style licence; all
+ are reproduced in THIRD_PARTY_NOTICES.txt.
+
+Files: internal/screen/compositor/wl/protocols/*
+Copyright: 1999-2018 the authors listed in COPYRIGHT-wayland and
+ COPYRIGHT-wayland-protocols
+License: MIT
+ The Wayland protocol descriptions (X11 or Expat style licence), reproduced in
+ THIRD_PARTY_NOTICES.txt.
+
+Files: usr/libexec/wei/wei-tailscale
+Copyright: Tailscale Inc & contributors, the WireGuard authors, the gVisor authors, the Go authors and others
+License: BSD-3-Clause and MIT and Apache-2.0 and BSD-2-Clause and ISC
+ The host program of the Tailscale feature. It is built from this repository's own files and from Go modules, among them
+ Tailscale's client library (tailscale.com, tsnet) and what it uses: WireGuard (a fork of wireguard-go), gVisor's network
+ stack and others. It has no C code and does not use the C library. The text of each licence, module by module, is in
+ THIRD_PARTY_NOTICES.txt.

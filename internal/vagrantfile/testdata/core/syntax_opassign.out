@@ -1,0 +1,333 @@
+opassi.0.stmt 3
+opassi.0.meth 3
+opassi.0.blk 3
+opassi.0.arg [0, 1, 2, 3, 3, 3]
+opassi.0.interp "<3>"
+opassi.0.lam 3
+opassi.1.stmt 5
+opassi.1.meth 5
+opassi.1.blk 5
+opassi.1.arg [0, 1, 2, 5, 3, 5]
+opassi.1.interp "<5>"
+opassi.1.lam 5
+opassi.2.stmt 1
+opassi.2.meth 1
+opassi.2.blk 1
+opassi.2.arg [0, 1, 2, 1, 3, 1]
+opassi.2.interp "<1>"
+opassi.2.lam 1
+opassi.3.stmt 5
+opassi.3.meth 5
+opassi.3.blk 5
+opassi.3.arg [0, 1, 2, 5, 3, 5]
+opassi.3.interp "<5>"
+opassi.3.lam 5
+opassi.4.stmt nil
+opassi.4.meth nil
+opassi.4.blk nil
+opassi.4.arg [0, 1, 2, nil, 3, nil]
+opassi.4.interp "<>"
+opassi.4.lam nil
+opassi.5.stmt 8
+opassi.5.meth 8
+opassi.5.blk 8
+opassi.5.arg [0, 1, 2, 8, 3, 8]
+opassi.5.interp "<8>"
+opassi.5.lam 8
+opassi.6.stmt 3
+opassi.6.meth 3
+opassi.6.blk 3
+opassi.6.arg [0, 1, 2, 3, 3, 3]
+opassi.6.interp "<3>"
+opassi.6.lam 3
+opassi.7.stmt 20
+opassi.7.meth 20
+opassi.7.blk 20
+opassi.7.arg [0, 1, 2, 20, 3, 20]
+opassi.7.interp "<20>"
+opassi.7.lam 20
+opassi.8.stmt 3
+opassi.8.meth 3
+opassi.8.blk 3
+opassi.8.arg [0, 1, 2, 3, 3, 3]
+opassi.8.interp "<3>"
+opassi.8.lam 3
+opassi.9.stmt 2
+opassi.9.meth 2
+opassi.9.blk 2
+opassi.9.arg [0, 1, 2, 2, 3, 2]
+opassi.9.interp "<2>"
+opassi.9.lam 2
+opassi.10.stmt 7
+opassi.10.meth 7
+opassi.10.blk 7
+opassi.10.arg [0, 1, 2, 7, 3, 7]
+opassi.10.interp "<7>"
+opassi.10.lam 7
+opassi.11.stmt 5
+opassi.11.meth 5
+opassi.11.blk 5
+opassi.11.arg [0, 1, 2, 5, 3, 5]
+opassi.11.interp "<5>"
+opassi.11.lam 5
+opassi.12.stmt "xxx"
+opassi.12.meth "xxx"
+opassi.12.blk "xxx"
+opassi.12.arg [0, 1, 2, "xxx", 3, "xxx"]
+opassi.12.interp "<xxx>"
+opassi.12.lam "xxx"
+opassi.13.stmt "xy"
+opassi.13.meth "xy"
+opassi.13.blk "xy"
+opassi.13.arg [0, 1, 2, "xy", 3, "xy"]
+opassi.13.interp "<xy>"
+opassi.13.lam "xy"
+opassi.14.stmt [1, 2]
+opassi.14.meth [1, 2]
+opassi.14.blk [1, 2]
+opassi.14.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+opassi.14.interp "<[1, 2]>"
+opassi.14.lam [1, 2]
+opassi.15.stmt [1, 2]
+opassi.15.meth [1, 2]
+opassi.15.blk [1, 2]
+opassi.15.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+opassi.15.interp "<[1, 2]>"
+opassi.15.lam [1, 2]
+opassi.16.stmt 3
+opassi.16.meth 3
+opassi.16.blk 3
+opassi.16.arg [0, 1, 2, 3, 3, 3]
+opassi.16.interp "<3>"
+opassi.16.lam 3
+opassi.17.stmt 7
+opassi.17.meth 7
+opassi.17.blk 7
+opassi.17.arg [0, 1, 2, 7, 3, 7]
+opassi.17.interp "<7>"
+opassi.17.lam 7
+opassi.18.stmt {:a=>[1]}
+opassi.18.meth {:a=>[1]}
+opassi.18.blk {:a=>[1]}
+opassi.18.arg [0, 1, 2, {:a=>[1]}, 3, {:a=>[1]}]
+opassi.18.interp "<{a: [1]}>"
+opassi.18.lam {:a=>[1]}
+opassi.19.stmt {:a=>2}
+opassi.19.meth {:a=>2}
+opassi.19.blk {:a=>2}
+opassi.19.arg [0, 1, 2, {:a=>2}, 3, {:a=>2}]
+opassi.19.interp "<{a: 2}>"
+opassi.19.lam {:a=>2}
+opassi.20.stmt {:a=>3}
+opassi.20.meth {:a=>3}
+opassi.20.blk {:a=>3}
+opassi.20.arg [0, 1, 2, {:a=>3}, 3, {:a=>3}]
+opassi.20.interp "<{a: 3}>"
+opassi.20.lam {:a=>3}
+opassi.21.stmt {:a=>9}
+opassi.21.meth {:a=>9}
+opassi.21.blk {:a=>9}
+opassi.21.arg [0, 1, 2, {:a=>9}, 3, {:a=>9}]
+opassi.21.interp "<{a: 9}>"
+opassi.21.lam {:a=>9}
+opassi.22.stmt {:k=>1}
+opassi.22.meth {:k=>1}
+opassi.22.blk {:k=>1}
+opassi.22.arg [0, 1, 2, {:k=>1}, 3, {:k=>1}]
+opassi.22.interp "<{k: 1}>"
+opassi.22.lam {:k=>1}
+opassi.23.stmt {:a=>[1]}
+opassi.23.meth {:a=>[1]}
+opassi.23.blk {:a=>[1]}
+opassi.23.arg [0, 1, 2, {:a=>[1]}, 3, {:a=>[1]}]
+opassi.23.interp "<{a: [1]}>"
+opassi.23.lam {:a=>[1]}
+opassi.24.stmt [6, 2]
+opassi.24.meth [6, 2]
+opassi.24.blk [6, 2]
+opassi.24.arg [0, 1, 2, [6, 2], 3, [6, 2]]
+opassi.24.interp "<[6, 2]>"
+opassi.24.lam [6, 2]
+opassi.25.stmt [1, 2, nil, nil, nil, 7]
+opassi.25.meth [1, 2, nil, nil, nil, 7]
+opassi.25.blk [1, 2, nil, nil, nil, 7]
+opassi.25.arg [0, 1, 2, [1, 2, nil, nil, nil, 7], 3, [1, 2, nil, nil, nil, 7]]
+opassi.25.interp "<[1, 2, nil, nil, nil, 7]>"
+opassi.25.lam [1, 2, nil, nil, nil, 7]
+opassi.26.stmt [[2]]
+opassi.26.meth [[2]]
+opassi.26.blk [[2]]
+opassi.26.arg [0, 1, 2, [[2]], 3, [[2]]]
+opassi.26.interp "<[[2]]>"
+opassi.26.lam [[2]]
+opassi.27.stmt [1, 2, 3]
+opassi.27.meth [1, 2, 3]
+opassi.27.blk [1, 2, 3]
+opassi.27.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+opassi.27.interp "<[1, 2, 3]>"
+opassi.27.lam [1, 2, 3]
+opassi.28.stmt 2
+opassi.29.stmt 4
+opassi.30.stmt 4
+opassi.31.stmt 5
+opassi.31.meth 5
+opassi.31.blk 5
+opassi.31.arg [0, 1, 2, 5, 3, 5]
+opassi.31.interp "<5>"
+opassi.31.lam 5
+opassi.32.stmt 2
+opassi.32.meth 2
+opassi.32.blk 2
+opassi.32.arg [0, 1, 2, 2, 3, 2]
+opassi.32.interp "<2>"
+opassi.32.lam 2
+opassi.33.stmt 6
+opassi.33.meth 6
+opassi.33.blk 6
+opassi.33.arg [0, 1, 2, 6, 3, 6]
+opassi.33.interp "<6>"
+opassi.33.lam 6
+opassi.34.stmt 5
+opassi.34.meth 5
+opassi.34.blk 5
+opassi.34.arg [0, 1, 2, 5, 3, 5]
+opassi.34.interp "<5>"
+opassi.34.lam 5
+opassi.35.stmt 3
+opassi.36.stmt 2
+opassi.37.stmt 7
+opassi.38.stmt 3
+opassi.40.stmt [3, 3]
+opassi.40.meth [3, 3]
+opassi.40.blk [3, 3]
+opassi.40.arg [0, 1, 2, [3, 3], 3, [3, 3]]
+opassi.40.interp "<[3, 3]>"
+opassi.40.lam [3, 3]
+opassi.41.stmt [2, 2]
+opassi.41.meth [2, 2]
+opassi.41.blk [2, 2]
+opassi.41.arg [0, 1, 2, [2, 2], 3, [2, 2]]
+opassi.41.interp "<[2, 2]>"
+opassi.41.lam [2, 2]
+opassi.42.stmt [[2], 2]
+opassi.42.meth [[2], 2]
+opassi.42.blk [[2], 2]
+opassi.42.arg [0, 1, 2, [[2], 2], 3, [[2], 2]]
+opassi.42.interp "<[[2], 2]>"
+opassi.42.lam [[2], 2]
+opassi.43.stmt nil
+opassi.43.meth nil
+opassi.43.blk nil
+opassi.43.arg [0, 1, 2, nil, 3, nil]
+opassi.43.interp "<>"
+opassi.43.lam nil
+opassi.44.stmt 2
+opassi.44.meth 2
+opassi.44.blk 2
+opassi.44.arg [0, 1, 2, 2, 3, 2]
+opassi.44.interp "<2>"
+opassi.44.lam 2
+opassi.45.stmt true
+opassi.45.meth true
+opassi.45.blk true
+opassi.45.arg [0, 1, 2, true, 3, true]
+opassi.45.interp "<true>"
+opassi.45.lam true
+opassi.46.stmt nil
+opassi.46.meth nil
+opassi.46.blk nil
+opassi.46.arg [0, 1, 2, nil, 3, nil]
+opassi.46.interp "<>"
+opassi.46.lam nil
+opassi.47.stmt nil
+opassi.47.meth nil
+opassi.47.blk nil
+opassi.47.arg [0, 1, 2, nil, 3, nil]
+opassi.47.interp "<>"
+opassi.47.lam nil
+opassi.48.stmt 8
+opassi.49.stmt nil
+opassi.49.meth nil
+opassi.49.blk nil
+opassi.49.arg [0, 1, 2, nil, 3, nil]
+opassi.49.interp "<>"
+opassi.49.lam nil
+opassi.50.stmt [[1]]
+opassi.50.meth [[1]]
+opassi.50.blk [[1]]
+opassi.50.arg [0, 1, 2, [[1]], 3, [[1]]]
+opassi.50.interp "<[[1]]>"
+opassi.50.lam [[1]]
+opassi.51.stmt {:x=>{:y=>2}}
+opassi.51.meth {:x=>{:y=>2}}
+opassi.51.blk {:x=>{:y=>2}}
+opassi.51.arg [0, 1, 2, {:x=>{:y=>2}}, 3, {:x=>{:y=>2}}]
+opassi.51.interp "<{x: {y: 2}}>"
+opassi.51.lam {:x=>{:y=>2}}
+opassi.52.stmt 2
+opassi.52.blk 4
+opassi.52.interp "<6>"
+opassi.53.stmt 2
+opassi.53.meth 2
+opassi.53.blk 2
+opassi.53.arg [0, 1, 2, 2, 3, 2]
+opassi.53.interp "<2>"
+opassi.53.lam 2
+opassi.54.stmt [1, 0, 0]
+opassi.54.meth [1, 0, 0]
+opassi.54.blk [1, 0, 0]
+opassi.54.arg [0, 1, 2, [1, 0, 0], 3, [1, 0, 0]]
+opassi.54.interp "<[1, 0, 0]>"
+opassi.54.lam [1, 0, 0]
+opassi.55.stmt "abab"
+opassi.55.meth "abab"
+opassi.55.blk "abab"
+opassi.55.arg [0, 1, 2, "abab", 3, "abab"]
+opassi.55.interp "<abab>"
+opassi.55.lam "abab"
+opassi.56.stmt 2
+opassi.56.meth 2
+opassi.56.blk 2
+opassi.56.arg [0, 1, 2, 2, 3, 2]
+opassi.56.interp "<2>"
+opassi.56.lam 2
+opassi.57.stmt 13
+opassi.57.meth 13
+opassi.57.blk 13
+opassi.57.arg [0, 1, 2, 13, 3, 13]
+opassi.57.interp "<13>"
+opassi.57.lam 13
+opassi.58.stmt 3
+opassi.58.meth 3
+opassi.58.blk 3
+opassi.58.arg [0, 1, 2, 3, 3, 3]
+opassi.58.interp "<3>"
+opassi.58.lam 3
+opassi.59.stmt [2, 1]
+opassi.59.meth [2, 1]
+opassi.59.blk [2, 1]
+opassi.59.arg [0, 1, 2, [2, 1], 3, [2, 1]]
+opassi.59.interp "<[2, 1]>"
+opassi.59.lam [2, 1]
+opassi.60.stmt {:a=>{:b=>1}}
+opassi.60.meth {:a=>{:b=>1}}
+opassi.60.blk {:a=>{:b=>1}}
+opassi.60.arg [0, 1, 2, {:a=>{:b=>1}}, 3, {:a=>{:b=>1}}]
+opassi.60.interp "<{a: {b: 1}}>"
+opassi.60.lam {:a=>{:b=>1}}
+opassi.61.stmt 1
+opassi.61.meth 1
+opassi.61.blk 1
+opassi.61.arg [0, 1, 2, 1, 3, 1]
+opassi.61.interp "<1>"
+opassi.61.lam 1
+opassi.62.stmt 4
+opassi.62.blk 4
+opassi.62.interp "<4>"
+opassi.63.stmt 1
+opassi.64.stmt [0, 3]
+opassi.64.meth [0, 3]
+opassi.64.blk [0, 3]
+opassi.64.arg [0, 1, 2, [0, 3], 3, [0, 3]]
+opassi.64.interp "<[0, 3]>"
+opassi.64.lam [0, 3]

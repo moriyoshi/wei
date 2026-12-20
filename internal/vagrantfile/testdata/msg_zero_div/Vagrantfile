@@ -1,0 +1,4 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  [1, 0].each { |d| config.vm.provision "shell", inline: (10 / d).to_s }
+end

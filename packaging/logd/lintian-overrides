@@ -1,0 +1,9 @@
+# The program is a Go program that uses a Rust library through glibc (see THIRD_PARTY_NOTICES.txt and logs.md):
+# it is large on purpose (the whole of IMBH, DataFusion and Tantivy are in it), and Go programs have no build id
+# or hardening flags that lintian looks for.
+wei-logs: no-symbols [usr/libexec/wei/wei-logd]
+wei-logs: hardening-no-pie [usr/libexec/wei/wei-logd]
+wei-logs: hardening-no-relro [usr/libexec/wei/wei-logd]
+wei-logs: hardening-no-bindnow [usr/libexec/wei/wei-logd]
+wei-logs: hardening-no-fortify-functions [usr/libexec/wei/wei-logd]
+wei-logs: no-manual-page [usr/libexec/wei/wei-logd]

@@ -1,0 +1,89 @@
+#!/bin/sh
+set -e
+
+# This package was called incus-provision before it was called wei. dpkg has removed the old package (Conflicts/Replaces)
+# and stopped its units; what it left (state, settings, unit links) is moved here, before anything starts. `weid migrate`
+# does the moving and is safe to repeat; it refuses, and says so, when old and new state both hold data, and the daemon
+# then refuses to start until a person decides.
+if [ "$1" = "configure" ]; then
+    if [ -d /var/lib/incus-provision ] || [ -d /var/lib/incus-provision-logd ] || [ -d /var/lib/incus-provision-tailscale ] ||
+        [ -d /etc/incus-provision ]; then
+        /usr/bin/weid migrate || echo "wei: moving the state of incus-provision failed (see above); weid will not start until it is moved" >&2
+    fi
+    for u in incus-provisiond.service incus-provision-tailscale.service incus-provision-tailscale.path \
+        incus-provision-tailscale-reload.service; do
+        deb-systemd-helper purge "$u" >/dev/null 2>&1 || true
+        deb-systemd-helper unmask "$u" >/dev/null 2>&1 || true
+        for f in "/etc/systemd/system/$u" "/etc/systemd/system/multi-user.target.wants/$u"; do
+            if [ -L "$f" ] && { [ ! -e "$f" ] || [ "$(readlink "$f")" = /dev/null ]; }; then rm -f "$f"; fi
+        done
+    done
+    # A WSL distribution made when the product had its old name has units of its own for the storage pool and the firmware
+    # (they keep their names: the pool's path is in Incus's database) and drop-ins that name the daemon's old unit.
+    if [ -e /usr/lib/systemd/system/incus-provision-storage.service ]; then
+        mkdir -p /usr/lib/systemd/system/weid.service.d
+        printf '%s\n' '# Written by the wei package: this distribution has the storage unit of the name before wei.' \
+            '[Unit]' 'Wants=incus-provision-storage.service' 'After=incus-provision-storage.service' \
+            >/usr/lib/systemd/system/weid.service.d/legacy-storage.conf
+        rm -rf /usr/lib/systemd/system/incus-provisiond.service.d
+        old=/usr/lib/systemd/system/incus.service.d/incus-provision.conf
+        if [ -f "$old" ]; then
+            sed 's/incus-provisiond\.service/weid.service/g' "$old" >/usr/lib/systemd/system/incus.service.d/legacy-wei.conf
+            rm -f "$old"
+        fi
+    fi
+fi
+
+if [ "$1" = "configure" ]; then
+    # The group that owns the API socket (Incus's packages create it too), and the user of the Tailscale host program, which is
+    # also the group of the daemon's narrow socket. Its data directory is made by its unit (StateDirectory=).
+    if command -v systemd-sysusers >/dev/null 2>&1; then
+        systemd-sysusers ${DPKG_ROOT:+--root="$DPKG_ROOT"} wei.conf
+    else
+        getent group incus-admin >/dev/null 2>&1 || groupadd --system incus-admin
+        getent passwd wei-tailscale >/dev/null 2>&1 ||
+            adduser --system --group --no-create-home --home /var/lib/wei-tailscale \
+                --gecos "wei Tailscale devices" wei-tailscale
+    fi
+fi
+
+# The Tailscale units are not enabled by anything: the daemon starts them while the feature is on. A computer that had the package
+# incus-provision-tailscale (which was enabled with `systemctl enable`) has the enabling still, in links of systemd and in the state
+# of deb-systemd-helper; it is taken away, so that nothing starts the program while the feature is off. The choice itself is not lost: it
+# was tailscale.enabled in config.yaml, which stays, and the daemon starts the program at its own start.
+if [ "$1" = "configure" ] && [ -n "$2" ] && command -v deb-systemd-helper >/dev/null 2>&1; then
+    deb-systemd-helper purge 'wei-tailscale.service' 'wei-tailscale.path' >/dev/null 2>&1 || true
+    deb-systemd-helper unmask 'wei-tailscale.service' 'wei-tailscale.path' >/dev/null 2>&1 || true
+fi
+
+# Enable on install, following the dh_installsystemd conventions: a unit the
+# administrator has disabled stays disabled when the package is upgraded.
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] ; then
+    # This will only remove masks created by d-s-h on package removal.
+    deb-systemd-helper unmask 'weid.service' >/dev/null || true
+
+    # was-enabled defaults to true, so new installations run enable.
+    if deb-systemd-helper --quiet was-enabled 'weid.service'; then
+        deb-systemd-helper enable 'weid.service' >/dev/null || true
+    else
+        # Update the statefile to add new symlinks (if any), which need to be
+        # cleaned up on purge. Also remove old symlinks.
+        deb-systemd-helper update-state 'weid.service' >/dev/null || true
+    fi
+fi
+
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] ; then
+    if [ -d /run/systemd/system ]; then
+        systemctl --system daemon-reload >/dev/null || true
+        if [ -n "$2" ]; then
+            _dh_action=restart
+        else
+            _dh_action=start
+        fi
+        # A failed start must not fail the installation: the service may need
+        # Incus to be set up first. Check with: systemctl status weid
+        deb-systemd-invoke $_dh_action 'weid.service' >/dev/null || true
+    fi
+fi
+
+exit 0

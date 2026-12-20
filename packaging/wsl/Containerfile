@@ -1,0 +1,141 @@
+# Root filesystem of the wei WSL distribution.
+#
+# Build it with packaging/wsl/build.sh, which prepares the build context (the
+# .deb, this directory's files and the docs) and exports the result. Building
+# by hand needs a context made the same way.
+#
+# Context layout:
+#   wei.deb      the package built by packaging/deb/build.sh
+#   wei-logs.deb the log store package built by packaging/logd/build.sh, of the same version
+#   incus-version.txt        the exact Zabbly Incus package version to install
+#   rootfs/                  files copied to / (config, units, scripts)
+#   docs/                    optional, copied to /usr/share/doc/wei
+
+ARG BASE_IMAGE=docker.io/library/debian:trixie-slim
+
+# ---------------------------------------------------------------------------
+# Stage 1: fetch the Zabbly repository key and refuse anything but the pinned
+# key. Zabbly publishes the fingerprint at https://github.com/zabbly/incus.
+# ---------------------------------------------------------------------------
+FROM ${BASE_IMAGE} AS keys
+ARG ZABBLY_KEY_URL=https://pkgs.zabbly.com/key.asc
+ARG ZABBLY_KEY_FPR=4EFC590696CB15B87C73A3AD82CC8797C838DCFD
+RUN set -eu; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates curl gpg; \
+    curl -fsSL --retry 3 -o /zabbly.asc "$ZABBLY_KEY_URL"; \
+    colons=$(gpg --batch --show-keys --with-colons /zabbly.asc); \
+    # Exactly one primary key, it must be the pinned one, and it must be usable.
+    test "$(printf '%s\n' "$colons" | grep -c '^pub:')" = 1; \
+    test "$(printf '%s\n' "$colons" | awk -F: '$1=="pub"{print $2}')" != e; \
+    test "$(printf '%s\n' "$colons" | awk -F: '$1=="pub"{p=1;next} $1=="fpr"&&p{print $10; exit}')" = "$ZABBLY_KEY_FPR"; \
+    echo "Zabbly key verified: $ZABBLY_KEY_FPR"
+
+# ---------------------------------------------------------------------------
+# Stage 2: the distribution.
+# ---------------------------------------------------------------------------
+FROM ${BASE_IMAGE}
+LABEL org.opencontainers.image.title="wei WSL distribution" \
+      org.opencontainers.image.description="Debian trixie with Zabbly Incus and weid, for WSL 2"
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# What the system needs. openssh-client: wei ssh. There is no ruby:
+# wei reads Vagrantfiles with a Ruby of its own. ovmf: UEFI firmware
+# without SMM, which wei-firmware gives to virtual machines without
+# secure boot on an AMD processor under Hyper-V (see docs/install-wsl.md). Incus's
+# own dependencies (dnsmasq, the QEMU build for VMs, lxcfs, squashfs, ...) come in
+# with the incus packages below: Zabbly's incus package bundles QEMU, virtiofsd
+# and its own UEFI firmware under /opt/incus.
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        systemd systemd-sysv dbus libpam-systemd \
+        sudo ca-certificates openssh-client openssl \
+        btrfs-progs util-linux mount kmod iproute2 nftables libcap2-bin \
+        less nano curl bash-completion procps \
+        ovmf; \
+    rm -rf /var/lib/apt/lists/*
+
+# The Zabbly stable repository, with its key checked in stage 1. The packages
+# are pinned to the one version recorded in incus-version.txt; an upgrade is a
+# deliberate change of that file (and an image rebuild).
+COPY --from=keys /zabbly.asc /etc/apt/keyrings/zabbly.asc
+COPY incus-version.txt /usr/lib/wei/incus-version
+RUN set -eux; \
+    version=$(cat /usr/lib/wei/incus-version); \
+    case "$version" in ''|*[!A-Za-z0-9.+:~-]*) echo "bad version '$version'"; exit 1;; esac; \
+    printf '%s\n' \
+        'Enabled: yes' \
+        'Types: deb' \
+        'URIs: https://pkgs.zabbly.com/incus/stable' \
+        'Suites: trixie' \
+        'Components: main' \
+        'Architectures: amd64' \
+        'Signed-By: /etc/apt/keyrings/zabbly.asc' \
+        > /etc/apt/sources.list.d/zabbly-incus-stable.sources; \
+    printf '%s\n' \
+        'Package: incus incus-base incus-client incus-extra incus-ui-canonical' \
+        "Pin: version $version" \
+        'Pin-Priority: 1001' \
+        > /etc/apt/preferences.d/incus-pin; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        "incus=$version" "incus-base=$version" "incus-client=$version" "incus-ui-canonical=$version"; \
+    rm -rf /var/lib/apt/lists/*
+
+# Our configuration first, so that the package finds it and keeps it: the
+# files under rootfs/ include /etc/wei/config.yaml.
+COPY --chown=0:0 rootfs/ /
+COPY --chown=0:0 docs/ /usr/share/doc/wei/
+COPY wei.deb /tmp/wei.deb
+COPY wei-logs.deb /tmp/wei-logs.deb
+# The base image tells dpkg to skip /usr/share/doc. Our licence notices and
+# docs live there, so let our packages' folders through (later files win).
+# Both packages in one command: the log store depends on the daemon's package at exactly its version. Their units
+# are enabled by their own scripts; policy-rc.d (removed below) keeps them from being started during the build.
+# The log store's socket is enabled and its service is not: the first call of the daemon starts it.
+RUN set -eux; \
+    printf '%s\n' 'path-include=/usr/share/doc/wei/*' 'path-include=/usr/share/doc/wei-logs/*' > /etc/dpkg/dpkg.cfg.d/zz-wei-docs; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confold /tmp/wei.deb /tmp/wei-logs.deb; \
+    rm -f /tmp/wei.deb /tmp/wei-logs.deb; \
+    rm -rf /var/lib/apt/lists/*
+
+RUN set -eux; \
+    # --- /var/lib/incus-os is NOT created here: incusd enters IncusOS mode
+    #     when it exists, and weid creates it, with its own marker,
+    #     before it signals ready (a bare directory would look like a real
+    #     IncusOS to the daemon, which then refuses to start).
+    # --- UID/GID ranges root may hand out. Incus's package adds the default
+    #     range. raw.idmap (synced folders) needs no entry of its own.
+    for f in /etc/subuid /etc/subgid; do \
+        touch "$f"; \
+        grep -Eq '^root:[0-9]+:[0-9]{5,}$' "$f" || echo 'root:1000000:1000000000' >> "$f"; \
+    done; \
+    # --- Units that Microsoft lists as problematic under WSL, system and user.
+    units='console-getty.service systemd-resolved.service systemd-networkd.service NetworkManager.service systemd-tmpfiles-setup.service systemd-tmpfiles-clean.service systemd-tmpfiles-clean.timer systemd-tmpfiles-setup-dev-early.service systemd-tmpfiles-setup-dev.service tmp.mount'; \
+    systemctl mask $units; \
+    systemctl --global mask $units; \
+    # --- Start our units at boot (the package already enables weid).
+    systemctl enable wei-storage.service wei-firmware.service weid.service; \
+    # --- Web pages and folders open on the Windows side: the links and
+    #     profile.d file come with rootfs/; this registers www-browser and
+    #     x-www-browser, and makes interactive bash set $BROWSER.
+    /usr/lib/wei/install-opener; \
+    # --- Accounts: root exists and is locked; there are no password hashes.
+    passwd -l root; \
+    # --- A fresh machine id on first boot. (/etc/resolv.conf, /etc/hostname and
+    #     /etc/hosts are bind-mounted by the container engine and cannot be
+    #     removed here; build.sh leaves them out of the exported archive.)
+    : > /etc/machine-id; \
+    # --- Settings that only suit a container build. policy-rc.d stops packages
+    #     from (re)starting services, so an upgrade would leave the old daemon
+    #     running; docker-apt-speedup makes dpkg skip fsync.
+    rm -f /usr/sbin/policy-rc.d /etc/dpkg/dpkg.cfg.d/docker-apt-speedup; \
+    # --- Smaller, and nothing build-specific left behind.
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/* /var/cache/ldconfig/aux-cache \
+           /var/log/apt /var/log/dpkg.log /var/log/alternatives.log /var/log/bootstrap.log \
+           /tmp/* /var/tmp/*; \
+    # --- Record file capabilities so that the export can be checked against them.
+    getcap -r /usr /opt /etc /var 2>/dev/null | sort > /usr/lib/wei/file-capabilities

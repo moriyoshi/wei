@@ -1,0 +1,5 @@
+{
+  "$schema": "./scripts/oxc/node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "ignorePatterns": ["web/src/api/schema.d.ts", "web/.og/**", "**/dist/**", "docs/.vitepress/cache/**", "desktop/**"]
+}

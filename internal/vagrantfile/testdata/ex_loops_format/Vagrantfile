@@ -1,0 +1,25 @@
+# Machines made in loops, with names and addresses made by formatting numbers.
+nodes = %w[web db cache]
+base = "10.20.30"
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  nodes.each_with_index do |role, i|
+    1.upto(i + 1) do |n|
+      name = format("%s-%02d", role, n)
+      config.vm.define name do |m|
+        m.vm.hostname = "#{name}.example.test".downcase
+        m.vm.network "private_network", ip: "#{base}.#{10 * (i + 1) + n}"
+        m.vm.provider "incus" do |p|
+          p.cpus = 2 ** i
+          p.memory = (512 * 1.5 ** i).round
+        end
+        m.vm.provision "shell", inline: "echo %-6s|%5.1f|%+d" % [name, i / 3.0, n - 2]
+      end
+    end
+  end
+  (1..3).step(2) { |k| config.vm.synced_folder ".", "/mnt/k#{k}", disabled: true }
+  for x in [1, 2] do config.vm.network "forwarded_port", guest: 8000 + x, host: 9000 + x end
+  i = 0
+  i += 1 while i < 3
+  config.vm.provision "shell", inline: "i=#{i}", name: "counter"
+end

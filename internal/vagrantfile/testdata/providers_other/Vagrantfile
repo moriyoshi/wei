@@ -1,0 +1,31 @@
+# A Vagrantfile written for other providers: cpus and memory are read, nothing raises.
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/focal64"
+  config.vm.provider "virtualbox" do |vb, override|
+    vb.gui = true
+    vb.name = "myvm"
+    vb.linked_clone = true
+    vb.memory = "3072"
+    vb.cpus = 2
+    vb.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
+    vb.customize ["modifyvm", :id, "--cpus", 8]   # the last statement wins: 8 cpus
+    override.vm.box = "ubuntu/focal64-vb"
+  end
+  config.vm.provider :libvirt do |lv|
+    lv.memory = 4096
+    lv.cpus = 4
+    lv.storage :file, size: "20G"
+    lv.uri = "qemu:///system"
+  end
+  config.vm.provider "vmware_desktop" do |v|
+    v.vmx["memsize"] = "1536"
+    v.vmx["numvcpus"] = "3"
+    v.gui = false
+  end
+  config.vm.provider "lxc" do |l|
+    l.customize "cgroup.memory.limit_in_bytes", "1024M"
+  end
+  config.vm.provider "docker" do |d|
+    d.image = "nginx"
+  end
+end

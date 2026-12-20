@@ -1,0 +1,70 @@
+PAT NoMatchingPatternError "1: String === 1 does not return true"
+PAT NoMatchingPatternError "[1, 2]: [1, 2] length mismatch (given 2, expected 1)"
+PAT NoMatchingPatternError "[1, 2]: [1, 2] length mismatch (given 2, expected 3+)"
+PAT NoMatchingPatternError "[1, 2]: [1, 2] length mismatch (given 2, expected 0)"
+KEY NoMatchingPatternKeyError "{a: 1}: key not found: :b" key=:b matchee={:a=>1}
+PAT NoMatchingPatternError "{a: 1}: String === 1 does not return true"
+PAT NoMatchingPatternError "{a: 1, b: 2}: rest of {b: 2} is not empty"
+PAT NoMatchingPatternError "{a: 1}: {a: 1} is not empty"
+PAT NoMatchingPatternError "5: 2 === 5 does not return true"
+PAT NoMatchingPatternError "5: 5 does not respond to #deconstruct"
+PAT NoMatchingPatternError "5: 5 does not respond to #deconstruct_keys"
+PAT NoMatchingPatternError "[1, 2, 3]: [1, 2, 3] does not match to find pattern"
+PAT NoMatchingPatternError "[1, 2]: [1, 2] does not match to find pattern"
+PAT NoMatchingPatternError "6: 5 === 6 does not return true"
+PAT NoMatchingPatternError "1: String === 1 does not return true"
+PAT NoMatchingPatternError "1"
+KEY NoMatchingPatternKeyError "{a: 1}: key not found: :b" key=:b matchee={:a=>1}
+PAT NoMatchingPatternError "{a: 1}"
+PAT NoMatchingPatternError "[1]: [1] length mismatch (given 1, expected 2)"
+PAT NoMatchingPatternError "1: guard clause does not return true"
+PAT NoMatchingPatternError "1: guard clause does not return true"
+PAT NoMatchingPatternError "1"
+PAT NoMatchingPatternError "1: nil === 1 does not return true"
+PAT NoMatchingPatternError "nil: Integer === nil does not return true"
+PAT NoMatchingPatternError "4: 3 === 4 does not return true"
+PAT NoMatchingPatternError "1: 2 === 1 does not return true"
+PAT NoMatchingPatternError "{a: 1}: 2 === 1 does not return true"
+KEY NoMatchingPatternKeyError "{a: {b: 1}}: key not found: :c" key=:c matchee={:b=>1}
+PAT NoMatchingPatternError "{a: {b: 1}}: 2 === 1 does not return true"
+KEY NoMatchingPatternKeyError "#<struct a=1>: key not found: :b" key=:b matchee={}
+PAT NoMatchingPatternError "#<struct a=1>: [1] length mismatch (given 1, expected 2)"
+PAT NoMatchingPatternError "[[1, 2], 3]: [1, 2] length mismatch (given 2, expected 1)"
+PAT NoMatchingPatternError "[1, [2, 3]]: [2, 3] length mismatch (given 2, expected 1)"
+PAT NoMatchingPatternError "\"str\": Float === \"str\" does not return true"
+PAT NoMatchingPatternError "\"str\": /\\d/ === \"str\" does not return true"
+PAT NoMatchingPatternError "7: 1..5 === 7 does not return true"
+PAT NoMatchingPatternError ":sym: String === :sym does not return true"
+PAT NoMatchingPatternError "[]: [] length mismatch (given 0, expected 1+)"
+KEY NoMatchingPatternKeyError "{}: key not found: :a" key=:a matchee={}
+KEY NoMatchingPatternKeyError "{a: 1}: key not found: :b" key=:b matchee={:a=>1}
+PAT NoMatchingPatternError "#<Opaque>: #<Opaque> does not respond to #deconstruct"
+PAT NoMatchingPatternError "#<Opaque>: #<Opaque> does not respond to #deconstruct_keys"
+PAT NoMatchingPatternError "5: Array === 5 does not return true"
+PAT NoMatchingPatternError "[1]: Hash === [1] does not return true"
+PAT NoMatchingPatternError "[1, 2]: guard clause does not return true"
+PAT NoMatchingPatternError "{a: 1}: guard clause does not return true"
+PAT NoMatchingPatternError "1: Symbol === 1 does not return true"
+PAT NoMatchingPatternError "1: NEVER === 1 does not return true"
+PAT NoMatchingPatternError "[1, 2]: String === 2 does not return true"
+PAT NoMatchingPatternError "{name: \"x\"}: Integer === \"x\" does not return true"
+PAT NoMatchingPatternError "{a: 1, b: 2}: rest of {b: 2} is not empty"
+KEY NoMatchingPatternKeyError "{a: 1}: key not found: :b" key=:b matchee={:a=>1}
+[:z, "{:a=>1, \"s\"=>2}", true, true, ["NoMatchingPatternKeyError", "NoMatchingPatternError", "StandardError"]]
+[NoMatchingPatternError, StandardError, Exception]
+NoMatchingPatternError
+["m", {:a=>1}, :a]
+"m"
+!! ArgumentError
+!! ArgumentError: no key is available
+"NoMatchingPatternKeyError"
+"x"
+:caught
+:caught_as_parent
+:caught_as_key
+:plain
+NoMatchingPatternError
+OTHER ArgumentError "dc"
+OTHER IOError "dk"
+OTHER ArgumentError "dc"
+OTHER RuntimeError "eqq"

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Screen test harness</title>
+    <link rel="stylesheet" href="./harness.css" />
+  </head>
+  <body>
+    <div id="bar">
+      <button id="open" hidden>Open screen</button>
+      <button id="cad">Ctrl+Alt+Del</button>
+      <button id="release">Release keys</button>
+      <button id="full">Full screen</button>
+      <button id="close">Close</button>
+      <span id="state" role="status">idle</span>
+    </div>
+    <div id="stage"></div>
+    <input id="plain" aria-label="Other field" />
+    <script type="module" src="./harness.tsx"></script>
+  </body>
+</html>

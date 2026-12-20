@@ -1,0 +1,15 @@
+[Unit]
+Description=Restart the Tailscale host program for a new auth key
+Documentation=file:///usr/share/doc/wei/tailscale-setup.md
+# Started by wei-tailscale.path; not meant to be started by hand.
+RefuseManualStart=yes
+
+[Service]
+Type=oneshot
+# Only a program that is running is restarted (try-restart does nothing for a stopped one, and the service is skipped while the
+# feature is off), and only while a key is there: removing the key does not stop the program (its devices keep their own keys and
+# stay on the network). The devices that have joined stay up; the restart takes a few seconds.
+ExecStart=/bin/sh -c 'if [ -e /etc/wei/tailscale.authkey ]; then exec systemctl try-restart wei-tailscale.service; fi'
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes

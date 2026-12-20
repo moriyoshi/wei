@@ -1,0 +1,279 @@
+#!/bin/bash
+# Manages the Incus and weid of the test environment, from inside
+# it. The tests call it to get a known starting state.
+#
+#   envctl reset [options]    wipe Incus and the daemon's state, then set both up
+#   envctl save-images        copy Incus's downloaded images to the image cache
+#   envctl logs DIR           collect logs and state into DIR
+#
+# reset options (defaults in brackets):
+#   --pool dir|btrfs|none     storage pool "local" made before the daemon runs [dir]
+#                             (btrfs: a loop-mounted image at /var/lib/wei-storage)
+#   --network yes|no          the bridge incusbr0 [yes]
+#   --profile full|empty      root disk and eth0 in the default profile [full]
+#   --https ADDR|none         core.https_address [127.0.0.1:8443]
+#   --daemon-config FILE      the daemon's config.yaml; "-" reads it from stdin [none: defaults]
+#   --privileged auto|yes|no  security.privileged=true in the default profile;
+#                             auto: only where unprivileged containers can't run [auto]
+#   --btrfs-mount yes|no      mount a btrfs image at /var/lib/wei-storage without making a pool [no]
+#   --start-daemon yes|no     [yes]
+#
+# The image cache is /var/cache/incus-test-images (a named podman volume): the
+# images Incus downloaded, exported once and imported at every reset, so that
+# the Internet is needed once. Only images that came from an image server are
+# cached, never ones a test made (boxes made by `package`).
+set -uo pipefail
+
+CACHE=/var/cache/incus-test-images
+CAPS=${INCUS_TEST_CAPS:-/run/incus-test/caps.json}
+CFG=/etc/wei/config.yaml
+STORAGE_MOUNT=/var/lib/wei-storage
+STORAGE_IMG=/var/lib/wei-images/test.btrfs
+
+log() { echo "envctl: $*" >&2; }
+die() { log "error: $*"; exit 1; }
+
+cap() { python3 -I -c 'import json,sys; c=json.load(open(sys.argv[1])); print(c[sys.argv[2]][sys.argv[3]])' "$CAPS" "$1" "$2"; }
+
+# Without this, a missing incusd socket makes the CLI fall back to incus-user,
+# which waits for incusd and hangs.
+export INCUS_SOCKET=${INCUS_SOCKET:-/var/lib/incus/unix.socket}
+
+incus_up() { [ -S "$INCUS_SOCKET" ] && timeout 15 incus info </dev/null >/dev/null 2>&1; }
+
+# --- Images --------------------------------------------------------------
+save_images() {
+    incus_up || return 0
+    mkdir -p "$CACHE"
+    local fp part
+    # Only images with an update source came from an image server.
+    for fp in $(incus query '/1.0/images?recursion=1' </dev/null 2>/dev/null | jq -r '.[] | select((.update_source // null) != null) | .fingerprint'); do
+        [ -n "$fp" ] || continue
+        [ -e "$CACHE/$fp/ok" ] && continue
+        part="${CACHE:?}/${fp:?}.part"
+        rm -rf "$part"
+        mkdir -p "$part"
+        if incus image export "$fp" "$part/img" </dev/null >/dev/null 2>&1 && ls "$part"/img* >/dev/null 2>&1; then
+            touch "$part/ok"
+            rm -rf "${CACHE:?}/${fp:?}"
+            mv "$part" "$CACHE/$fp"
+            log "cached image ${fp:0:12} ($(du -sh "$CACHE/$fp" | cut -f1))"
+        else
+            log "could not export image ${fp:0:12}"
+            rm -rf "$part"
+        fi
+    done
+    save_prepared
+}
+
+# Boxes a scenario prepares once (programs installed in an image: the alias is provision-box/<c|v>/e2e/prepared-...)
+# are kept as well, with their aliases, which an exported image does not carry.
+save_prepared() {
+    local fp part
+    while read -r fp; do
+        [ -n "$fp" ] || continue
+        [ -e "$CACHE/$fp/ok" ] && continue
+        part="${CACHE:?}/${fp:?}.part"
+        rm -rf "$part"
+        mkdir -p "$part"
+        incus query "/1.0/images/$fp" </dev/null | jq -r '.aliases[].name | select(startswith("provision-box/") and contains("/e2e/prepared-"))' > "$part/aliases"
+        if incus image export "$fp" "$part/img" </dev/null >/dev/null 2>&1 && ls "$part"/img* >/dev/null 2>&1 && [ -s "$part/aliases" ]; then
+            touch "$part/ok"
+            rm -rf "${CACHE:?}/${fp:?}"
+            mv "$part" "$CACHE/$fp"
+            log "cached prepared box ${fp:0:12} ($(du -sh "$CACHE/$fp" | cut -f1))"
+        else
+            log "could not export prepared box ${fp:0:12}"
+            rm -rf "$part"
+        fi
+    done < <(incus query '/1.0/images?recursion=1' </dev/null 2>/dev/null | jq -r '.[] | select(any(.aliases[]?; .name | startswith("provision-box/") and contains("/e2e/prepared-"))) | .fingerprint')
+}
+
+# A prepared box's aliases (the cache directory has them in a file "aliases").
+add_aliases() {
+    local d=$1 fp=$2 a
+    [ -s "${d}aliases" ] || return 0
+    while read -r a; do
+        [ -n "$a" ] && incus image alias create "$a" "$fp" </dev/null >/dev/null 2>&1
+    done < "${d}aliases"
+    return 0
+}
+
+import_images() {
+    local d fp
+    [ -d "$CACHE" ] || return 0
+    for d in "$CACHE"/*/; do
+        [ -e "${d}ok" ] || continue
+        fp=$(basename "$d")
+        if incus image info "$fp" </dev/null >/dev/null 2>&1; then
+            add_aliases "$d" "$fp"
+            continue
+        fi
+        # shellcheck disable=SC2046
+        if ! incus image import $(ls "$d"img*) </dev/null >/dev/null 2>&1; then
+            log "could not import cached image ${fp:0:12}; dropping it from the cache"
+            rm -rf "${CACHE:?}/${fp:?}"
+            continue
+        fi
+        add_aliases "$d" "$fp"
+    done
+}
+
+# --- Teardown ------------------------------------------------------------
+stop_all() {
+    systemctl stop weid.service 2>/dev/null
+    if incus_up; then
+        local n
+        for n in $(incus list -f csv -c n </dev/null 2>/dev/null); do incus delete -f "$n" </dev/null >/dev/null 2>&1; done
+        for n in $(incus network list -f csv -c nm </dev/null 2>/dev/null | awk -F, '$2=="YES"{print $1}'); do
+            incus network delete "$n" </dev/null >/dev/null 2>&1
+        done
+    fi
+    systemctl stop incus.service incus.socket incus-user.service incus-user.socket 2>/dev/null
+    pkill -x dnsmasq 2>/dev/null
+    pkill -x incusd 2>/dev/null
+    # Mounts Incus leaves behind.
+    local m l
+    for m in $(findmnt -rn -o TARGET | grep -E '^/var/lib/incus/' | sort -r); do
+        umount -l "$m" 2>/dev/null
+    done
+    for l in $(ip -o link show type bridge 2>/dev/null | awk -F': ' '{print $2}' | grep -E '^(incusbr|prv)'); do ip link delete "$l" 2>/dev/null; done
+    nft delete table inet incus 2>/dev/null
+    nft delete table ip incus 2>/dev/null
+    nft delete table ip6 incus 2>/dev/null
+    nft delete table bridge incus 2>/dev/null
+    if mountpoint -q "$STORAGE_MOUNT"; then umount "$STORAGE_MOUNT" 2>/dev/null; fi
+    find /var/lib/incus -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + 2>/dev/null
+    rm -rf /var/log/incus/* /var/lib/wei/* /var/lib/incus-os /run/incus-os /run/wei/* 2>/dev/null
+    rm -rf "${STORAGE_MOUNT:?}" 2>/dev/null
+    return 0
+}
+
+# --- Setup ---------------------------------------------------------------
+write_subids() {
+    # root's range for unprivileged containers, where the environment has the
+    # IDs for it. There is deliberately no line for the synced folders' owner
+    # (uid/gid 1000): raw.idmap works without one, and the product must not ask
+    # for it.
+    local f
+    for f in /etc/subuid /etc/subgid; do
+        if [ "$(cap unprivileged ok)" = True ]; then
+            echo "root:$(cap unprivileged start):$(cap unprivileged count)" > "$f"
+        else
+            : > "$f"
+        fi
+    done
+}
+
+wait_incus() { incus admin waitready --timeout 90 </dev/null >/dev/null 2>&1 || die "incusd did not become ready"; }
+
+preseed() {
+    local pool=$1 network=$2 profile=$3 https=$4 priv=$5
+    local nl=$'\n'
+    local y="config: {}${nl}"
+    [ "$https" != none ] && y="config:${nl}  core.https_address: \"$https\"${nl}"
+    if [ "$network" = yes ]; then
+        y+="networks:${nl}- name: incusbr0${nl}  type: bridge${nl}  config:${nl}    ipv4.address: 10.241.0.1/24${nl}    ipv4.nat: \"true\"${nl}    ipv6.address: none${nl}"
+    fi
+    case "$pool" in
+      dir)   y+="storage_pools:${nl}- name: local${nl}  driver: dir${nl}" ;;
+      btrfs) y+="storage_pools:${nl}- name: local${nl}  driver: btrfs${nl}  config:${nl}    source: $STORAGE_MOUNT/pool${nl}" ;;
+    esac
+    y+="profiles:${nl}- name: default${nl}"
+    if [ "$priv" = yes ]; then y+="  config:${nl}    security.privileged: \"true\"${nl}"; fi
+    if [ "$profile" = full ]; then
+        y+="  devices:${nl}"
+        [ "$network" = yes ] && y+="    eth0: {type: nic, name: eth0, network: incusbr0}${nl}"
+        [ "$pool" != none ] && y+="    root: {type: disk, path: /, pool: local}${nl}"
+    else
+        y+="  devices: {}${nl}"
+    fi
+    printf '%s' "$y" | incus admin init --preseed || die "preseed failed:
+$y"
+}
+
+reset() {
+    local pool=dir network=yes profile=full https=127.0.0.1:8443 dcfg="" priv=auto startd=yes btrfsmount=no
+    while [ $# -gt 0 ]; do
+        case $1 in
+          --pool) pool=$2; shift 2 ;;
+          --network) network=$2; shift 2 ;;
+          --profile) profile=$2; shift 2 ;;
+          --https) https=$2; shift 2 ;;
+          --daemon-config) dcfg=$2; shift 2 ;;
+          --privileged) priv=$2; shift 2 ;;
+          --start-daemon) startd=$2; shift 2 ;;
+          --btrfs-mount) btrfsmount=$2; shift 2 ;;
+          *) die "unknown option $1" ;;
+        esac
+    done
+    if [ "$priv" = auto ]; then
+        if [ "$(cap unprivileged ok)" = True ]; then priv=no; else priv=yes; fi
+    fi
+    [ "${INCUS_TEST_PRIVILEGED:-}" = 1 ] && priv=yes
+    [ "${INCUS_TEST_PRIVILEGED:-}" = 0 ] && priv=no
+
+    local t0=$SECONDS
+    save_images
+    stop_all
+    write_subids
+    mkdir -p /etc/wei
+    if [ -z "$dcfg" ]; then rm -f "$CFG"; elif [ "$dcfg" = - ]; then cat > "$CFG"; else cp "$dcfg" "$CFG"; fi
+    chmod 0644 "$CFG" 2>/dev/null
+
+    if [ "$pool" = btrfs ] || [ "$btrfsmount" = yes ]; then
+        [ "$(cap btrfs ok)" = True ] || die "btrfs is not available: $(cap btrfs reason)"
+        mkdir -p "$STORAGE_MOUNT" "$(dirname "$STORAGE_IMG")"
+        rm -f "$STORAGE_IMG"
+        truncate -s 8G "$STORAGE_IMG" && mkfs.btrfs -q "$STORAGE_IMG" \
+          && mount -o loop,noatime "$STORAGE_IMG" "$STORAGE_MOUNT" || die "cannot mount the btrfs image"
+    fi
+
+    # The daemon first: it prepares the marker incusd reads at its start.
+    if [ "$startd" = yes ]; then
+        systemctl start weid.service || { journalctl -u weid -n 30 --no-pager >&2; die "weid did not start"; }
+    fi
+    systemctl start incus.socket incus.service || die "incus did not start"
+    wait_incus
+    preseed "$pool" "$network" "$profile" "$https" "$priv"
+    import_images
+    log "reset done in $((SECONDS - t0))s (pool=$pool network=$network profile=$profile https=$https privileged=$priv)"
+}
+
+collect() {
+    local d=${1:?directory}
+    mkdir -p "$d"
+    journalctl --no-pager -o short-precise > "$d/journal.txt" 2>&1
+    journalctl --no-pager -o short-precise -u weid > "$d/weid.log" 2>&1
+    journalctl --no-pager -o short-precise -u incus > "$d/incus.service.log" 2>&1
+    mkdir -p "$d/incus-log"
+    cp -a /var/log/incus/. "$d/incus-log/" 2>/dev/null
+    {
+      echo "== incus list"; incus list -f json </dev/null 2>&1 | jq -r '.[] | [.name, .status, .type, (.config|tostring)] | @tsv' 2>&1
+      echo "== networks"; incus network list </dev/null 2>&1
+      echo "== profile default"; incus profile show default </dev/null 2>&1
+      echo "== storage"; incus storage list </dev/null 2>&1
+      echo "== images"; incus image list </dev/null 2>&1
+      echo "== operations"; incus operation list </dev/null 2>&1
+      echo "== ip addr"; ip -br addr 2>&1
+      echo "== listening"; ss -ltnup 2>&1
+      echo "== failed units"; systemctl list-units --failed --no-pager 2>&1
+      echo "== provision api"; curl -s --unix-socket /run/wei/api.socket http://x/wei/1.0/ 2>&1; echo
+    } > "$d/state.txt" 2>&1
+    # The daemon's own state: specs and operation logs.
+    mkdir -p "$d/provision-state"
+    cp -a /var/lib/wei/. "$d/provision-state/" 2>/dev/null
+    rm -rf "${d:?}/provision-state/uploads" 2>/dev/null
+    cp /etc/wei/config.yaml "$d/config.yaml" 2>/dev/null
+    cp "$CAPS" "$d/caps.json" 2>/dev/null
+    return 0
+}
+
+cmd=${1:-}
+shift || true
+case $cmd in
+  reset) reset "$@" ;;
+  save-images) save_images ;;
+  logs) collect "$@" ;;
+  *) die "usage: envctl reset|save-images|logs" ;;
+esac

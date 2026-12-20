@@ -1,0 +1,12 @@
+# __FILE__, __dir__, require_relative and the working directory.
+require_relative "lib/helper"
+
+Vagrant.configure("2") do |config|
+  config.vm.box = Helper.box
+  config.vm.hostname = File.basename(__dir__) == File.basename(Dir.pwd) ? "same-dir" : "different-dir"
+  config.vm.provision "shell", inline: "echo #{File.basename(__FILE__)}"
+  config.vm.provision "shell", path: File.join(__dir__, "x.sh") if File.exist?(File.join(Dir.pwd, "lib/helper.rb"))
+  if __FILE__ == $0 || $0 == "vagrant"
+    config.vm.post_up_message = "program name #{$0}"
+  end
+end

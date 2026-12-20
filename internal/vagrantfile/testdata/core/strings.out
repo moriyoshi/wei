@@ -1,0 +1,203 @@
+"HELLO, WORLD"
+"hello, world"
+"hELLO, wORLD"
+"Hello, world"
+"Hello World"
+"****Hello, World****"
+"Hello, World...|"
+"   Hello, World|"
+"H"
+"d"
+"Hello"
+"Hello"
+"World"
+"World"
+"e"
+"World"
+nil
+4
+8
+8
+"Hell0, World"
+"Hell0, W0rld"
+"HellO, WOrld"
+"He<ll>o, Wor<l>d"
+"He[ll]o, Wor[l]d"
+"Helol, World"
+"H3ll0, W0rld"
+"He001, W1r0d"
+"Hfmmp, Wpsme"
+"Heo, Word"
+"Helo, World"
+5
+true
+true
+true
+"Hello, WorldHello, World"
+"Hello, World!"
+"Hello, World"
+"a and b"
+"00042|42   |+42| 42"
+"ff FF 10 101 1.234568e+04"
+"3.14      2.718 1.5       |"
+""
+"\"a\" :b"
+"AB"
+"%|   ab|cd   |"
+"0003.142"
+" 50%"
+"1-x"
+"1-x"
+"ab      cd"
+"3"
+"42"
+"[1, 2]"
+" 12.3%"
+!! ArgumentError
+"abd"
+"ba"
+"aaa"
+"b0"
+"AAa"
+"2.0"
+97
+"a"
+[97, 98, 99]
+["a", "b", "c"]
+["a\n", "b\n", "c"]
+["a", "b", "c"]
+["a\n", "b\n", "c"]
+["a", "b", "", "c"]
+["a", "b", "", "c", "", ""]
+["a", "b,c"]
+["a", "b", "c"]
+["a", "b", "", "c"]
+["a", "b", "c"]
+["a", "b", "c"]
+["a", "1", "b", "2", "c", "3"]
+"abc"
+"abc  "
+"  abc"
+"abc"
+"abc"
+"ab"
+"ab"
+"cba"
+true
+-1
+true
+true
+false
+true
+false
+"e"
+:abc
+":\"hello world\""
+:"a-b"
+12
+12
+0
+31
+3
+35
+42
+1000
+3.7
+1000.0
+0.5
+0.0
+42
+31
+42
+!! ArgumentError
+!! TypeError
+nil
+1.5
+!! ArgumentError
+1000.0
+"12"
+[]
+[1]
+[1, 2, 3]
+["a"]
+[[:a, 1]]
+["a", "b", "c"]
+["0a", "1b", "2c"]
+[97, 98]
+"ab"
+4
+"YWJj\n"
+"abc"
+"abc"
+"616263"
+294
+"snakeCaseWord"
+"camel_case_word"
+"e"
+0
+true
+true
+11
+"aXbc"
+">abc"
+"x"
+"bc"
+"adef"
+"aXYZc"
+"aBc"
+"abcde"
+"abcde"
+"ab"
+["a", "b", "c"]
+["abc", "b", "d"]
+["abc", "", ""]
+["a", ".", "b.c"]
+["line1", "line2"]
+true
+"b"
+"a"
+nil
+["foo", "bar"]
+[["f", "o"], ["b", "a"]]
+["a1", "b22"]
+"test!"
+"é"
+"UTF-8"
+"ASCII-8BIT"
+"ASCII-8BIT"
+true
+"abc"
+"SS"
+"ǆ"
+2
+"\"abc\""
+"\"a\\tb\\x01\\e\\u00E9\""
+"\"a\\tb\\u0001\\eé\""
+"\"éあ\""
+"\"\\xFF\""
+false
+"\"a\\\\b\""
+"\"a\\\"b\""
+"\"\\\#{x}\""
+"\"#x \\\#$ \\\#@\""
+":\"a b\""
+":a="
+":a?"
+":\"9a\""
+":+"
+":[]="
+":\"foo=bar\""
+":sym"
+false
+"abcd"
+"a"
+"ab"
+false
+true
+"abc"
+""
+"a".."e"
+["a", "b", "c", "d", "e"]
+["a", "c", "e"]
+["az", "ba", "bb", "bc"]
+["a", "b", "c"]

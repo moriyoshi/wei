@@ -1,0 +1,72 @@
+#!/bin/sh
+set -e
+
+if [ -d /run/systemd/system ]; then
+    systemctl --system daemon-reload >/dev/null || true
+fi
+
+# The daemon creates /var/lib/incus-os as a marker that switches incusd into
+# IncusOS mode (it then forwards /os/* to a socket that this package provided).
+# Without us nothing answers there, so withdraw the marker, but only if it is
+# exactly ours: the directory holds our .wei file and nothing else,
+# and that file names this product. This is the rule of WithdrawMarker in the
+# daemon. A real IncusOS state directory is never touched.
+withdraw_marker() {
+    dir=/var/lib/incus-os
+    [ -d "$dir" ] && [ ! -L "$dir" ] || return 0
+    # The marker is .wei; the name before wei (incus-provision) wrote .incus-provision, and the daemon takes it as its own.
+    for m in .wei .incus-provision; do
+        [ "$(ls -A "$dir")" = "$m" ] || continue
+        file=$dir/$m
+        [ -f "$file" ] && [ ! -L "$file" ] || return 0
+        head -c 4096 "$file" | grep -Eq '"product"[[:space:]]*:[[:space:]]*"(wei|incus-provision)"' || return 0
+        rm -f -- "$file" && rmdir -- "$dir" || return 0
+        echo "wei: removed /var/lib/incus-os, which it had created."
+        echo "Restart Incus so that it leaves IncusOS mode:  systemctl restart incus"
+        return 0
+    done
+}
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    withdraw_marker
+fi
+
+if [ "$1" = "remove" ]; then
+    echo "wei: removed. The machines that were members of a Tailscale network are still listed there"
+    echo "(offline), and their keys are still in /var/lib/wei-tailscale: installing the package again"
+    echo "finds them. Purging the package deletes the keys."
+    if command -v deb-systemd-helper >/dev/null 2>&1; then
+        deb-systemd-helper mask 'weid.service' >/dev/null || true
+    fi
+fi
+
+if [ "$1" = "purge" ]; then
+    if command -v deb-systemd-helper >/dev/null 2>&1; then
+        deb-systemd-helper purge 'weid.service' >/dev/null || true
+        deb-systemd-helper unmask 'weid.service' >/dev/null || true
+    fi
+
+    if command -v deb-systemd-helper >/dev/null 2>&1; then
+        deb-systemd-helper purge 'wei-tailscale.service' 'wei-tailscale.path' >/dev/null || true
+        deb-systemd-helper unmask 'wei-tailscale.service' 'wei-tailscale.path' >/dev/null || true
+    fi
+    # Our own state only: specs, uploads and operation logs, and the keys of the devices that the Tailscale feature made
+    # (the point of purge). dpkg has already removed /etc/wei/config.yaml and tailscale.env; remove the folder if it
+    # is empty (it is not if the administrator added files there: the auth key file is the person's own and stays).
+    rm -rf -- /var/lib/wei /var/lib/wei-tailscale
+    rmdir /etc/wei 2>/dev/null || true
+
+    echo "wei: purged its own state (/var/lib/wei) and settings."
+    echo "DELETED the keys of the Tailscale devices in /var/lib/wei-tailscale; the devices stay in the"
+    echo "tailnet's list until you delete them in its admin console."
+    echo "Not touched: Incus itself and everything in it (machines, images, storage"
+    echo "pools, networks and profiles), the incus-admin group, the wei-tailscale user"
+    echo "(a system user is never removed by a package) and /etc/wei/tailscale.authkey (yours)."
+    if [ -d /etc/wei ]; then
+        echo "Also left in place: the other files in /etc/wei."
+    fi
+    echo "Machines created through wei keep their user.wei.* settings"
+    echo "in Incus; list them with \"incus list\"."
+fi
+
+exit 0

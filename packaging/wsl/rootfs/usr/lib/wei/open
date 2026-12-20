@@ -1,0 +1,470 @@
+#!/bin/bash
+# Opens web pages and folders in Windows, from inside the WSL distribution.
+#
+# One script, three entry points (symlinks; the program name picks the mode):
+#   browser      /usr/lib/wei/browser, the command in $BROWSER and
+#                the www-browser / x-www-browser alternatives. One argument: an
+#                http, https or mailto address, or an .html file. Quiet.
+#   xdg-open     /usr/local/bin/xdg-open. One argument: an address, a file, a
+#                folder. See --help.
+#   explorer.exe /usr/local/bin/explorer.exe. Takes what Explorer takes, plus
+#                Linux paths and web addresses; see --help.
+#
+# How an address reaches Windows: the program is started directly by its
+# absolute path, and no shell reads the address. The only program that sees it
+# is rundll32.exe (url.dll,FileProtocolHandler), which hands it to the default
+# handler. WSL's /init builds the Windows command line from the arguments with
+# the standard quoting for CommandLineToArgvW (src/windows/common/interop.cpp,
+# FormatCommandLine in microsoft/WSL), so nothing in an address can start a
+# second program, as & ^ % | are not special without cmd.exe. The address is
+# also made safe for ShellExecute: every byte that is not a URL character, and
+# every % that does not start a %XX escape, is written as %XX, so it has no
+# space, quote, backslash or non-ASCII byte. A normal address is unchanged,
+# #fragment included.
+#
+# Only http, https and mailto addresses are opened (case does not matter).
+# Control characters, a leading "-", and any other scheme (ms-*, javascript:,
+# search-ms:, file: with a host name, ...) are refused. Files are opened with
+# their Windows association, except types that Windows runs.
+#
+# The address is never printed on success, kept in an environment variable, a
+# file or a log: the login link of the web UI carries a one-time token.
+#
+# Exit status, as xdg-open documents it: 0 done, 1 wrong usage or an address
+# that is refused, 2 file does not exist, 3 a needed tool is missing (also: WSL
+# interop is not available), 4 Windows did not take it.
+set -u
+export LC_ALL=C
+
+readonly MAX_LEN=2048
+readonly TIMEOUT=${WEI_OPEN_TIMEOUT:-10}
+readonly BINFMT_DIR=${WEI_OPEN_BINFMT_DIR:-/proc/sys/fs/binfmt_misc}
+
+case ${0##*/} in
+    explorer.exe) MODE=explorer NAME=explorer.exe ;;
+    browser) MODE=browser NAME=browser ;;
+    *) MODE=xdg NAME=xdg-open ;;
+esac
+
+# SHOW_ON_FAIL is set to an address only where the person at the keyboard may
+# need it: a terminal on the other end of stderr, and not the browser entry
+# (the program behind $BROWSER, whose caller prints the link itself).
+SHOW_ON_FAIL=""
+fail() {
+    local code=$1; shift
+    echo "$NAME: $*" >&2
+    if [[ -n $SHOW_ON_FAIL && $MODE != browser && -t 2 ]] && ((code == 3 || code == 4)); then
+        echo "$NAME: the address is: $SHOW_ON_FAIL" >&2
+    fi
+    exit "$code"
+}
+
+# --- what is acceptable ----------------------------------------------------------
+
+# has_control STRING: C0 controls, DEL, and C1 controls written in UTF-8.
+has_control() {
+    [[ $1 == *[[:cntrl:]]* ]] && return 0
+    [[ $1 == *$'\xc2'[$'\x80'-$'\x9f']* ]] && return 0
+    return 1
+}
+
+# Types Windows runs, or treats as code, when opened. Trailing dots and spaces
+# are ignored by Windows, a ":" would be a data stream.
+dangerous_name() {
+    local n=${1##*/} ext
+    n=${n,,}
+    while [[ $n == *[.\ ] ]]; do n=${n%?}; done
+    [[ $n == *:* ]] && return 0
+    [[ $n == *.* ]] || return 1
+    ext=${n##*.}
+    case $ext in
+        exe | com | scr | pif | cpl | dll | sys | drv | ocx | msc | gadget | application | appref-ms | xll | \
+        bat | cmd | ps1 | ps1xml | ps2 | ps2xml | psc1 | psc2 | psd1 | psm1 | vbs | vbe | vb | js | jse | wsf | wsh | wsc | \
+        msi | msp | mst | msix | msixbundle | appx | appxbundle | appinstaller | \
+        lnk | url | hta | reg | inf | scf | jar | chm | theme | themepack | diagcab | diagpkg | \
+        settingcontent-ms | library-ms | search-ms | searchconnector-ms | \
+        docm | dotm | xlsm | xltm | xlam | pptm | potm | ppam | ppsm | sldm | \
+        sh | bash | zsh | py | pyw | pl | rb) return 0 ;;
+    esac
+    return 1
+}
+
+html_name() {
+    local n=${1,,}
+    case $n in *.html | *.htm | *.xhtml) return 0 ;; esac
+    return 1
+}
+
+# --- addresses -------------------------------------------------------------------
+
+# encode_address STRING: sets ENCODED. Keeps URL characters (RFC 3986) and %XX
+# escapes; writes every other byte, and a % that starts no escape, as %XX.
+encode_address() {
+    local s=$1 out="" c i n=${#1} hex
+    for ((i = 0; i < n; i++)); do
+        c=${s:i:1}
+        case $c in
+            [A-Za-z0-9] | - | . | _ | '~' | : | / | '?' | '#' | '[' | ']' | @ | '!' | '$' | '&' | "'" | '(' | ')' | '*' | + | , | ';' | =) out+=$c ;;
+            %)
+                hex=${s:i+1:2}
+                if [[ $hex =~ ^[0-9A-Fa-f]{2}$ ]]; then out+=%; else out+=%25; fi
+                ;;
+            *) printf -v hex '%%%02X' $(($(printf '%d' "'$c") & 255)); out+=$hex ;;
+        esac
+    done
+    ENCODED=$out
+}
+
+# encode_path STRING: for a file name inside a file: URL; only unreserved
+# characters, "/" and ":" stay.
+encode_path() {
+    local s=$1 out="" c i n=${#1} hex
+    for ((i = 0; i < n; i++)); do
+        c=${s:i:1}
+        case $c in
+            [A-Za-z0-9] | - | . | _ | '~' | / | :) out+=$c ;;
+            *) printf -v hex '%%%02X' $(($(printf '%d' "'$c") & 255)); out+=$hex ;;
+        esac
+    done
+    ENCODED=$out
+}
+
+# decode_percent STRING: sets DECODED, or fails for %00.
+decode_percent() {
+    local s=$1 out="" c i=0 n=${#1} hex
+    while ((i < n)); do
+        c=${s:i:1}
+        hex=${s:i+1:2}
+        if [[ $c == % && $hex =~ ^[0-9A-Fa-f]{2}$ ]]; then
+            [[ $hex == 00 ]] && return 1
+            # shellcheck disable=SC2059 # $hex was checked to be two hex digits
+            printf -v c "\\x$hex"
+            out+=$c
+            i=$((i + 3))
+        else
+            out+=$c
+            i=$((i + 1))
+        fi
+    done
+    DECODED=$out
+}
+
+# check_common ARG: what every address and path must satisfy.
+check_common() {
+    [[ -n $1 ]] || fail 1 "empty argument"
+    [[ $1 != -* ]] || fail 1 "refusing an argument that starts with '-'"
+    has_control "$1" && fail 1 "refusing an address with control characters"
+    ((${#1} <= MAX_LEN)) || fail 1 "the address is longer than $MAX_LEN bytes"
+    return 0
+}
+
+# check_web ADDRESS SCHEME: an http, https or mailto address that has something to open.
+check_web() {
+    local a=$1 scheme=$2 rest host
+    case $scheme in
+        http | https)
+            rest=${a#*:}
+            [[ $rest == //* ]] || fail 1 "a $scheme address needs //host"
+            host=${rest#//}
+            host=${host%%[/?#]*}
+            [[ -n $host && $host != @* ]] || fail 1 "the $scheme address has no host"
+            ;;
+        mailto)
+            [[ -n ${a#*:} ]] || fail 1 "the mailto address is empty"
+            ;;
+    esac
+}
+
+# --- Windows ---------------------------------------------------------------------
+
+have_interop() {
+    [[ -n ${WSL_INTEROP-} ]] && { [[ -e $BINFMT_DIR/WSLInterop ]] || [[ -e $BINFMT_DIR/WSLInterop-late ]]; }
+}
+
+self_real=$(realpath -e -- "$0" 2>/dev/null || echo "$0")
+
+# find_windows: sets WINDIR (a Linux path to the Windows folder, holding
+# explorer.exe and System32/rundll32.exe). wslpath first, whatever the drive
+# letter; then the directories of the PATH this was started with.
+find_windows() {
+    WINDIR=""
+    local l d p cand
+    if command -v wslpath >/dev/null 2>&1; then
+        for l in C D E F G H I J K L M N O P Q R S T U V W X Y Z; do
+            d=$(wslpath -u "$l:\\Windows" 2>/dev/null) || continue
+            if [[ -n $d && -f $d/explorer.exe && -f $d/System32/rundll32.exe ]]; then WINDIR=$d; return 0; fi
+        done
+    fi
+    local -a dirs
+    IFS=: read -ra dirs <<<"$PATH"
+    for p in "${dirs[@]}"; do
+        [[ -n $p && -f $p/rundll32.exe ]] || continue
+        cand=${p%/}
+        cand=${cand%/*}
+        if [[ -f $cand/explorer.exe && $(realpath -e -- "$cand/explorer.exe" 2>/dev/null) != "$self_real" ]]; then
+            WINDIR=$cand
+            return 0
+        fi
+    done
+    return 1
+}
+
+# need_windows PROGRAM...: interop and the Windows folder, or the exit status 3.
+need_windows() {
+    if ! have_interop; then
+        if [[ -z ${WSL_INTEROP-} ]]; then
+            fail 3 "cannot start a Windows program: WSL_INTEROP is not set (a service, or a session that WSL did not start?)"
+        fi
+        fail 3 "cannot start a Windows program: WSL interop is switched off for this distribution"
+    fi
+    find_windows || fail 3 "cannot find the Windows folder (wslpath, or a Windows folder in PATH)"
+    local p
+    for p in "$@"; do
+        [[ -f $WINDIR/$p ]] || fail 3 "cannot find $p in the Windows folder"
+    done
+}
+
+# run_win PROGRAM ARG...: from a folder Windows can represent, without a
+# terminal, with the program's output dropped (it may be in cp932, and must not
+# echo an address).
+run_win() {
+    (
+        cd -- "$WINDIR" 2>/dev/null || cd /
+        exec timeout --kill-after=2 "$TIMEOUT" "$@"
+    ) </dev/null >/dev/null 2>&1
+}
+
+# open_web ADDRESS (already checked): hands it to the default handler.
+open_web() {
+    SHOW_ON_FAIL=$1
+    need_windows System32/rundll32.exe
+    encode_address "$1"
+    local st
+    run_win "$WINDIR/System32/rundll32.exe" url.dll,FileProtocolHandler "$ENCODED"
+    st=$?
+    ENCODED=""
+    case $st in
+        0) exit 0 ;;
+        124 | 137) fail 4 "Windows did not take the address within ${TIMEOUT}s" ;;
+        *) fail 4 "Windows could not open the address (status $st)" ;;
+    esac
+}
+
+# to_windows LINUX_PATH: sets WIN to the Windows form, or exits 3.
+to_windows() {
+    WIN=$(wslpath -w "$1" 2>/dev/null) || WIN=""
+    [[ -n $WIN ]] || fail 3 "wslpath could not translate the path"
+}
+
+# open_folder REAL_LINUX_PATH: in Explorer.
+open_folder() {
+    need_windows explorer.exe
+    local st
+    to_windows "$1"
+    run_win "$WINDIR/explorer.exe" "$WIN"
+    st=$?
+    # Explorer returns 1 even when it worked.
+    case $st in 0 | 1) exit 0 ;; 124 | 137) fail 4 "Explorer did not answer within ${TIMEOUT}s" ;; *) fail 4 "Explorer could not open the folder (status $st)" ;; esac
+}
+
+# open_file REAL_LINUX_PATH: with its Windows association.
+open_file() {
+    need_windows System32/rundll32.exe
+    local win url st
+    to_windows "$1"
+    win=${WIN//\\//}
+    encode_path "$win"
+    if [[ $win == //* ]]; then url=file:$ENCODED; else url=file:///$ENCODED; fi
+    run_win "$WINDIR/System32/rundll32.exe" url.dll,FileProtocolHandler "$url"
+    st=$?
+    case $st in
+        0) exit 0 ;;
+        124 | 137) fail 4 "Windows did not open the file within ${TIMEOUT}s" ;;
+        *) fail 4 "Windows could not open the file (status $st)" ;;
+    esac
+}
+
+# --- the target -------------------------------------------------------------------
+
+# open_target ARG: an address, a file: URL or a path.
+open_target() {
+    local a=$1 scheme rest host p
+    check_common "$a"
+    if [[ $a =~ ^([A-Za-z][A-Za-z0-9+.-]*): ]]; then
+        scheme=${BASH_REMATCH[1],,}
+        case $scheme in
+            http | https | mailto)
+                check_web "$a" "$scheme"
+                open_web "$a"
+                ;;
+            file)
+                rest=${a#*:}
+                if [[ $rest == //* ]]; then
+                    rest=${rest#//}
+                    [[ -n $rest ]] || fail 1 "a file: address needs a path"
+                    host=${rest%%/*}
+                    case ${host,,} in
+                        "" | localhost) ;;
+                        *) fail 1 "refusing a file: address with a host name (it would be fetched over the network)" ;;
+                    esac
+                    if [[ $rest == */* ]]; then rest=/${rest#*/}; else rest=/; fi
+                elif [[ $rest != /* ]]; then
+                    fail 1 "a file: address needs an absolute path"
+                fi
+                p=${rest%%[?#]*}
+                decode_percent "$p" || fail 1 "refusing a file: address with %00"
+                p=$DECODED
+                has_control "$p" && fail 1 "refusing a file: address with control characters"
+                open_path "$p"
+                ;;
+            *)
+                fail 1 "refusing to open ${scheme:0:20}: addresses; only http, https and mailto are opened"
+                ;;
+        esac
+    else
+        open_path "$a"
+    fi
+}
+
+# open_path PATH: a Linux path.
+open_path() {
+    local p=$1 real
+    [[ -e $p ]] || fail 2 "no such file or folder: $p"
+    real=$(realpath -e -- "$p" 2>/dev/null) || fail 2 "no such file or folder: $p"
+    if [[ -d $real ]]; then
+        [[ $MODE != browser ]] || fail 1 "the browser opens web pages and .html files, not folders"
+        open_folder "$real"
+    fi
+    [[ -f $real ]] || fail 1 "not a regular file or folder: $p"
+    if dangerous_name "$p" || dangerous_name "$real"; then
+        fail 1 "refusing to open a file that Windows would run: ${p##*/}"
+    fi
+    if [[ $MODE == browser ]] && ! html_name "$p" && ! html_name "$real"; then
+        fail 1 "the browser opens web pages and .html files only"
+    fi
+    open_file "$real"
+}
+
+# --- explorer.exe -----------------------------------------------------------------
+
+# shellcheck disable=SC1003 # '\\' is two backslashes: the start of a UNC path
+windows_looking() { [[ $1 =~ ^[A-Za-z]:[\\/] || $1 == '\\'* || $1 == '::{'* ]]; }
+
+# explorer_path ARG: the argument for the real Explorer; sets EXARG.
+explorer_path() {
+    local a=$1 real
+    if windows_looking "$a"; then EXARG=$a; return 0; fi
+    [[ -e $a ]] || fail 2 "no such file or folder: $a"
+    real=$(realpath -e -- "$a" 2>/dev/null) || fail 2 "no such file or folder: $a"
+    to_windows "$real"
+    EXARG=$WIN
+}
+
+explorer_main() {
+    local -a out=()
+    local a opt rest scheme
+    if (($# == 0)); then
+        need_windows explorer.exe
+        run_win "$WINDIR/explorer.exe"
+        case $? in 0 | 1) exit 0 ;; *) fail 4 "Explorer could not start" ;; esac
+    fi
+    while (($# > 0)); do
+        a=$1
+        shift
+        has_control "$a" && fail 1 "refusing an argument with control characters"
+        [[ -n $a ]] || fail 1 "empty argument"
+        if [[ ${a,,} =~ ^/(select|e|root|n|separate|s)(,|$) ]]; then
+            # An Explorer option, with a path after the comma, maybe in the next argument.
+            opt=${a%%,*}
+            rest=""
+            [[ $a == *,* ]] && rest=${a#*,}
+            if [[ -z $rest && $a == *, && $# -gt 0 ]]; then rest=$1; shift; fi
+            if [[ -n $rest ]]; then explorer_path "$rest"; out+=("$opt,$EXARG"); else out+=("$opt"); fi
+        elif windows_looking "$a"; then
+            ! dangerous_name "${a//\\//}" || fail 1 "refusing to open a file that Windows would run: ${a##*[\\/]}"
+            out+=("$a")
+        elif [[ $a =~ ^([A-Za-z][A-Za-z0-9+.-]*): ]]; then
+            scheme=${BASH_REMATCH[1],,}
+            case $scheme in
+                http | https | mailto)
+                    ((${#out[@]} == 0 && $# == 0)) || fail 1 "give a web address on its own"
+                    check_common "$a"
+                    check_web "$a" "$scheme"
+                    open_web "$a"
+                    ;;
+                *) fail 1 "refusing to open ${scheme:0:20}: addresses; only http, https and mailto are opened" ;;
+            esac
+        elif [[ $a == -* ]]; then
+            fail 1 "unknown option; see --help"
+        else
+            explorer_path "$a"
+            [[ -d $a ]] || ! dangerous_name "$a" || fail 1 "refusing to open a file that Windows would run: ${a##*/}"
+            out+=("$EXARG")
+        fi
+    done
+    need_windows explorer.exe
+    run_win "$WINDIR/explorer.exe" "${out[@]}"
+    case $? in
+        0 | 1) exit 0 ;;   # Explorer returns 1 even when it worked
+        124 | 137) fail 4 "Explorer did not answer within ${TIMEOUT}s" ;;
+        *) fail 4 "Explorer could not open it" ;;
+    esac
+}
+
+# --- help ----------------------------------------------------------------------------
+
+usage() {
+    case $MODE in
+        explorer) cat <<'TXT'
+Usage: explorer.exe [OPTION,PATH | PATH | ADDRESS]
+
+Opens Windows Explorer (the real one, by its absolute path, never this script).
+PATH is a Linux path, translated with wslpath -w, or a Windows path as it is.
+OPTION is /select, /e, /root or /n as in Explorer: explorer.exe /select,./file.
+An http, https or mailto ADDRESS opens in the default Windows program. Other
+schemes are refused. Explorer returns 1 even when it worked; this returns 0.
+Exit status: 0 done, 1 wrong usage or refused, 2 no such file, 3 tool missing
+or no WSL interop, 4 Windows did not take it.
+TXT
+            ;;
+        *) cat <<'TXT'
+Usage: xdg-open FILE | FOLDER | ADDRESS
+       (also the command in $BROWSER, which takes one address or .html file)
+
+Opens it on the Windows side: a folder in Explorer, a file with its Windows
+association, an address in the default browser. The program is started by its
+absolute path, with no shell: an address cannot run anything.
+
+Only http, https and mailto addresses are opened, and file: addresses of local
+files (percent-decoded). Control characters, a leading "-", other schemes
+(ms-*, javascript:, search-ms:, a file: address with a host name, ...) and
+files that Windows would run (exe, bat, cmd, ps1, vbs, js, msi, lnk, url,
+scr, hta, reg, ...) are refused.
+Exit status: 0 done, 1 wrong usage or refused, 2 no such file, 3 tool missing
+or no WSL interop, 4 Windows did not take it.
+TXT
+            ;;
+    esac
+}
+
+# --- main ----------------------------------------------------------------------------
+
+main() {
+    if [[ $MODE == explorer ]]; then
+        case ${1-} in --help | -h) usage; exit 0 ;; esac
+        explorer_main "$@"
+    fi
+    while (($# > 0)); do
+        case $1 in
+            --help | --manual) usage; exit 0 ;;
+            --version) echo "wei open (xdg-open compatible)"; exit 0 ;;
+            --) shift; break ;;
+            -?*) fail 1 "unknown option; see --help" ;;
+            *) break ;;
+        esac
+    done
+    (($# == 1)) || fail 1 "expects exactly one address, file or folder; see --help"
+    open_target "$1"
+}
+
+main "$@"

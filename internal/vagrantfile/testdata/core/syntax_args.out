@@ -1,0 +1,454 @@
+args.0.stmt [1, 2, [], 9, 5, 6, {}]
+args.0.blk [1, 2, [], 9, 5, 6, {}]
+args.0.interp "<[1, 2, [], 9, 5, 6, {}]>"
+args.1.stmt [1, 2, [3, 4], 5, 0, 6, {:z=>1}]
+args.1.blk [1, 2, [3, 4], 5, 0, 6, {:z=>1}]
+args.1.interp "<[1, 2, [3, 4], 5, 0, 6, {z: 1}]>"
+args.2.stmt [[1, 2], [1, 5]]
+args.2.blk [[1, 2], [1, 5]]
+args.2.interp "<[[1, 2], [1, 5]]>"
+args.3.stmt [[], [1], [1, 2], [3, 4], [[5]]]
+args.3.blk [[], [1], [1, 2], [3, 4], [[5]]]
+args.3.interp "<[[], [1], [1, 2], [3, 4], [[5]]]>"
+args.4.stmt [{}, {:a=>1}, {:b=>2}, {"s"=>1}]
+args.4.blk [{}, {:a=>1}, {:b=>2}, {"s"=>1}]
+args.4.interp "<[{}, {a: 1}, {b: 2}, {\"s\" => 1}]>"
+args.5.stmt [{:x=>1}, {}]
+args.5.blk [{:x=>1}, {}]
+args.5.interp "<[{x: 1}, {}]>"
+args.6.stmt :err
+args.6.blk :err
+args.6.interp "<err>"
+args.7.stmt [{}, {:x=>1}]
+args.7.blk [{}, {:x=>1}]
+args.7.interp "<[{}, {x: 1}]>"
+args.8.stmt [{:x=>1}, {}]
+args.8.blk [{:x=>1}, {}]
+args.8.interp "<[{x: 1}, {}]>"
+args.9.stmt [[1], {:x=>2}]
+args.9.blk [[1], {:x=>2}]
+args.9.interp "<[[1], {x: 2}]>"
+args.10.stmt [[{:x=>2}], {}]
+args.10.blk [[{:x=>2}], {}]
+args.10.interp "<[[{x: 2}], {}]>"
+args.11.stmt [{:x=>2}]
+args.11.blk [{:x=>2}]
+args.11.interp "<[{x: 2}]>"
+args.12.stmt [1, {:x=>2}]
+args.12.blk [1, {:x=>2}]
+args.12.interp "<[1, {x: 2}]>"
+args.13.stmt [1, {:x=>2}]
+args.13.blk [1, {:x=>2}]
+args.13.interp "<[1, {x: 2}]>"
+args.14.stmt [1, {:x=>2}]
+args.14.blk [1, {:x=>2}]
+args.14.interp "<[1, {x: 2}]>"
+args.15.stmt [1, 2]
+args.15.blk [1, 2]
+args.15.interp "<[1, 2]>"
+args.16.stmt :err
+args.16.blk :err
+args.16.interp "<err>"
+args.17.stmt 4
+args.17.blk 4
+args.17.interp "<4>"
+args.18.stmt [3, 3]
+args.18.blk [3, 3]
+args.18.interp "<[3, 3]>"
+args.19.stmt [1, 2]
+args.19.blk [1, 2]
+args.19.interp "<[1, 2]>"
+args.20.stmt [true, Proc, "A"]
+args.21.stmt 2
+args.21.blk 2
+args.21.interp "<2>"
+args.22.stmt 5
+args.22.blk 5
+args.22.interp "<5>"
+args.23.stmt 5
+args.23.blk 5
+args.23.interp "<5>"
+args.24.stmt [false, true]
+args.24.blk [false, true]
+args.24.interp "<[false, true]>"
+args.25.stmt 6
+args.25.blk 6
+args.25.interp "<6>"
+args.26.stmt [[1, 2], {:z=>3}, 4]
+args.26.blk [[1, 2], {:z=>3}, 4]
+args.26.interp "<[[1, 2], {z: 3}, 4]>"
+args.27.stmt [[1, 2], {:y=>3}]
+args.27.blk [[1, 2], {:y=>3}]
+args.27.interp "<[[1, 2], {y: 3}]>"
+args.28.stmt [1, 2]
+args.28.blk [1, 2]
+args.28.interp "<[1, 2]>"
+args.29.stmt [1, 2]
+args.29.blk [1, 2]
+args.29.interp "<[1, 2]>"
+args.30.stmt {:a=>1}
+args.30.blk {:a=>1}
+args.30.interp "<{a: 1}>"
+args.31.stmt 3
+args.31.blk 3
+args.31.interp "<3>"
+args.32.stmt [[1], {:z=>2}, 3]
+args.32.blk [[1], {:z=>2}, 3]
+args.32.interp "<[[1], {z: 2}, 3]>"
+args.33.stmt [1, 2, 3, 4]
+args.33.blk [1, 2, 3, 4]
+args.33.interp "<[1, 2, 3, 4]>"
+args.34.stmt [1, 2]
+args.34.blk [1, 2]
+args.34.interp "<[1, 2]>"
+args.35.stmt [[1, 1, 2, 2], [1, 2, 2, 3], [1, 2, 3, 4]]
+args.35.blk [[1, 1, 2, 2], [1, 2, 2, 3], [1, 2, 3, 4]]
+args.35.interp "<[[1, 1, 2, 2], [1, 2, 2, 3], [1, 2, 3, 4]]>"
+args.37.stmt [1, 2]
+args.37.blk [1, 2]
+args.37.interp "<[1, 2]>"
+args.38.stmt 5
+args.38.blk 5
+args.38.interp "<5>"
+args.39.stmt 8
+args.39.blk 8
+args.39.interp "<8>"
+args.40.stmt :s
+args.40.blk :s
+args.40.interp "<s>"
+args.41.stmt !! ArgumentError
+args.41.blk !! ArgumentError
+args.41.interp !! ArgumentError
+args.42.stmt !! ArgumentError
+args.42.blk !! ArgumentError
+args.42.interp !! ArgumentError
+args.43.stmt !! ArgumentError
+args.43.blk !! ArgumentError
+args.43.interp !! ArgumentError
+args.44.stmt !! ArgumentError
+args.44.blk !! ArgumentError
+args.44.interp !! ArgumentError
+args.45.stmt !! ArgumentError
+args.45.blk !! ArgumentError
+args.45.interp !! ArgumentError
+args.46.stmt :s
+args.46.blk :s
+args.46.interp "<s>"
+args.47.stmt !! ArgumentError
+args.47.blk !! ArgumentError
+args.47.interp !! ArgumentError
+args.48.stmt !! ArgumentError
+args.48.blk !! ArgumentError
+args.48.interp !! ArgumentError
+args.49.stmt !! ArgumentError
+args.49.blk !! ArgumentError
+args.49.interp !! ArgumentError
+args.50.stmt :s
+args.50.blk :s
+args.50.interp "<s>"
+args.51.stmt !! ArgumentError
+args.51.blk !! ArgumentError
+args.51.interp !! ArgumentError
+args.52.stmt !! ArgumentError
+args.52.blk !! ArgumentError
+args.52.interp !! ArgumentError
+args.53.stmt !! ArgumentError
+args.53.blk !! ArgumentError
+args.53.interp !! ArgumentError
+args.54.stmt {:x=>1, :y=>2}
+args.54.meth {:x=>1, :y=>2}
+args.54.blk {:x=>1, :y=>2}
+args.54.arg [0, 1, 2, {:x=>1, :y=>2}, 3, {:x=>1, :y=>2}]
+args.54.interp "<{x: 1, y: 2}>"
+args.54.lam {:x=>1, :y=>2}
+args.56.stmt !! ArgumentError
+args.56.blk !! ArgumentError
+args.56.interp !! ArgumentError
+args.57.stmt :s
+args.57.blk :s
+args.57.interp "<s>"
+args.58.stmt [1, 2]
+args.58.blk [1, 2]
+args.58.interp "<[1, 2]>"
+args.59.stmt [1, 2]
+args.59.blk [1, 2]
+args.59.interp "<[1, 2]>"
+args.60.stmt [1, 2]
+args.60.blk [1, 2]
+args.60.interp "<[1, 2]>"
+args.61.stmt [:p, 1]
+args.61.blk [:p, 1]
+args.61.interp "<[:p, 1]>"
+args.62.stmt :neg
+args.62.blk :neg
+args.62.interp "<neg>"
+args.63.stmt :not
+args.63.blk :not
+args.63.interp "<not>"
+args.64.stmt :m
+args.64.blk :m
+args.64.interp "<m>"
+args.65.stmt 0
+args.65.blk 0
+args.65.interp "<0>"
+args.67.stmt "x"
+args.67.blk "x"
+args.67.interp "<x>"
+args.69.stmt [2, 4]
+args.69.blk [2, 4]
+args.69.interp "<[2, 4]>"
+args.70.stmt 0
+args.70.blk 0
+args.70.interp "<0>"
+args.71.stmt []
+args.71.blk []
+args.71.interp "<[]>"
+args.72.stmt []
+args.72.blk []
+args.72.interp "<[]>"
+args.73.stmt []
+args.73.blk []
+args.73.interp "<[]>"
+args.74.stmt []
+args.74.blk []
+args.74.interp "<[]>"
+args.75.stmt [[:req, :a], [:opt, :b]]
+args.75.meth [[:req, :a], [:opt, :b]]
+args.75.blk [[:req, :a], [:opt, :b]]
+args.75.arg [0, 1, 2, [[:req, :a], [:opt, :b]], 3, [[:req, :a], [:opt, :b]]]
+args.75.interp "<[[:req, :a], [:opt, :b]]>"
+args.75.lam [[:req, :a], [:opt, :b]]
+args.76.stmt 1
+args.76.meth 1
+args.76.blk 1
+args.76.arg [0, 1, 2, 1, 3, 1]
+args.76.interp "<1>"
+args.76.lam 1
+args.77.stmt -2
+args.77.meth -2
+args.77.blk -2
+args.77.arg [0, 1, 2, -2, 3, -2]
+args.77.interp "<-2>"
+args.77.lam -2
+args.78.stmt -2
+args.78.meth -2
+args.78.blk -2
+args.78.arg [0, 1, 2, -2, 3, -2]
+args.78.interp "<-2>"
+args.78.lam -2
+args.82.stmt 0
+args.82.meth 0
+args.82.blk 0
+args.82.arg [0, 1, 2, 0, 3, 0]
+args.82.interp "<0>"
+args.82.lam 0
+args.83.stmt "wrong number of arguments (given 1, expected 0)"
+args.83.blk "wrong number of arguments (given 1, expected 0)"
+args.83.interp "<wrong number of arguments (given 1, expected 0)>"
+args.84.stmt :s
+args.84.blk :s
+args.84.interp "<s>"
+args.85.stmt "wrong number of arguments (given 1, expected 0)"
+args.85.blk "wrong number of arguments (given 1, expected 0)"
+args.85.interp "<wrong number of arguments (given 1, expected 0)>"
+args.86.stmt "wrong number of arguments (given 1, expected 0)"
+args.86.blk "wrong number of arguments (given 1, expected 0)"
+args.86.interp "<wrong number of arguments (given 1, expected 0)>"
+args.87.stmt "wrong number of arguments (given 1, expected 0)"
+args.87.blk "wrong number of arguments (given 1, expected 0)"
+args.87.interp "<wrong number of arguments (given 1, expected 0)>"
+args.88.stmt !! ArgumentError
+args.88.blk !! ArgumentError
+args.88.interp !! ArgumentError
+args.89.stmt !! ArgumentError
+args.89.blk !! ArgumentError
+args.89.interp !! ArgumentError
+args.90.stmt !! ArgumentError
+args.90.blk !! ArgumentError
+args.90.interp !! ArgumentError
+args.91.stmt !! ArgumentError
+args.91.blk !! ArgumentError
+args.91.interp !! ArgumentError
+args.92.stmt !! ArgumentError
+args.92.blk !! ArgumentError
+args.92.interp !! ArgumentError
+args.93.stmt !! ArgumentError
+args.93.blk !! ArgumentError
+args.93.interp !! ArgumentError
+args.94.stmt !! ArgumentError
+args.94.blk !! ArgumentError
+args.94.interp !! ArgumentError
+args.95.stmt !! NoMethodError
+args.95.blk !! NoMethodError
+args.95.interp !! NoMethodError
+args.96.stmt !! ArgumentError
+args.96.blk !! ArgumentError
+args.96.interp !! ArgumentError
+args.97.stmt [2, 4]
+args.97.meth [2, 4]
+args.97.blk [2, 4]
+args.97.arg [0, 1, 2, [2, 4], 3, [2, 4]]
+args.97.interp "<[2, 4]>"
+args.97.lam [2, 4]
+args.98.stmt !! ArgumentError
+args.98.blk !! ArgumentError
+args.98.interp !! ArgumentError
+args.99.stmt !! ArgumentError
+args.99.blk !! ArgumentError
+args.99.interp !! ArgumentError
+args.100.stmt !! ArgumentError
+args.100.blk !! ArgumentError
+args.100.interp !! ArgumentError
+args.101.stmt !! ArgumentError
+args.101.blk !! ArgumentError
+args.101.interp !! ArgumentError
+args.102.stmt !! ArgumentError
+args.102.blk !! ArgumentError
+args.102.interp !! ArgumentError
+args.103.stmt :s
+args.103.blk :s
+args.103.interp "<s>"
+args.104.stmt :s
+args.104.blk :s
+args.104.interp "<s>"
+args.105.stmt :s
+args.105.blk :s
+args.105.interp "<s>"
+args.106.stmt :s
+args.106.blk :s
+args.106.interp "<s>"
+args.107.stmt :s
+args.107.blk :s
+args.107.interp "<s>"
+args.108.stmt [[1, 0], [2, 1]]
+args.108.meth [[1, 0], [2, 1]]
+args.108.blk [[1, 0], [2, 1]]
+args.108.arg [0, 1, 2, [[1, 0], [2, 1]], 3, [[1, 0], [2, 1]]]
+args.108.interp "<[[1, 0], [2, 1]]>"
+args.108.lam [[1, 0], [2, 1]]
+args.109.stmt [3, 7]
+args.109.meth [3, 7]
+args.109.blk [3, 7]
+args.109.arg [0, 1, 2, [3, 7], 3, [3, 7]]
+args.109.interp "<[3, 7]>"
+args.109.lam [3, 7]
+args.110.stmt 6
+args.110.meth 6
+args.110.blk 6
+args.110.arg [0, 1, 2, 6, 3, 6]
+args.110.interp "<6>"
+args.110.lam 6
+args.111.stmt 6
+args.111.meth 6
+args.111.blk 6
+args.111.arg [0, 1, 2, 6, 3, 6]
+args.111.interp "<6>"
+args.111.lam 6
+args.112.stmt 16
+args.112.meth 16
+args.112.blk 16
+args.112.arg [0, 1, 2, 16, 3, 16]
+args.112.interp "<16>"
+args.112.lam 16
+args.113.stmt ["a", "bb"]
+args.113.meth ["a", "bb"]
+args.113.blk ["a", "bb"]
+args.113.arg [0, 1, 2, ["a", "bb"], 3, ["a", "bb"]]
+args.113.interp "<[\"a\", \"bb\"]>"
+args.113.lam ["a", "bb"]
+args.114.stmt [2, 4, 6]
+args.114.meth [2, 4, 6]
+args.114.blk [2, 4, 6]
+args.114.arg [0, 1, 2, [2, 4, 6], 3, [2, 4, 6]]
+args.114.interp "<[2, 4, 6]>"
+args.114.lam [2, 4, 6]
+args.115.stmt [2, 4, 6]
+args.115.meth [2, 4, 6]
+args.115.blk [2, 4, 6]
+args.115.arg [0, 1, 2, [2, 4, 6], 3, [2, 4, 6]]
+args.115.interp "<[2, 4, 6]>"
+args.115.lam [2, 4, 6]
+args.116.stmt [3, 7]
+args.116.meth [3, 7]
+args.116.blk [3, 7]
+args.116.arg [0, 1, 2, [3, 7], 3, [3, 7]]
+args.116.interp "<[3, 7]>"
+args.116.lam [3, 7]
+args.117.stmt [[1, 2], [3, 4]]
+args.117.meth [[1, 2], [3, 4]]
+args.117.blk [[1, 2], [3, 4]]
+args.117.arg [0, 1, 2, [[1, 2], [3, 4]], 3, [[1, 2], [3, 4]]]
+args.117.interp "<[[1, 2], [3, 4]]>"
+args.117.lam [[1, 2], [3, 4]]
+args.118.stmt [[1, 2], [3, 4]]
+args.118.meth [[1, 2], [3, 4]]
+args.118.blk [[1, 2], [3, 4]]
+args.118.arg [0, 1, 2, [[1, 2], [3, 4]], 3, [[1, 2], [3, 4]]]
+args.118.interp "<[[1, 2], [3, 4]]>"
+args.118.lam [[1, 2], [3, 4]]
+args.119.stmt 1
+args.119.meth 1
+args.119.blk 1
+args.119.arg [0, 1, 2, 1, 3, 1]
+args.119.interp "<1>"
+args.119.lam 1
+args.120.stmt 2
+args.120.meth 2
+args.120.blk 2
+args.120.arg [0, 1, 2, 2, 3, 2]
+args.120.interp "<2>"
+args.120.lam 2
+args.121.stmt 1
+args.121.meth 1
+args.121.blk 1
+args.121.arg [0, 1, 2, 1, 3, 1]
+args.121.interp "<1>"
+args.121.lam 1
+args.122.stmt 1
+args.122.meth 1
+args.122.blk 1
+args.122.arg [0, 1, 2, 1, 3, 1]
+args.122.interp "<1>"
+args.122.lam 1
+args.123.stmt 1
+args.123.meth 1
+args.123.blk 1
+args.123.arg [0, 1, 2, 1, 3, 1]
+args.123.interp "<1>"
+args.123.lam 1
+args.124.stmt [0, 2]
+args.124.meth [0, 2]
+args.124.blk [0, 2]
+args.124.arg [0, 1, 2, [0, 2], 3, [0, 2]]
+args.124.interp "<[0, 2]>"
+args.124.lam [0, 2]
+args.125.stmt [[4]]
+args.125.meth [[4]]
+args.125.blk [[4]]
+args.125.arg [0, 1, 2, [[4]], 3, [[4]]]
+args.125.interp "<[[4]]>"
+args.125.lam [[4]]
+args.126.stmt ["A", "B"]
+args.126.meth ["A", "B"]
+args.126.blk ["A", "B"]
+args.126.arg [0, 1, 2, ["A", "B"], 3, ["A", "B"]]
+args.126.interp "<[\"A\", \"B\"]>"
+args.126.lam ["A", "B"]
+args.127.stmt 5
+args.127.meth 5
+args.127.blk 5
+args.127.arg [0, 1, 2, 5, 3, 5]
+args.127.interp "<5>"
+args.127.lam 5
+args.128.stmt [[:a, 1]]
+args.128.meth [[:a, 1]]
+args.128.blk [[:a, 1]]
+args.128.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+args.128.interp "<[[:a, 1]]>"
+args.128.lam [[:a, 1]]
+args.129.stmt [[:a, 1]]
+args.129.meth [[:a, 1]]
+args.129.blk [[:a, 1]]
+args.129.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+args.129.interp "<[[:a, 1]]>"
+args.129.lam [[:a, 1]]

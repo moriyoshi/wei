@@ -1,0 +1,240 @@
+#!/bin/bash
+# Decides, at every boot, which UEFI firmware Incus uses for virtual machines
+# that have security.secureboot=false. Used by wei-firmware.service.
+#
+#   wei-firmware apply    make the decision and carry it out (the default)
+#   wei-firmware status   print what apply decided at this boot
+#
+# The problem: on an AMD processor, under the Microsoft hypervisor (every WSL
+# distribution), KVM fails when the guest's firmware enters System Management
+# Mode and the VM has memory above 4 GiB: "KVM: entry failed, hardware error
+# 0xffffffff", and the VM goes to the state ERROR. A q35 VM has memory above
+# 4 GiB from 2816 MiB on. The firmware that Incus ships (OVMF_CODE.4MB.fd) uses
+# SMM. Debian's ovmf package has a build without it (OVMF_CODE_4M.fd).
+#
+# What this does: it puts two symbolic links into Incus's firmware folder, so
+# that Incus's own lookup finds Debian's firmware for secureboot=false, and
+# removes them when they are not needed. How that works (Incus 7.7, the list
+# in internal/server/instance/drivers/edk2/driver_edk2.go):
+#   - Incus looks in $INCUS_EDK2_PATH (the folder below, set by Zabbly's own
+#     wrapper) before /usr/share/OVMF, and takes the first pair of files, in
+#     list order, that are both there.
+#   - Its first pair for secureboot=false is OVMF_CODE_4M.secboot.fd with
+#     OVMF_VARS_4M.fd; Zabbly's folder has neither. The names are Incus's, not
+#     ours: the link called OVMF_CODE_4M.secboot.fd points to the build WITHOUT
+#     secure boot. Nothing else looks for that pair with those two names.
+#   - The list for secure boot on (the default) needs OVMF_VARS_4M.secboot.fd,
+#     which is never provided here, so it still finds Zabbly's firmware as
+#     before. A VM with security.secureboot=true never runs without secure
+#     boot because of this.
+#   - A VM that already exists keeps the firmware of its NVRAM file name
+#     (OVMF_VARS.4MB.fd): it is not changed. See docs/install-wsl.md.
+#
+# Nothing of the Incus package is changed: only two new names are added, and
+# only when neither exists. A link is removed only when it is ours (it points to
+# the Debian file). If either name belongs to someone else (a later Incus
+# package that ships it), both of ours are removed and nothing is added.
+#
+# Settings: smm=auto|keep|off in /etc/wei/firmware.conf.
+#   auto (default)  the links when the CPU is AMD and the machine runs under the
+#                   Microsoft hypervisor, no links otherwise
+#   off             always the links (the firmware without SMM)
+#   keep            never the links (Incus's firmware, with SMM, as shipped)
+# The script never fails the boot: it logs and exits 0.
+#
+# For tests, the environment can name other places: FIRMWARE_CONF,
+# FIRMWARE_INCUS_DIR, FIRMWARE_DEBIAN_DIR, FIRMWARE_CPUINFO, FIRMWARE_STATE,
+# FIRMWARE_VM_DIRS.
+set -uo pipefail
+
+# The Incus version whose firmware lists were read for the names above. The
+# image build fails if the Incus it installs is another one (verify-tar.py), and
+# at run time another one is logged as a warning.
+REVIEWED_INCUS=7.7
+
+conf=${FIRMWARE_CONF:-/etc/wei/firmware.conf}
+incus_dir=${FIRMWARE_INCUS_DIR:-/opt/incus/share/qemu}
+debian_dir=${FIRMWARE_DEBIAN_DIR:-/usr/share/OVMF}
+cpuinfo=${FIRMWARE_CPUINFO:-/proc/cpuinfo}
+# Not in /run/wei: that is the RuntimeDirectory of weid.service, and systemd
+# deletes it whenever the daemon stops.
+state=${FIRMWARE_STATE:-/run/wei-firmware.state}
+vm_dirs=${FIRMWARE_VM_DIRS:-/var/lib/incus/virtual-machines}
+incus_version_file=${FIRMWARE_INCUS_VERSION:-/usr/lib/wei/incus-version}
+
+# name in Incus's folder -> file in Debian's
+names=(OVMF_CODE_4M.secboot.fd OVMF_VARS_4M.fd)
+targets=(OVMF_CODE_4M.fd OVMF_VARS_4M.fd)
+
+log() { echo "wei-firmware: $*" >&2; }
+
+write_state() { # write_state DECISION REASON
+    mkdir -p -- "$(dirname -- "$state")" 2>/dev/null || true
+    {
+        echo "smm=$mode"
+        echo "decision=$1"
+        echo "reason=$2"
+        [[ -z ${warning:-} ]] || echo "warning=$warning"
+    } >"$state" 2>/dev/null || true
+    log "$1: $2"
+    [[ -z ${warning:-} ]] || log "warning: $warning"
+}
+
+# read_mode prints the value of smm= in the settings file: the last line that
+# says it, nothing else is read (the file is not run as a script).
+read_mode() {
+    local line value=auto
+    [[ -r $conf ]] || { echo auto; return; }
+    while IFS= read -r line || [[ -n $line ]]; do
+        line=${line%%#*}
+        line=${line//[[:space:]]/}
+        case $line in
+            smm=*) value=${line#smm=} ;;
+        esac
+    done <"$conf"
+    echo "$value"
+}
+
+affected() {
+    local virt
+    virt=$(systemd-detect-virt --vm 2>/dev/null) || return 1
+    [[ $virt == microsoft ]] || return 1
+    grep -qm1 '^vendor_id[[:space:]]*:[[:space:]]*AuthenticAMD[[:space:]]*$' "$cpuinfo" 2>/dev/null
+}
+
+# is_ours NAME TARGET: NAME in Incus's folder is a link to Debian's TARGET.
+is_ours() {
+    [[ -L $incus_dir/$1 && $(readlink -- "$incus_dir/$1") == "$debian_dir/$2" ]]
+}
+
+# is_free NAME: nothing is there (not even a dangling link).
+is_free() { [[ ! -e $incus_dir/$1 && ! -L $incus_dir/$1 ]]; }
+
+remove_ours() {
+    local i
+    for i in "${!names[@]}"; do
+        if is_ours "${names[$i]}" "${targets[$i]}"; then
+            rm -f -- "${incus_dir:?}/${names[$i]}"
+        fi
+    done
+}
+
+# vms_with_our_nvram prints the VMs whose NVRAM file is the one of the firmware
+# the links gave them. Best effort: only VMs whose folder is visible.
+vms_with_our_nvram() {
+    local f
+    for f in "$vm_dirs"/*/OVMF_VARS_4M.fd; do
+        [[ -e $f || -L $f ]] || continue
+        basename -- "$(dirname -- "$f")"
+    done
+}
+
+add_links() {
+    local i tmp
+    for i in "${!names[@]}"; do
+        is_ours "${names[$i]}" "${targets[$i]}" && continue
+        tmp=$incus_dir/.${names[$i]}.new
+        rm -f -- "$tmp"
+        ln -s -- "$debian_dir/${targets[$i]}" "$tmp" && mv -T -- "$tmp" "$incus_dir/${names[$i]}" || return 1
+    done
+}
+
+main() {
+    local mode warning="" want=0 why i foreign="" vms
+    mode=$(read_mode)
+    # The version the image was built with, 1:7.7-debian13-... without the epoch.
+    local version=""
+    [[ -r $incus_version_file ]] && version=$(head -n1 -- "$incus_version_file")
+    version=${version#*:}
+    case $version in
+        "" | "$REVIEWED_INCUS" | "$REVIEWED_INCUS".* | "$REVIEWED_INCUS"-*) ;;
+        *) warning="the firmware names were checked for Incus $REVIEWED_INCUS and this is $version" ;;
+    esac
+    case $mode in
+        auto | keep | off) ;;
+        *)
+            log "$conf: smm=$mode is not auto, keep or off; using auto"
+            mode=auto
+            ;;
+    esac
+
+    if [[ ! -d $incus_dir ]]; then
+        write_state none "$incus_dir does not exist (Incus is not installed)"
+        return 0
+    fi
+
+    case $mode in
+        keep)
+            why="smm=keep"
+            ;;
+        off)
+            want=1
+            why="smm=off"
+            ;;
+        auto)
+            if affected; then
+                want=1
+                why="AMD processor under the Microsoft hypervisor"
+            else
+                why="not an AMD processor under the Microsoft hypervisor"
+            fi
+            ;;
+    esac
+
+    # Names that belong to someone else.
+    for i in "${!names[@]}"; do
+        if ! is_free "${names[$i]}" && ! is_ours "${names[$i]}" "${targets[$i]}"; then
+            foreign="$foreign ${names[$i]}"
+        fi
+    done
+
+    if ((want)); then
+        if [[ -n $foreign ]]; then
+            remove_ours
+            warning="the Incus folder has files of its own named$foreign: the links were not made"
+            write_state not-linked "$why, but the names are taken"
+            return 0
+        fi
+        for i in "${!targets[@]}"; do
+            if [[ ! -r $debian_dir/${targets[$i]} ]]; then
+                remove_ours
+                write_state not-linked "$why, but $debian_dir/${targets[$i]} is missing (the ovmf package is not installed)"
+                return 0
+            fi
+        done
+        if ! add_links; then
+            remove_ours
+            write_state not-linked "$why, but the links could not be made in $incus_dir"
+            return 0
+        fi
+        write_state linked "$why: virtual machines with security.secureboot=false use $debian_dir/${targets[0]} (no SMM)"
+        return 0
+    fi
+
+    remove_ours
+    vms=$(vms_with_our_nvram | tr '\n' ' ')
+    vms=${vms% }
+    if [[ -n $vms ]]; then
+        warning="these VMs were made with the firmware of the links and now fall back to Debian's secure boot build, which uses SMM: $vms (see docs/install-wsl.md)"
+    fi
+    write_state removed "$why"
+    return 0
+}
+
+status() {
+    if [[ -r $state ]]; then
+        cat -- "$state"
+    else
+        echo "no decision yet (wei-firmware.service has not run)"
+    fi
+    return 0
+}
+
+case ${1:-apply} in
+    apply) main ;;
+    status) status ;;
+    *)
+        echo "usage: wei-firmware [apply|status]" >&2
+        exit 2
+        ;;
+esac

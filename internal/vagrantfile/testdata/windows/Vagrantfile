@@ -1,0 +1,12 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "win/server"
+  config.vm.guest = :windows
+  config.vm.communicator = "winrm"
+  config.winrm.username = "admin"
+  config.winrm.password = "not kept"
+  config.winssh.username = "admin"
+  config.ssh.username = "builder"
+  config.vm.synced_folder "data", "C:/data"
+  config.vm.provision "shell", path: "setup.bat"
+  config.vm.provision "shell", inline: "Get-Date"
+end

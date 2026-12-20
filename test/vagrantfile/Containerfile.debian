@@ -1,0 +1,5 @@
+# Debian's own Ruby, for the Vagrantfile loader tests.
+FROM docker.io/library/debian:trixie
+RUN apt-get update -qq \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ruby ca-certificates \
+ && rm -rf /var/lib/apt/lists/*

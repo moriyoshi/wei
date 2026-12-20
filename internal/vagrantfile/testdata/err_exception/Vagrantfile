@@ -1,0 +1,8 @@
+require_relative "lib/boom"
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "x"
+  config.vm.define "web" do |web|
+    web.vm.hostname = Boom.name_for(nil)
+  end
+end

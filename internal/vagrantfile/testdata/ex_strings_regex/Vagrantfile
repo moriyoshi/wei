@@ -1,0 +1,37 @@
+# Regular expressions, $1, $~, gsub with blocks and hashes, symbols, frozen strings.
+# Hash#inspect differs between Ruby versions: write it out.
+def show(x)
+  case x
+  when Hash then "{" + x.map { |k, v| "#{show(k)}=>#{show(v)}" }.join(",") + "}"
+  when Array then "[" + x.map { |v| show(v) }.join(",") + "]"
+  else x.inspect
+  end
+end
+version = "release-2.31.4-rc1"
+if version =~ /(\d+)\.(\d+)\.(\d+)(?:-(\w+))?/
+  major, minor, patch, pre = $1.to_i, $2.to_i, $3.to_i, $4
+  full = $~[0]
+  before, after = $`, $'
+end
+m = version.match(/(?<maj>\d+)\.(?<min>\d+)/)
+named = [m[:maj], m["min"], m.pre_match, m.post_match]
+slug = "My Web_Server 01!".downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "")
+camel = "web_server_node".split("_").map.with_index { |w, i| i.zero? ? w : w.capitalize }.join
+ip = "192.168.7.15"
+octets = ip.scan(/\d+/).map(&:to_i)
+masked = ip.gsub(/(\d+)\.(\d+)$/) { "#{$1}.x" }
+swapped = "a1b2".gsub(/([a-z])(\d)/, '\2\1')
+tabled = "k=v;x=y".split(";").to_h { |kv| kv.split("=") }
+CONST = "frozen".freeze
+frozen = CONST.frozen?
+dup = CONST.dup << "!"
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  config.vm.hostname = slug
+  config.vm.provision "shell", name: "regex", inline: [major, minor, patch, pre.inspect, full, before, after].join(",")
+  config.vm.provision "shell", name: "named", inline: show(named)
+  config.vm.provision "shell", name: "misc", inline: [camel, octets.sum, masked, swapped, show(tabled), frozen, dup].join("|")
+  config.vm.provision "shell", name: "case", inline: (if ip.match?(/\A10\./) then "ten" elsif ip.match?(/\A192\.168\./) then "home" else "other" end)
+  config.vm.provision "shell", name: "tr", inline: "hello".tr("el", "ip").center(11, "*").succ
+  config.vm.provision "shell", name: "sym", inline: %i[a b].map(&:to_proc).size.to_s + :abc.to_s.upcase + :"x y".inspect
+end

@@ -1,0 +1,13 @@
+{
+  "error": {
+    "kind": "exit",
+    "class": "SystemExit",
+    "file": "$DIR/Vagrantfile",
+    "line": 4,
+    "message": "the Vagrantfile called exit (status 1)",
+    "backtrace": [
+      "$DIR/Vagrantfile:4"
+    ]
+  },
+  "output": "please set up the environment first\n"
+}

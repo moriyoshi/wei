@@ -1,0 +1,17 @@
+# Number formatting and ordering.
+sizes = { "small" => 1.5, "medium" => 3.25, "large" => 12, "huge" => 1e3, "tiny" => 0.125 }
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  sizes.sort_by { |name, gb| [-gb, name] }.each do |name, gb|
+    config.vm.define name do |m|
+      m.vm.provider "incus" do |p|
+        p.memory = (gb * 1024).to_i
+        p.cpus = [gb.ceil, 8].min
+      end
+      m.vm.provision "shell", inline: [gb, gb.to_s, gb.round(1), gb.floor, "%.2f" % gb, "%05.1f" % gb, "%e" % gb, gb.to_i.to_s(2), gb.to_r.class].join(" ")
+    end
+  end
+  config.vm.provision "shell", inline: [1e15, 1e-5, 100.0, 2**64, 10**20 / 3, 7.fdiv(2), -7 / 2, -7 % 3, 0.1 + 0.2, 1.23456789012345678, 3.14159.round(2), 2.5.round, 3.5.round].join(",")
+  config.vm.provision "shell", inline: [255.to_s(16), "ff".hex, "0b101".to_i(0), 1234567.to_s.reverse.scan(/\d{1,3}/).join(",").reverse, 12.digits.inspect, 10.divmod(3).inspect, (-10).divmod(3).inspect, 5.clamp(1, 3)].join(" ")
+  config.vm.provision "shell", inline: [[3, 1, 2].sort.inspect, %w[b A c].sort.inspect, %w[b A c].sort_by(&:downcase).inspect, [[2, "a"], [1, "b"]].min.inspect, { b: 1, a: 2 }.sort.to_h.keys.inspect, (1..10).step(3).to_a.inspect].join(" ")
+end

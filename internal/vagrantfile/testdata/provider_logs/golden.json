@@ -1,0 +1,61 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "quiet",
+        "line": 6,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "logs": false,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      },
+      {
+        "name": "said",
+        "line": 11,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "logs": true,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      },
+      {
+        "name": "bad",
+        "line": 13,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 15,
+        "setting": "config.vm.provider incus logs",
+        "message": "expected true or false, got \"yes\""
+      }
+    ]
+  }
+}

@@ -1,0 +1,1065 @@
+string.0.stmt "x\n  y\nz\n"
+string.0.meth "x\n  y\nz\n"
+string.0.blk "x\n  y\nz\n"
+string.0.arg [0, 1, 2, "x\n  y\nz\n", 3, "x\n  y\nz\n"]
+string.0.interp "<x\n  y\nz\n>"
+string.0.lam "x\n  y\nz\n"
+string.1.stmt "  x\n"
+string.1.meth "  x\n"
+string.1.blk "  x\n"
+string.1.arg [0, 1, 2, "  x\n", 3, "  x\n"]
+string.1.interp "<  x\n>"
+string.1.lam "  x\n"
+string.2.stmt "x\n"
+string.2.meth "x\n"
+string.2.blk "x\n"
+string.2.arg [0, 1, 2, "x\n", 3, "x\n"]
+string.2.interp "<x\n>"
+string.2.lam "x\n"
+string.3.stmt "a\#{1 + 1}b\n"
+string.3.meth "a\#{1 + 1}b\n"
+string.3.blk "a\#{1 + 1}b\n"
+string.3.arg [0, 1, 2, "a\#{1 + 1}b\n", 3, "a\#{1 + 1}b\n"]
+string.3.interp "<a\#{1 + 1}b\n>"
+string.3.lam "a\#{1 + 1}b\n"
+string.4.stmt "a\\\#{1}b\n"
+string.4.meth "a\\\#{1}b\n"
+string.4.blk "a\\\#{1}b\n"
+string.4.arg [0, 1, 2, "a\\\#{1}b\n", 3, "a\\\#{1}b\n"]
+string.4.interp "<a\\\#{1}b\n>"
+string.4.lam "a\\\#{1}b\n"
+string.5.stmt "q\n\n"
+string.5.meth "q\n\n"
+string.5.blk "q\n\n"
+string.5.arg [0, 1, 2, "q\n\n", 3, "q\n\n"]
+string.5.interp "<q\n\n>"
+string.5.lam "q\n\n"
+string.6.stmt "x\nz"
+string.6.meth "x\nz"
+string.6.blk "x\nz"
+string.6.arg [0, 1, 2, "x\nz", 3, "x\nz"]
+string.6.interp "<x\nz>"
+string.6.lam "x\nz"
+string.7.stmt ["a\n", "b\n"]
+string.7.meth ["a\n", "b\n"]
+string.7.blk ["a\n", "b\n"]
+string.7.arg [0, 1, 2, ["a\n", "b\n"], 3, ["a\n", "b\n"]]
+string.7.interp "<[\"a\\n\", \"b\\n\"]>"
+string.7.lam ["a\n", "b\n"]
+string.8.stmt "q\nk"
+string.8.blk "q\nk"
+string.8.interp "<q\nk>"
+string.9.stmt "ABC\n"
+string.9.meth "ABC\n"
+string.9.blk "ABC\n"
+string.9.arg [0, 1, 2, "ABC\n", 3, "ABC\n"]
+string.9.interp "<ABC\n>"
+string.9.lam "ABC\n"
+string.10.stmt "\tx\ny\n"
+string.10.meth "\tx\ny\n"
+string.10.blk "\tx\ny\n"
+string.10.arg [0, 1, 2, "\tx\ny\n", 3, "\tx\ny\n"]
+string.10.interp "<\tx\ny\n>"
+string.10.lam "\tx\ny\n"
+string.11.stmt "ab\n"
+string.11.meth "ab\n"
+string.11.blk "ab\n"
+string.11.arg [0, 1, 2, "ab\n", 3, "ab\n"]
+string.11.interp "<ab\n>"
+string.11.lam "ab\n"
+string.12.stmt ["a", "b"]
+string.12.meth ["a", "b"]
+string.12.blk ["a", "b"]
+string.12.arg [0, 1, 2, ["a", "b"], 3, ["a", "b"]]
+string.12.interp "<[\"a\", \"b\"]>"
+string.12.lam ["a", "b"]
+string.13.stmt "hi\n"
+string.13.meth "hi\n"
+string.13.blk "hi\n"
+string.13.arg [0, 1, 2, "hi\n", 3, "hi\n"]
+string.13.interp "<hi\n>"
+string.13.lam "hi\n"
+string.14.stmt "a\\nb"
+string.14.meth "a\\nb"
+string.14.blk "a\\nb"
+string.14.arg [0, 1, 2, "a\\nb", 3, "a\\nb"]
+string.14.interp "<a\\nb>"
+string.14.lam "a\\nb"
+string.15.stmt "a\nb"
+string.15.meth "a\nb"
+string.15.blk "a\nb"
+string.15.arg [0, 1, 2, "a\nb", 3, "a\nb"]
+string.15.interp "<a\nb>"
+string.15.lam "a\nb"
+string.16.stmt "a'b"
+string.16.meth "a'b"
+string.16.blk "a'b"
+string.16.arg [0, 1, 2, "a'b", 3, "a'b"]
+string.16.interp "<a'b>"
+string.16.lam "a'b"
+string.17.stmt "a\"b"
+string.17.meth "a\"b"
+string.17.blk "a\"b"
+string.17.arg [0, 1, 2, "a\"b", 3, "a\"b"]
+string.17.interp "<a\"b>"
+string.17.lam "a\"b"
+string.18.stmt "é"
+string.18.meth "é"
+string.18.blk "é"
+string.18.arg [0, 1, 2, "é", 3, "é"]
+string.18.interp "<é>"
+string.18.lam "é"
+string.19.stmt "A"
+string.19.meth "A"
+string.19.blk "A"
+string.19.arg [0, 1, 2, "A", 3, "A"]
+string.19.interp "<A>"
+string.19.lam "A"
+string.20.stmt "A"
+string.20.meth "A"
+string.20.blk "A"
+string.20.arg [0, 1, 2, "A", 3, "A"]
+string.20.interp "<A>"
+string.20.lam "A"
+string.21.stmt 27
+string.21.meth 27
+string.21.blk 27
+string.21.arg [0, 1, 2, 27, 3, 27]
+string.21.interp "<27>"
+string.21.lam 27
+string.22.stmt [225]
+string.22.meth [225]
+string.22.blk [225]
+string.22.arg [0, 1, 2, [225], 3, [225]]
+string.22.interp "<[225]>"
+string.22.lam [225]
+string.23.stmt 1
+string.23.meth 1
+string.23.blk 1
+string.23.arg [0, 1, 2, 1, 3, 1]
+string.23.interp "<1>"
+string.23.lam 1
+string.24.stmt "a"
+string.24.meth "a"
+string.24.blk "a"
+string.24.arg [0, 1, 2, "a", 3, "a"]
+string.24.interp "<a>"
+string.24.lam "a"
+string.25.stmt "\n"
+string.25.meth "\n"
+string.25.blk "\n"
+string.25.arg [0, 1, 2, "\n", 3, "\n"]
+string.25.interp "<\n>"
+string.25.lam "\n"
+string.26.stmt "a(b)c"
+string.26.meth "a(b)c"
+string.26.blk "a(b)c"
+string.26.arg [0, 1, 2, "a(b)c", 3, "a(b)c"]
+string.26.interp "<a(b)c>"
+string.26.lam "a(b)c"
+string.27.stmt "a1b"
+string.27.meth "a1b"
+string.27.blk "a1b"
+string.27.arg [0, 1, 2, "a1b", 3, "a1b"]
+string.27.interp "<a1b>"
+string.27.lam "a1b"
+string.28.stmt "x y"
+string.28.meth "x y"
+string.28.blk "x y"
+string.28.arg [0, 1, 2, "x y", 3, "x y"]
+string.28.interp "<x y>"
+string.28.lam "x y"
+string.29.stmt ["a", "b", "c"]
+string.29.meth ["a", "b", "c"]
+string.29.blk ["a", "b", "c"]
+string.29.arg [0, 1, 2, ["a", "b", "c"], 3, ["a", "b", "c"]]
+string.29.interp "<[\"a\", \"b\", \"c\"]>"
+string.29.lam ["a", "b", "c"]
+string.30.stmt ["a1", "b"]
+string.30.meth ["a1", "b"]
+string.30.blk ["a1", "b"]
+string.30.arg [0, 1, 2, ["a1", "b"], 3, ["a1", "b"]]
+string.30.interp "<[\"a1\", \"b\"]>"
+string.30.lam ["a1", "b"]
+string.31.stmt [:a, :b]
+string.31.meth [:a, :b]
+string.31.blk [:a, :b]
+string.31.arg [0, 1, 2, [:a, :b], 3, [:a, :b]]
+string.31.interp "<[:a, :b]>"
+string.31.lam [:a, :b]
+string.32.stmt [:a1, :b]
+string.32.meth [:a1, :b]
+string.32.blk [:a1, :b]
+string.32.arg [0, 1, 2, [:a1, :b], 3, [:a1, :b]]
+string.32.interp "<[:a1, :b]>"
+string.32.lam [:a1, :b]
+string.33.stmt :sym
+string.33.meth :sym
+string.33.blk :sym
+string.33.arg [0, 1, 2, :sym, 3, :sym]
+string.33.interp "<sym>"
+string.33.lam :sym
+string.34.stmt /a\/b/i
+string.34.meth /a\/b/i
+string.34.blk /a\/b/i
+string.34.arg [0, 1, 2, /a\/b/i, 3, /a\/b/i]
+string.34.interp "<(?i-mx:a\\/b)>"
+string.34.lam /a\/b/i
+string.35.stmt "hi\n"
+string.35.meth "hi\n"
+string.35.blk "hi\n"
+string.35.arg [0, 1, 2, "hi\n", 3, "hi\n"]
+string.35.interp "<hi\n>"
+string.35.lam "hi\n"
+string.36.stmt "ab"
+string.36.meth "ab"
+string.36.blk "ab"
+string.36.arg [0, 1, 2, "ab", 3, "ab"]
+string.36.interp "<ab>"
+string.36.lam "ab"
+string.37.stmt "ab\#{1}"
+string.37.meth "ab\#{1}"
+string.37.blk "ab\#{1}"
+string.37.arg [0, 1, 2, "ab\#{1}", 3, "ab\#{1}"]
+string.37.interp "<ab\#{1}>"
+string.37.lam "ab\#{1}"
+string.38.stmt "a\#{1}b"
+string.38.meth "a\#{1}b"
+string.38.blk "a\#{1}b"
+string.38.arg [0, 1, 2, "a\#{1}b", 3, "a\#{1}b"]
+string.38.interp "<a\#{1}b>"
+string.38.lam "a\#{1}b"
+string.39.stmt "12"
+string.39.meth "12"
+string.39.blk "12"
+string.39.arg [0, 1, 2, "12", 3, "12"]
+string.39.interp "<12>"
+string.39.lam "12"
+string.40.stmt ""
+string.40.meth ""
+string.40.blk ""
+string.40.arg [0, 1, 2, "", 3, ""]
+string.40.interp "<>"
+string.40.lam ""
+string.41.stmt "3"
+string.41.meth "3"
+string.41.blk "3"
+string.41.arg [0, 1, 2, "3", 3, "3"]
+string.41.interp "<3>"
+string.41.lam "3"
+string.42.stmt "4"
+string.42.meth "4"
+string.42.blk "4"
+string.42.arg [0, 1, 2, "4", 3, "4"]
+string.42.interp "<4>"
+string.42.lam "4"
+string.44.stmt "\#{'q'}"
+string.44.meth "\#{'q'}"
+string.44.blk "\#{'q'}"
+string.44.arg [0, 1, 2, "\#{'q'}", 3, "\#{'q'}"]
+string.44.interp "<\#{'q'}>"
+string.44.lam "\#{'q'}"
+string.45.stmt "ab"
+string.45.meth "ab"
+string.45.blk "ab"
+string.45.arg [0, 1, 2, "ab", 3, "ab"]
+string.45.interp "<ab>"
+string.45.lam "ab"
+string.47.stmt "\#{1}"
+string.47.meth "\#{1}"
+string.47.blk "\#{1}"
+string.47.arg [0, 1, 2, "\#{1}", 3, "\#{1}"]
+string.47.interp "<\#{1}>"
+string.47.lam "\#{1}"
+string.48.stmt "\\1"
+string.48.meth "\\1"
+string.48.blk "\\1"
+string.48.arg [0, 1, 2, "\\1", 3, "\\1"]
+string.48.interp "<\\1>"
+string.48.lam "\\1"
+string.49.stmt "#"
+string.49.meth "#"
+string.49.blk "#"
+string.49.arg [0, 1, 2, "#", 3, "#"]
+string.49.interp "<#>"
+string.49.lam "#"
+string.50.stmt "\#$"
+string.50.meth "\#$"
+string.50.blk "\#$"
+string.50.arg [0, 1, 2, "\#$", 3, "\#$"]
+string.50.interp "<\#$>"
+string.50.lam "\#$"
+string.51.stmt "\#@"
+string.51.meth "\#@"
+string.51.blk "\#@"
+string.51.arg [0, 1, 2, "\#@", 3, "\#@"]
+string.51.interp "<\#@>"
+string.51.lam "\#@"
+string.52.stmt "1 a"
+string.52.meth "1 a"
+string.52.blk "1 a"
+string.52.arg [0, 1, 2, "1 a", 3, "1 a"]
+string.52.interp "<1 a>"
+string.52.lam "1 a"
+string.53.stmt "003.1"
+string.53.meth "003.1"
+string.53.blk "003.1"
+string.53.arg [0, 1, 2, "003.1", 3, "003.1"]
+string.53.interp "<003.1>"
+string.53.lam "003.1"
+string.54.stmt "ff"
+string.54.meth "ff"
+string.54.blk "ff"
+string.54.arg [0, 1, 2, "ff", 3, "ff"]
+string.54.interp "<ff>"
+string.54.lam "ff"
+string.55.stmt "a    |"
+string.55.meth "a    |"
+string.55.blk "a    |"
+string.55.arg [0, 1, 2, "a    |", 3, "a    |"]
+string.55.interp "<a    |>"
+string.55.lam "a    |"
+string.56.stmt "+3"
+string.56.meth "+3"
+string.56.blk "+3"
+string.56.arg [0, 1, 2, "+3", 3, "+3"]
+string.56.interp "<+3>"
+string.56.lam "+3"
+string.57.stmt "1.234568e+04"
+string.57.meth "1.234568e+04"
+string.57.blk "1.234568e+04"
+string.57.arg [0, 1, 2, "1.234568e+04", 3, "1.234568e+04"]
+string.57.interp "<1.234568e+04>"
+string.57.lam "1.234568e+04"
+string.58.stmt "00000101"
+string.58.meth "00000101"
+string.58.blk "00000101"
+string.58.arg [0, 1, 2, "00000101", 3, "00000101"]
+string.58.interp "<00000101>"
+string.58.lam "00000101"
+string.59.stmt "A"
+string.59.meth "A"
+string.59.blk "A"
+string.59.arg [0, 1, 2, "A", 3, "A"]
+string.59.interp "<A>"
+string.59.lam "A"
+string.60.stmt "%"
+string.60.meth "%"
+string.60.blk "%"
+string.60.arg [0, 1, 2, "%", 3, "%"]
+string.60.interp "<%>"
+string.60.lam "%"
+string.61.stmt ""
+string.61.meth ""
+string.61.blk ""
+string.61.arg [0, 1, 2, "", 3, ""]
+string.61.interp "<>"
+string.61.lam ""
+string.62.stmt "nil"
+string.62.meth "nil"
+string.62.blk "nil"
+string.62.arg [0, 1, 2, "nil", 3, "nil"]
+string.62.interp "<nil>"
+string.62.lam "nil"
+string.63.stmt "1 2"
+string.63.meth "1 2"
+string.63.blk "1 2"
+string.63.arg [0, 1, 2, "1 2", 3, "1 2"]
+string.63.interp "<1 2>"
+string.63.lam "1 2"
+string.64.stmt "  1|2  |"
+string.64.meth "  1|2  |"
+string.64.blk "  1|2  |"
+string.64.arg [0, 1, 2, "  1|2  |", 3, "  1|2  |"]
+string.64.interp "<  1|2  |>"
+string.64.lam "  1|2  |"
+string.65.stmt "abc"
+string.65.meth "abc"
+string.65.blk "abc"
+string.65.arg [0, 1, 2, "abc", 3, "abc"]
+string.65.interp "<abc>"
+string.65.lam "abc"
+string.66.stmt "a and b"
+string.66.meth "a and b"
+string.66.blk "a and b"
+string.66.arg [0, 1, 2, "a and b", 3, "a and b"]
+string.66.interp "<a and b>"
+string.66.lam "a and b"
+string.67.stmt "b a"
+string.67.meth "b a"
+string.67.blk "b a"
+string.67.arg [0, 1, 2, "b a", 3, "b a"]
+string.67.interp "<b a>"
+string.67.lam "b a"
+string.68.stmt "b"
+string.68.meth "b"
+string.68.blk "b"
+string.68.arg [0, 1, 2, "b", 3, "b"]
+string.68.interp "<b>"
+string.68.lam "b"
+string.69.stmt "bc"
+string.69.meth "bc"
+string.69.blk "bc"
+string.69.arg [0, 1, 2, "bc", 3, "bc"]
+string.69.interp "<bc>"
+string.69.lam "bc"
+string.70.stmt "bc"
+string.70.meth "bc"
+string.70.blk "bc"
+string.70.arg [0, 1, 2, "bc", 3, "bc"]
+string.70.interp "<bc>"
+string.70.lam "bc"
+string.71.stmt "bc"
+string.71.meth "bc"
+string.71.blk "bc"
+string.71.arg [0, 1, 2, "bc", 3, "bc"]
+string.71.interp "<bc>"
+string.71.lam "bc"
+string.72.stmt nil
+string.72.meth nil
+string.72.blk nil
+string.72.arg [0, 1, 2, nil, 3, nil]
+string.72.interp "<>"
+string.72.lam nil
+string.73.stmt "b"
+string.73.meth "b"
+string.73.blk "b"
+string.73.arg [0, 1, 2, "b", 3, "b"]
+string.73.interp "<b>"
+string.73.lam "b"
+string.74.stmt "bc"
+string.74.meth "bc"
+string.74.blk "bc"
+string.74.arg [0, 1, 2, "bc", 3, "bc"]
+string.74.interp "<bc>"
+string.74.lam "bc"
+string.75.stmt "b"
+string.75.meth "b"
+string.75.blk "b"
+string.75.arg [0, 1, 2, "b", 3, "b"]
+string.75.interp "<b>"
+string.75.lam "b"
+string.76.stmt 5
+string.76.meth 5
+string.76.blk 5
+string.76.arg [0, 1, 2, 5, 3, 5]
+string.76.interp "<5>"
+string.76.lam 5
+string.77.stmt 6
+string.77.meth 6
+string.77.blk 6
+string.77.arg [0, 1, 2, 6, 3, 6]
+string.77.interp "<6>"
+string.77.lam 6
+string.78.stmt "olléh"
+string.78.meth "olléh"
+string.78.blk "olléh"
+string.78.arg [0, 1, 2, "olléh", 3, "olléh"]
+string.78.interp "<olléh>"
+string.78.lam "olléh"
+string.79.stmt "HÉLLO"
+string.79.meth "HÉLLO"
+string.79.blk "HÉLLO"
+string.79.arg [0, 1, 2, "HÉLLO", 3, "HÉLLO"]
+string.79.interp "<HÉLLO>"
+string.79.lam "HÉLLO"
+string.80.stmt ["日", "本", "語"]
+string.80.meth ["日", "本", "語"]
+string.80.blk ["日", "本", "語"]
+string.80.arg [0, 1, 2, ["日", "本", "語"], 3, ["日", "本", "語"]]
+string.80.interp "<[\"日\", \"本\", \"語\"]>"
+string.80.lam ["日", "本", "語"]
+string.81.stmt "本"
+string.81.meth "本"
+string.81.blk "本"
+string.81.arg [0, 1, 2, "本", 3, "本"]
+string.81.interp "<本>"
+string.81.lam "本"
+string.82.stmt 9
+string.82.meth 9
+string.82.blk 9
+string.82.arg [0, 1, 2, 9, 3, 9]
+string.82.interp "<9>"
+string.82.lam 9
+string.83.stmt 97
+string.83.meth 97
+string.83.blk 97
+string.83.arg [0, 1, 2, 97, 3, 97]
+string.83.interp "<97>"
+string.83.lam 97
+string.84.stmt "é"
+string.84.meth "é"
+string.84.blk "é"
+string.84.arg [0, 1, 2, "é", 3, "é"]
+string.84.interp "<é>"
+string.84.lam "é"
+string.85.stmt [233]
+string.85.meth [233]
+string.85.blk [233]
+string.85.arg [0, 1, 2, [233], 3, [233]]
+string.85.interp "<[233]>"
+string.85.lam [233]
+string.86.stmt 2
+string.86.meth 2
+string.86.blk 2
+string.86.arg [0, 1, 2, 2, 3, 2]
+string.86.interp "<2>"
+string.86.lam 2
+string.87.stmt "abd"
+string.87.meth "abd"
+string.87.blk "abd"
+string.87.arg [0, 1, 2, "abd", 3, "abd"]
+string.87.interp "<abd>"
+string.87.lam "abd"
+string.88.stmt "ba"
+string.88.meth "ba"
+string.88.blk "ba"
+string.88.arg [0, 1, 2, "ba", 3, "ba"]
+string.88.interp "<ba>"
+string.88.lam "ba"
+string.89.stmt "aaa"
+string.89.meth "aaa"
+string.89.blk "aaa"
+string.89.arg [0, 1, 2, "aaa", 3, "aaa"]
+string.89.interp "<aaa>"
+string.89.lam "aaa"
+string.90.stmt "b0"
+string.90.meth "b0"
+string.90.blk "b0"
+string.90.arg [0, 1, 2, "b0", 3, "b0"]
+string.90.interp "<b0>"
+string.90.lam "b0"
+string.91.stmt "AAa"
+string.91.meth "AAa"
+string.91.blk "AAa"
+string.91.arg [0, 1, 2, "AAa", 3, "AAa"]
+string.91.interp "<AAa>"
+string.91.lam "AAa"
+string.92.stmt "."
+string.92.meth "."
+string.92.blk "."
+string.92.arg [0, 1, 2, ".", 3, "."]
+string.92.interp "<.>"
+string.92.lam "."
+string.93.stmt ["a", "b", "c", "d"]
+string.93.meth ["a", "b", "c", "d"]
+string.93.blk ["a", "b", "c", "d"]
+string.93.arg [0, 1, 2, ["a", "b", "c", "d"], 3, ["a", "b", "c", "d"]]
+string.93.interp "<[\"a\", \"b\", \"c\", \"d\"]>"
+string.93.lam ["a", "b", "c", "d"]
+string.94.stmt ["a", "b", "", "c"]
+string.94.meth ["a", "b", "", "c"]
+string.94.blk ["a", "b", "", "c"]
+string.94.arg [0, 1, 2, ["a", "b", "", "c"], 3, ["a", "b", "", "c"]]
+string.94.interp "<[\"a\", \"b\", \"\", \"c\"]>"
+string.94.lam ["a", "b", "", "c"]
+string.95.stmt ["a", "b", "", "c", "", ""]
+string.95.meth ["a", "b", "", "c", "", ""]
+string.95.blk ["a", "b", "", "c", "", ""]
+string.95.arg [0, 1, 2, ["a", "b", "", "c", "", ""], 3, ["a", "b", "", "c", "", ""]]
+string.95.interp "<[\"a\", \"b\", \"\", \"c\", \"\", \"\"]>"
+string.95.lam ["a", "b", "", "c", "", ""]
+string.96.stmt ["a", "b", "c"]
+string.96.meth ["a", "b", "c"]
+string.96.blk ["a", "b", "c"]
+string.96.arg [0, 1, 2, ["a", "b", "c"], 3, ["a", "b", "c"]]
+string.96.interp "<[\"a\", \"b\", \"c\"]>"
+string.96.lam ["a", "b", "c"]
+string.97.stmt ["a", "b"]
+string.97.meth ["a", "b"]
+string.97.blk ["a", "b"]
+string.97.arg [0, 1, 2, ["a", "b"], 3, ["a", "b"]]
+string.97.interp "<[\"a\", \"b\"]>"
+string.97.lam ["a", "b"]
+string.98.stmt ["a", "b"]
+string.98.meth ["a", "b"]
+string.98.blk ["a", "b"]
+string.98.arg [0, 1, 2, ["a", "b"], 3, ["a", "b"]]
+string.98.interp "<[\"a\", \"b\"]>"
+string.98.lam ["a", "b"]
+string.99.stmt ["a", "b c"]
+string.99.meth ["a", "b c"]
+string.99.blk ["a", "b c"]
+string.99.arg [0, 1, 2, ["a", "b c"], 3, ["a", "b c"]]
+string.99.interp "<[\"a\", \"b c\"]>"
+string.99.lam ["a", "b c"]
+string.100.stmt ["a", "b", "c"]
+string.100.meth ["a", "b", "c"]
+string.100.blk ["a", "b", "c"]
+string.100.arg [0, 1, 2, ["a", "b", "c"], 3, ["a", "b", "c"]]
+string.100.interp "<[\"a\", \"b\", \"c\"]>"
+string.100.lam ["a", "b", "c"]
+string.101.stmt ["a1", "b2"]
+string.101.meth ["a1", "b2"]
+string.101.blk ["a1", "b2"]
+string.101.arg [0, 1, 2, ["a1", "b2"], 3, ["a1", "b2"]]
+string.101.interp "<[\"a1\", \"b2\"]>"
+string.101.lam ["a1", "b2"]
+string.102.stmt [["a", "1"], ["b", "2"]]
+string.102.meth [["a", "1"], ["b", "2"]]
+string.102.blk [["a", "1"], ["b", "2"]]
+string.102.arg [0, 1, 2, [["a", "1"], ["b", "2"]], 3, [["a", "1"], ["b", "2"]]]
+string.102.interp "<[[\"a\", \"1\"], [\"b\", \"2\"]]>"
+string.102.lam [["a", "1"], ["b", "2"]]
+string.103.stmt "heLlo"
+string.103.meth "heLlo"
+string.103.blk "heLlo"
+string.103.arg [0, 1, 2, "heLlo", 3, "heLlo"]
+string.103.interp "<heLlo>"
+string.103.lam "heLlo"
+string.104.stmt "heLLo"
+string.104.meth "heLLo"
+string.104.blk "heLLo"
+string.104.arg [0, 1, 2, "heLLo", 3, "heLLo"]
+string.104.interp "<heLLo>"
+string.104.lam "heLLo"
+string.105.stmt "hexxo"
+string.105.meth "hexxo"
+string.105.blk "hexxo"
+string.105.arg [0, 1, 2, "hexxo", 3, "hexxo"]
+string.105.interp "<hexxo>"
+string.105.lam "hexxo"
+string.106.stmt "he<l><l>o"
+string.106.meth "he<l><l>o"
+string.106.blk "he<l><l>o"
+string.106.arg [0, 1, 2, "he<l><l>o", 3, "he<l><l>o"]
+string.106.interp "<he<l><l>o>"
+string.106.lam "he<l><l>o"
+string.107.stmt "heLLo"
+string.107.meth "heLLo"
+string.107.blk "heLLo"
+string.107.arg [0, 1, 2, "heLLo", 3, "heLLo"]
+string.107.interp "<heLLo>"
+string.107.lam "heLLo"
+string.108.stmt "hippo"
+string.108.meth "hippo"
+string.108.blk "hippo"
+string.108.arg [0, 1, 2, "hippo", 3, "hippo"]
+string.108.interp "<hippo>"
+string.108.lam "hippo"
+string.109.stmt "heo"
+string.109.meth "heo"
+string.109.blk "heo"
+string.109.arg [0, 1, 2, "heo", 3, "heo"]
+string.109.interp "<heo>"
+string.109.lam "heo"
+string.110.stmt "helo"
+string.110.meth "helo"
+string.110.blk "helo"
+string.110.arg [0, 1, 2, "helo", 3, "helo"]
+string.110.interp "<helo>"
+string.110.lam "helo"
+string.111.stmt 2
+string.111.meth 2
+string.111.blk 2
+string.111.arg [0, 1, 2, 2, 3, 2]
+string.111.interp "<2>"
+string.111.lam 2
+string.112.stmt "Hello world"
+string.112.meth "Hello world"
+string.112.blk "Hello world"
+string.112.arg [0, 1, 2, "Hello world", 3, "Hello world"]
+string.112.interp "<Hello world>"
+string.112.lam "Hello world"
+string.113.stmt "hELLO"
+string.113.meth "hELLO"
+string.113.blk "hELLO"
+string.113.arg [0, 1, 2, "hELLO", 3, "hELLO"]
+string.113.interp "<hELLO>"
+string.113.lam "hELLO"
+string.114.stmt "***hello***"
+string.114.meth "***hello***"
+string.114.blk "***hello***"
+string.114.arg [0, 1, 2, "***hello***", 3, "***hello***"]
+string.114.interp "<***hello***>"
+string.114.lam "***hello***"
+string.115.stmt "hello..."
+string.115.meth "hello..."
+string.115.blk "hello..."
+string.115.arg [0, 1, 2, "hello...", 3, "hello..."]
+string.115.interp "<hello...>"
+string.115.lam "hello..."
+string.116.stmt "   hello"
+string.116.meth "   hello"
+string.116.blk "   hello"
+string.116.arg [0, 1, 2, "   hello", 3, "   hello"]
+string.116.interp "<   hello>"
+string.116.lam "   hello"
+string.117.stmt "hi"
+string.117.meth "hi"
+string.117.blk "hi"
+string.117.arg [0, 1, 2, "hi", 3, "hi"]
+string.117.interp "<hi>"
+string.117.lam "hi"
+string.118.stmt "hi"
+string.118.meth "hi"
+string.118.blk "hi"
+string.118.arg [0, 1, 2, "hi", 3, "hi"]
+string.118.interp "<hi>"
+string.118.lam "hi"
+string.119.stmt true
+string.119.meth true
+string.119.blk true
+string.119.arg [0, 1, 2, true, 3, true]
+string.119.interp "<true>"
+string.119.lam true
+string.120.stmt true
+string.120.meth true
+string.120.blk true
+string.120.arg [0, 1, 2, true, 3, true]
+string.120.interp "<true>"
+string.120.lam true
+string.121.stmt 2
+string.121.meth 2
+string.121.blk 2
+string.121.arg [0, 1, 2, 2, 3, 2]
+string.121.interp "<2>"
+string.121.lam 2
+string.122.stmt 3
+string.122.meth 3
+string.122.blk 3
+string.122.arg [0, 1, 2, 3, 3, 3]
+string.122.interp "<3>"
+string.122.lam 3
+string.123.stmt true
+string.123.meth true
+string.123.blk true
+string.123.arg [0, 1, 2, true, 3, true]
+string.123.interp "<true>"
+string.123.lam true
+string.124.stmt -1
+string.124.meth -1
+string.124.blk -1
+string.124.arg [0, 1, 2, -1, 3, -1]
+string.124.interp "<-1>"
+string.124.lam -1
+string.125.stmt "aaa"
+string.125.meth "aaa"
+string.125.blk "aaa"
+string.125.arg [0, 1, 2, "aaa", 3, "aaa"]
+string.125.interp "<aaa>"
+string.125.lam "aaa"
+string.126.stmt "ab"
+string.126.meth "ab"
+string.126.blk "ab"
+string.126.arg [0, 1, 2, "ab", 3, "ab"]
+string.126.interp "<ab>"
+string.126.lam "ab"
+string.127.stmt ["a", "b", "c"]
+string.127.meth ["a", "b", "c"]
+string.127.blk ["a", "b", "c"]
+string.127.arg [0, 1, 2, ["a", "b", "c"], 3, ["a", "b", "c"]]
+string.127.interp "<[\"a\", \"b\", \"c\"]>"
+string.127.lam ["a", "b", "c"]
+string.128.stmt ["ab\\ncd"]
+string.128.meth ["ab\\ncd"]
+string.128.blk ["ab\\ncd"]
+string.128.arg [0, 1, 2, ["ab\\ncd"], 3, ["ab\\ncd"]]
+string.128.interp "<[\"ab\\\\ncd\"]>"
+string.128.lam ["ab\\ncd"]
+string.129.stmt ["ab\\ncd"]
+string.129.meth ["ab\\ncd"]
+string.129.blk ["ab\\ncd"]
+string.129.arg [0, 1, 2, ["ab\\ncd"], 3, ["ab\\ncd"]]
+string.129.interp "<[\"ab\\\\ncd\"]>"
+string.129.lam ["ab\\ncd"]
+string.130.stmt true
+string.130.meth true
+string.130.blk true
+string.130.arg [0, 1, 2, true, 3, true]
+string.130.interp "<true>"
+string.130.lam true
+string.131.stmt false
+string.131.meth false
+string.131.blk false
+string.131.arg [0, 1, 2, false, 3, false]
+string.131.interp "<false>"
+string.131.lam false
+string.132.stmt false
+string.132.meth false
+string.132.blk false
+string.132.arg [0, 1, 2, false, 3, false]
+string.132.interp "<false>"
+string.132.lam false
+string.133.stmt "UTF-8"
+string.133.meth "UTF-8"
+string.133.blk "UTF-8"
+string.133.arg [0, 1, 2, "UTF-8", 3, "UTF-8"]
+string.133.interp "<UTF-8>"
+string.133.lam "UTF-8"
+string.134.stmt true
+string.134.meth true
+string.134.blk true
+string.134.arg [0, 1, 2, true, 3, true]
+string.134.interp "<true>"
+string.134.lam true
+string.135.stmt 294
+string.135.meth 294
+string.135.blk 294
+string.135.arg [0, 1, 2, 294, 3, 294]
+string.135.interp "<294>"
+string.135.lam 294
+string.137.stmt "sym"
+string.137.meth "sym"
+string.137.blk "sym"
+string.137.arg [0, 1, 2, "sym", 3, "sym"]
+string.137.interp "<sym>"
+string.137.lam "sym"
+string.138.stmt :abc
+string.138.meth :abc
+string.138.blk :abc
+string.138.arg [0, 1, 2, :abc, 3, :abc]
+string.138.interp "<abc>"
+string.138.lam :abc
+string.139.stmt ":\"with space\""
+string.139.meth ":\"with space\""
+string.139.blk ":\"with space\""
+string.139.arg [0, 1, 2, ":\"with space\"", 3, ":\"with space\""]
+string.139.interp "<:\"with space\">"
+string.139.lam ":\"with space\""
+string.140.stmt 10.5
+string.140.meth 10.5
+string.140.blk 10.5
+string.140.arg [0, 1, 2, 10.5, 3, 10.5]
+string.140.interp "<10.5>"
+string.140.lam 10.5
+string.141.stmt 31
+string.141.meth 31
+string.141.blk 31
+string.141.arg [0, 1, 2, 31, 3, 31]
+string.141.interp "<31>"
+string.141.lam 31
+string.142.stmt 511
+string.142.meth 511
+string.142.blk 511
+string.142.arg [0, 1, 2, 511, 3, 511]
+string.142.interp "<511>"
+string.142.lam 511
+string.143.stmt 12
+string.143.meth 12
+string.143.blk 12
+string.143.arg [0, 1, 2, 12, 3, 12]
+string.143.interp "<12>"
+string.143.lam 12
+string.144.stmt 0
+string.144.meth 0
+string.144.blk 0
+string.144.arg [0, 1, 2, 0, 3, 0]
+string.144.interp "<0>"
+string.144.lam 0
+string.145.stmt 1000.0
+string.145.meth 1000.0
+string.145.blk 1000.0
+string.145.arg [0, 1, 2, 1000.0, 3, 1000.0]
+string.145.interp "<1000.0>"
+string.145.lam 1000.0
+string.146.stmt 1000
+string.146.meth 1000
+string.146.blk 1000
+string.146.arg [0, 1, 2, 1000, 3, 1000]
+string.146.interp "<1000>"
+string.146.lam 1000
+string.147.stmt 12
+string.147.meth 12
+string.147.blk 12
+string.147.arg [0, 1, 2, 12, 3, 12]
+string.147.interp "<12>"
+string.147.lam 12
+string.148.stmt 35
+string.148.meth 35
+string.148.blk 35
+string.148.arg [0, 1, 2, 35, 3, 35]
+string.148.interp "<35>"
+string.148.lam 35
+string.149.stmt 5
+string.149.meth 5
+string.149.blk 5
+string.149.arg [0, 1, 2, 5, 3, 5]
+string.149.interp "<5>"
+string.149.lam 5
+string.153.stmt "\"abc\""
+string.153.meth "\"abc\""
+string.153.blk "\"abc\""
+string.153.arg [0, 1, 2, "\"abc\"", 3, "\"abc\""]
+string.153.interp "<\"abc\">"
+string.153.lam "\"abc\""
+string.154.stmt "\"a\\tb\""
+string.154.meth "\"a\\tb\""
+string.154.blk "\"a\\tb\""
+string.154.arg [0, 1, 2, "\"a\\tb\"", 3, "\"a\\tb\""]
+string.154.interp "<\"a\\tb\">"
+string.154.lam "\"a\\tb\""
+string.155.stmt "\"\\u0001\""
+string.155.meth "\"\\u0001\""
+string.155.blk "\"\\u0001\""
+string.155.arg [0, 1, 2, "\"\\u0001\"", 3, "\"\\u0001\""]
+string.155.interp "<\"\\u0001\">"
+string.155.lam "\"\\u0001\""
+string.156.stmt "\"é\""
+string.156.meth "\"é\""
+string.156.blk "\"é\""
+string.156.arg [0, 1, 2, "\"é\"", 3, "\"é\""]
+string.156.interp "<\"é\">"
+string.156.lam "\"é\""
+string.157.stmt "\"\\xFF\""
+string.157.meth "\"\\xFF\""
+string.157.blk "\"\\xFF\""
+string.157.arg [0, 1, 2, "\"\\xFF\"", 3, "\"\\xFF\""]
+string.157.interp "<\"\\xFF\">"
+string.157.lam "\"\\xFF\""
+string.158.stmt "\"a\\\"b\""
+string.158.meth "\"a\\\"b\""
+string.158.blk "\"a\\\"b\""
+string.158.arg [0, 1, 2, "\"a\\\"b\"", 3, "\"a\\\"b\""]
+string.158.interp "<\"a\\\"b\">"
+string.158.lam "\"a\\\"b\""
+string.159.stmt "\"a#b\""
+string.159.meth "\"a#b\""
+string.159.blk "\"a#b\""
+string.159.arg [0, 1, 2, "\"a#b\"", 3, "\"a#b\""]
+string.159.interp "<\"a#b\">"
+string.159.lam "\"a#b\""
+string.160.stmt "\"a\\\\\\\#{b\""
+string.160.meth "\"a\\\\\\\#{b\""
+string.160.blk "\"a\\\\\\\#{b\""
+string.160.arg [0, 1, 2, "\"a\\\\\\\#{b\"", 3, "\"a\\\\\\\#{b\""]
+string.160.interp "<\"a\\\\\\\#{b\">"
+string.160.lam "\"a\\\\\\\#{b\""
+string.161.stmt "\"a\\\\\\\#$b\""
+string.161.meth "\"a\\\\\\\#$b\""
+string.161.blk "\"a\\\\\\\#$b\""
+string.161.arg [0, 1, 2, "\"a\\\\\\\#$b\"", 3, "\"a\\\\\\\#$b\""]
+string.161.interp "<\"a\\\\\\\#$b\">"
+string.161.lam "\"a\\\\\\\#$b\""
+string.162.stmt ":a"
+string.162.meth ":a"
+string.162.blk ":a"
+string.162.arg [0, 1, 2, ":a", 3, ":a"]
+string.162.interp "<:a>"
+string.162.lam ":a"
+string.163.stmt ":\"a b\""
+string.163.meth ":\"a b\""
+string.163.blk ":\"a b\""
+string.163.arg [0, 1, 2, ":\"a b\"", 3, ":\"a b\""]
+string.163.interp "<:\"a b\">"
+string.163.lam ":\"a b\""
+string.164.stmt ":\"a\\\#{1}\""
+string.164.meth ":\"a\\\#{1}\""
+string.164.blk ":\"a\\\#{1}\""
+string.164.arg [0, 1, 2, ":\"a\\\#{1}\"", 3, ":\"a\\\#{1}\""]
+string.164.interp "<:\"a\\\#{1}\">"
+string.164.lam ":\"a\\\#{1}\""
+string.165.stmt ":a?"
+string.165.meth ":a?"
+string.165.blk ":a?"
+string.165.arg [0, 1, 2, ":a?", 3, ":a?"]
+string.165.interp "<:a?>"
+string.165.lam ":a?"
+string.166.stmt ":[]="
+string.166.meth ":[]="
+string.166.blk ":[]="
+string.166.arg [0, 1, 2, ":[]=", 3, ":[]="]
+string.166.interp "<:[]=>"
+string.166.lam ":[]="
+string.167.stmt ":+"
+string.167.meth ":+"
+string.167.blk ":+"
+string.167.arg [0, 1, 2, ":+", 3, ":+"]
+string.167.interp "<:+>"
+string.167.lam ":+"
+string.168.stmt ":\"9a\""
+string.168.meth ":\"9a\""
+string.168.blk ":\"9a\""
+string.168.arg [0, 1, 2, ":\"9a\"", 3, ":\"9a\""]
+string.168.interp "<:\"9a\">"
+string.168.lam ":\"9a\""
+string.169.stmt ":a="
+string.169.meth ":a="
+string.169.blk ":a="
+string.169.arg [0, 1, 2, ":a=", 3, ":a="]
+string.169.interp "<:a=>"
+string.169.lam ":a="
+string.170.stmt ":=="
+string.170.meth ":=="
+string.170.blk ":=="
+string.170.arg [0, 1, 2, ":==", 3, ":=="]
+string.170.interp "<:==>"
+string.170.lam ":=="
+string.171.stmt ":!"
+string.171.meth ":!"
+string.171.blk ":!"
+string.171.arg [0, 1, 2, ":!", 3, ":!"]
+string.171.interp "<:!>"
+string.171.lam ":!"
+string.172.stmt "xy"
+string.172.meth "xy"
+string.172.blk "xy"
+string.172.arg [0, 1, 2, "xy", 3, "xy"]
+string.172.interp "<xy>"
+string.172.lam "xy"
+string.173.stmt "x"
+string.173.meth "x"
+string.173.blk "x"
+string.173.arg [0, 1, 2, "x", 3, "x"]
+string.173.interp "<x>"
+string.173.lam "x"
+string.174.stmt false
+string.174.meth false
+string.174.blk false
+string.174.arg [0, 1, 2, false, 3, false]
+string.174.interp "<false>"
+string.174.lam false
+string.175.stmt false
+string.175.meth false
+string.175.blk false
+string.175.arg [0, 1, 2, false, 3, false]
+string.175.interp "<false>"
+string.175.lam false
+string.176.stmt true
+string.176.meth true
+string.176.blk true
+string.176.arg [0, 1, 2, true, 3, true]
+string.176.interp "<true>"
+string.176.lam true
+string.177.stmt false
+string.177.meth false
+string.177.blk false
+string.177.arg [0, 1, 2, false, 3, false]
+string.177.interp "<false>"
+string.177.lam false
+string.178.stmt :err
+string.178.meth :err
+string.178.blk :err
+string.178.arg [0, 1, 2, :err, 3, :err]
+string.178.interp "<err>"
+string.178.lam :err
+string.179.stmt "x!"
+string.179.meth "x!"
+string.179.blk "x!"
+string.179.arg [0, 1, 2, "x!", 3, "x!"]
+string.179.interp "<x!>"
+string.179.lam "x!"
+string.180.stmt ["a", "bb"]
+string.180.meth ["a", "bb"]
+string.180.blk ["a", "bb"]
+string.180.arg [0, 1, 2, ["a", "bb"], 3, ["a", "bb"]]
+string.180.interp "<[\"a\", \"bb\"]>"
+string.180.lam ["a", "bb"]
+string.181.stmt ["H", "W"]
+string.181.meth ["H", "W"]
+string.181.blk ["H", "W"]
+string.181.arg [0, 1, 2, ["H", "W"], 3, ["H", "W"]]
+string.181.interp "<[\"H\", \"W\"]>"
+string.181.lam ["H", "W"]
+string.182.stmt ["he", "ll", "o"]
+string.182.meth ["he", "ll", "o"]
+string.182.blk ["he", "ll", "o"]
+string.182.arg [0, 1, 2, ["he", "ll", "o"], 3, ["he", "ll", "o"]]
+string.182.interp "<[\"he\", \"ll\", \"o\"]>"
+string.182.lam ["he", "ll", "o"]
+string.183.stmt ["h", "e", "ll", "o"]
+string.183.meth ["h", "e", "ll", "o"]
+string.183.blk ["h", "e", "ll", "o"]
+string.183.arg [0, 1, 2, ["h", "e", "ll", "o"], 3, ["h", "e", "ll", "o"]]
+string.183.interp "<[\"h\", \"e\", \"ll\", \"o\"]>"
+string.183.lam ["h", "e", "ll", "o"]

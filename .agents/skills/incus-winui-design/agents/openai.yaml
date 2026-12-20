@@ -1,0 +1,4 @@
+interface:
+  display_name: "wei WinUI Design"
+  short_description: "Match native Windows screens to the wei web UI"
+  default_prompt: "Use $incus-winui-design to review the native machine page against the web UI and recommend changes for Windows."

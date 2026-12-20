@@ -1,0 +1,105 @@
+!! ArgumentError: mon out of range
+!! ArgumentError: argument out of range
+!! ArgumentError: hour out of range
+!! ArgumentError: min out of range
+!! ArgumentError: invalid value for Integer(): "x"
+!! TypeError: can't convert String into an exact number
+!! TypeError: can't convert NilClass into an exact number
+!! TypeError: time + time?
+!! TypeError: can't convert String into an exact number
+!! TypeError: can't convert String into an exact number
+!! ArgumentError: "+HH:MM", "-HH:MM", "UTC" or "A".."I","K".."Z" expected for utc_offset: bogus
+!! TypeError: no implicit conversion of nil into String
+nil
+[9, 8, 7, 6, 5, 2024]
+!! ArgumentError: can't parse: "x"
+299999999
+100000000
+"1969-12-31 23:59:58 UTC"
+500000000
+"1970-01-01 00:00:05.25 UTC"
+"1970-01-01 00:00:05.00025 UTC"
+"1970-01-01 00:00:05.00000025 UTC"
+"1970-01-01 09:00:00 +0900"
+"1970-01-01 00:00:00 UTC"
+true
+"2000-01-01 00:00:00 -0500"
+"2000-01-01 05:30:00 +0530"
+"2000-01-01 05:30:00 +0530"
+nil
+3600
+"999 999999000 999999 999"
+0
+(1/4)
+(3786739205/4)
+500
+"2000-52-7 00 53 52"
+"2020-53-7 20 01 00"
+"0005|00|05"
+-1
+[59, 59, 23, 31, 12, 1969, 3, 365, false, "UTC"]
+"1/1/00 12:00 AM"
+"03  3 15 pm pm PM"
+" 1-JAN-2000|%+|Sat Jan  1 00:00:00 2000|01/01/00|00:00:00|12:00:00 AM|00:00|00:00:00|01/01/00|2000-01-01"
+"  Saturday|Saturday|  SATURDAY|0000000001|    1|1|00000"
+!! ArgumentError: invalid format: %Q %E %Ey %Od %
+"+00:00|+00:00:00|+00|+0000|UTC|946684800"
+"+09:30|+09:30:00|+09:30|+0930||946650600"
+"-03:00|-03:00:00|-03|-0300|-0300| -300|-000000300|      -300"
+[false, true]
+true
+true
+false
+"2000-01-01 12:30:45.7 UTC"
+"2000-01-01 12:30:45.67 UTC"
+"2000-01-01 12:30:46 UTC"
+"2000-02-29 01:02:03 UTC"
+{:year=>2000, :month=>1}
+"Sat, 01 Jan 2000 00:00:00 GMT"
+"Sat, 01 Jan 2000 00:00:00 -0000"
+946684800
+946684800
+[0, 34, 12, 1, 1, 2000]
+947066400
+Time
+946697696
+[0, 0, 0, 6, 5, 2024]
+1700000000
+!! ArgumentError: invalid date or strptime format - 'x' '%Y'
+0
+"UTC"
+"2000-01-01 00:00:00 +0000"
+Time
+false
+true
+true
+32400
+"2000-01-01 00:00:00 +0900"
+"JST"
+32400
+"1970-01-01 09:00:00 +0900"
+"1970-01-01 09:00:00 +0900"
+"1970-01-01 00:00:00 UTC"
+"2000-01-01 12:00:00 +0900"
+"2000-01-01 12:00:00 UTC"
+"2000-01-01 12:00:00 +0100"
+"JST +0900 946652400"
+"2024-03-10 01:59:59 -0500"
+"2024-03-10 03:00:00 -0400"
+"EDT"
+true
+false
+-18000
+"2023-11-14 17:13:20 EST"
+"2023-11-14 22:13:20 UTC"
+"2000-01-01 00:00:00 +0900"
+"JST"
+"2024-02-29"
+29
+#<Date: 2024-02-29 ((2460370j,0s,0n),+0s,2299161j)>
+1
+false
+"Monday May 6"
+"2024-05-09"
+false
+"2024-01-01"

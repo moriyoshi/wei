@@ -1,0 +1,28 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 3,
+        "setting": "config.vm.hostnam",
+        "message": "unknown setting (did you mean config.vm.hostname?)"
+      }
+    ]
+  }
+}

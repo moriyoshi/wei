@@ -1,0 +1,87 @@
+:empty
+[:adult, "Bob", 20]
+[:minor, "Kid"]
+[:circle, 2]
+[:rect, 6]
+[:list, 1, [2, 3]]
+!! NoMatchingPatternError
+:verbose
+:only_a
+[:a_and, {:b=>2, :c=>3}]
+[:id, 7]
+!! NoMatchingPatternError
+!! NoMatchingPatternError
+!! NoMatchingPatternError
+1
+[1, 2]
+[:nil_value, nil]
+:ok
+1
+5
+2
+:missing
+:missing
+:string_key
+:wrong_type
+{:b=>2}
+{}
+{:a=>1}
+:not_empty
+:empty
+:exact
+:more
+{:a=>1, :b=>2}
+1
+{:a=>1}
+[1, {:a=>1}]
+1
+1
+:not_hash
+:array
+:nil
+:string
+1
+:pinned
+:no
+:same
+:diff
+:alt
+:alt
+1
+2
+:false_value
+:nil_value
+[[:a, :b]]
+[nil]
+[nil]
+[nil]
+[nil]
+[nil]
+[[:a]]
+[[:a], [:a]]
+[[:a]]
+[[:a, :b]]
+[[:a]]
+[[:a]]
+!! TypeError: deconstruct_keys must return Hash
+!! TypeError: deconstruct_keys must return Hash
+:no_dk
+:no_dk
+1
+[1, 2]
+:no_c
+{:b=>2}
+:not_empty
+[1, 2]
+{:y=>2}
+3
+:no_z
+{:a=>1}
+{}
+{}
+{:a=>1, :b=>2}
+!! TypeError
+{:y=>2}
+{:x=>1, :y=>2}
+[1, 2]
+[1, 2]

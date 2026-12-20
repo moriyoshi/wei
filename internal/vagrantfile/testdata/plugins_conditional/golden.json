@@ -1,0 +1,55 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "without",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      "vagrant-disksize",
+      "vagrant-vbguest"
+    ],
+    "sensitive": [
+      "s3cret"
+    ],
+    "warnings": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 16,
+        "setting": "config.hostmanager",
+        "message": "is a setting of a Vagrant plugin; wei doesn't run plugins, so it is ignored"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 18,
+        "setting": "config.cache",
+        "message": "is a setting of a Vagrant plugin; wei doesn't run plugins, so it is ignored"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 20,
+        "setting": "config.vagrant.plugins",
+        "message": "wei doesn't install Vagrant plugins; vagrant-disksize, vagrant-vbguest will not be available"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 21,
+        "setting": "config.vagrant.host",
+        "message": "has no effect; wei doesn't use Vagrant's host detection"
+      }
+    ]
+  },
+  "output": "Vagrant 2.4.9 new\n[]\n"
+}

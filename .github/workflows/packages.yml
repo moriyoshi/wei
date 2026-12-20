@@ -1,0 +1,91 @@
+# Builds the release files: wei_VERSION_amd64.deb, wei-logs_VERSION_amd64.deb and wei.wsl (the WSL distribution, made from
+# those two), each checked by its verify script, with SHA256SUMS and a build provenance attestation.
+#   - Run by hand (Actions, "packages", "Run workflow"): the files are kept as an artifact of the run for 14 days.
+#   - On a pushed tag vX.Y.Z: the same, then a DRAFT GitHub release with the files. Publishing the draft stays a person's
+#     step: read the notes, then press Publish.
+# The version comes from `git describe` (so the checkout has the tags); an untagged build is 0~<hash>.
+# Not built here: the MSIX (needs Windows and a signing certificate) and the Windows boxes.
+# NOT YET RUN: written before the repository was on GitHub.
+name: packages
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write      # the provenance attestation
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0     # git describe needs the history and the tags
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: make tools
+      - name: Rootless podman (the WSL image is built in a container)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman uidmap slirp4netns
+          podman info
+      - name: Disk space before
+        run: df -h / "$HOME"
+      # Both packages and the WSL image, each checked (packaging/deb/verify.sh, packaging/logd/verify.sh,
+      # packaging/wsl/verify.sh), then the first-run script of the image.
+      - uses: ./.github/actions/imbh-native
+      - run: make wsl
+      - run: packaging/wsl/test-oobe.sh
+      - name: Checksums
+        working-directory: build
+        run: |
+          ls -l wei_*_amd64.deb wei-logs_*_amd64.deb wei.wsl
+          sha256sum wei_*_amd64.deb wei-logs_*_amd64.deb wei.wsl > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: build/SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: |
+            build/wei_*_amd64.deb
+            build/wei-logs_*_amd64.deb
+            build/wei.wsl
+            build/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0   # already compressed
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write        # create the draft release
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: dist
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist && sha256sum -c SHA256SUMS
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "wei $TAG" \
+            --notes "Debian 13 packages (x86_64) and the WSL distribution. Check the files with SHA256SUMS, or with \`gh attestation verify FILE --repo $GITHUB_REPOSITORY\`." \
+            wei_*_amd64.deb wei-logs_*_amd64.deb wei.wsl SHA256SUMS

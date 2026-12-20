@@ -1,0 +1,50 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "a",
+        "line": 2,
+        "primary": true,
+        "autostart": true,
+        "box": "",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      },
+      {
+        "name": "b",
+        "line": 6,
+        "primary": true,
+        "autostart": true,
+        "box": "",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 3,
+        "setting": "config.vm.define",
+        "message": "can't be nested inside a machine or provider block"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 6,
+        "setting": "config.vm.define b primary",
+        "message": "only one machine can be primary (a already is)"
+      }
+    ]
+  }
+}

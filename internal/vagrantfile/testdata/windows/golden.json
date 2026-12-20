@@ -1,0 +1,71 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "win/server",
+        "guest": "windows",
+        "communicator": "winrm",
+        "ssh": {
+          "username": "builder"
+        },
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          },
+          {
+            "host": "data",
+            "guest": "C:/data",
+            "line": 9
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "path": "setup.bat"
+            },
+            "line": 10
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "Get-Date"
+            },
+            "line": 11
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 4,
+        "setting": "config.vm.communicator",
+        "message": "\"winrm\" is accepted and not used: the machine's agent runs commands, transfers files and opens terminals, so WinRM is never started or contacted"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 5,
+        "setting": "config.winrm.username",
+        "message": "WinRM is not used: the machine's agent runs commands, transfers files and opens terminals; this setting has no effect"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 6,
+        "setting": "config.winrm.password",
+        "message": "WinRM is not used: the machine's agent runs commands, transfers files and opens terminals; this setting has no effect"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 7,
+        "setting": "config.winssh.username",
+        "message": "SSH to a Windows machine is not used: the machine's agent runs commands, transfers files and opens terminals; this setting has no effect"
+      }
+    ]
+  }
+}

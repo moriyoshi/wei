@@ -1,0 +1,57 @@
+# wei supervisor configuration (/etc/wei/config.yaml).
+#
+# Every setting is optional and shown here with its default. An unknown key is
+# an error, so a misspelt setting never goes unnoticed. Restart the service
+# after changing this file:  systemctl restart weid
+
+# Serve the IncusOS-compatible API (what `incus admin os` and the Incus web
+# UI's "Incus OS" pages talk to). Turning this on switches incusd into IncusOS
+# mode, which disables some of its features, so leave it off on a normal host.
+# incusos_api: false
+
+# Create the storage pool, bridge and default profile on first start. Off, so
+# an existing Incus setup is never touched.
+# bootstrap: false
+
+# Where new machines are stored.
+# storage:
+#   pool: ""        # empty: the pool of Incus's default profile
+#   path: ""        # a new directory, as an absolute path, for the pool that
+#                   # `bootstrap` creates; required when bootstrap is on
+
+# Address that forwarded ports listen on unless a machine says otherwise.
+# forward_address: 127.0.0.1
+
+# The web UI. Only loopback addresses are accepted. Empty turns the UI off.
+# Get a login link with:  weid ui
+# ui:
+#   listen: 127.0.0.1:8460
+#   # Terminals that the web UI keeps while nobody looks at them (the page
+#   # reconnects to them). See web-terminal.md in /usr/share/doc/wei.
+#   terminals:
+#     detach_minutes: 10     # how long a terminal without a viewer is kept (1 to 1440; 0: 10)
+#     max: 8                 # terminals in all (1 to 64; 0: 8)
+#     max_per_machine: 4     # on one machine (1 to 32; 0: 4)
+
+# Let a person make machines members of a Tailscale network. Needs the package
+# wei-tailscale (Suggested), an auth key in the file named here, and
+# its service started. See tailscale.md in /usr/share/doc/wei.
+# tailscale:
+#   enabled: false
+#   authkey_file: /etc/wei/tailscale.authkey   # absolute; readable by root only
+
+# What machines use (processors, memory, disk, network), sampled from Incus for
+# the charts. One request for all machines; nothing is read while none runs.
+# metrics:
+#   disabled: false
+#   interval_seconds: 15   # 5 to 300; longer with many machines (0: 15)
+
+# What machines write to their journal, kept for search. Off for every machine until
+# a person (wei observe logs --on) or the Vagrantfile turns it on, because
+# logs contain secrets. The store is the package wei-logs: installing it is enough.
+# logs:
+#   store: auto            # auto: the store program when its socket exists (looked at again on each call);
+#                          # remote: always asked; off: keep no logs; memory: for trying out, records are lost at a stop
+#   socket: /run/wei-logd/logd.sock   # for auto and remote
+#   retention_hours: 168   # 1 to 8760 (0: 168)
+#   max_mib: 512           # 16 to 1048576 (0: 512), with a share for each machine

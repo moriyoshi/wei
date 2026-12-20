@@ -1,0 +1,1612 @@
+collec.0.stmt [2, 4, 6]
+collec.0.meth [2, 4, 6]
+collec.0.blk [2, 4, 6]
+collec.0.arg [0, 1, 2, [2, 4, 6], 3, [2, 4, 6]]
+collec.0.interp "<[2, 4, 6]>"
+collec.0.lam [2, 4, 6]
+collec.1.stmt [1, 2, 3]
+collec.1.meth [1, 2, 3]
+collec.1.blk [1, 2, 3]
+collec.1.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+collec.1.interp "<[1, 2, 3]>"
+collec.1.lam [1, 2, 3]
+collec.2.stmt [3, 2, 1]
+collec.2.meth [3, 2, 1]
+collec.2.blk [3, 2, 1]
+collec.2.arg [0, 1, 2, [3, 2, 1], 3, [3, 2, 1]]
+collec.2.interp "<[3, 2, 1]>"
+collec.2.lam [3, 2, 1]
+collec.3.stmt [3, 2, 1]
+collec.3.meth [3, 2, 1]
+collec.3.blk [3, 2, 1]
+collec.3.arg [0, 1, 2, [3, 2, 1], 3, [3, 2, 1]]
+collec.3.interp "<[3, 2, 1]>"
+collec.3.lam [3, 2, 1]
+collec.4.stmt 3
+collec.4.meth 3
+collec.4.blk 3
+collec.4.arg [0, 1, 2, 3, 3, 3]
+collec.4.interp "<3>"
+collec.4.lam 3
+collec.5.stmt [1, 2]
+collec.5.meth [1, 2]
+collec.5.blk [1, 2]
+collec.5.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+collec.5.interp "<[1, 2]>"
+collec.5.lam [1, 2]
+collec.6.stmt 1
+collec.6.meth 1
+collec.6.blk 1
+collec.6.arg [0, 1, 2, 1, 3, 1]
+collec.6.interp "<1>"
+collec.6.lam 1
+collec.7.stmt [1, 3]
+collec.7.meth [1, 3]
+collec.7.blk [1, 3]
+collec.7.arg [0, 1, 2, [1, 3], 3, [1, 3]]
+collec.7.interp "<[1, 3]>"
+collec.7.lam [1, 3]
+collec.8.stmt 6
+collec.8.meth 6
+collec.8.blk 6
+collec.8.arg [0, 1, 2, 6, 3, 6]
+collec.8.interp "<6>"
+collec.8.lam 6
+collec.9.stmt 3.5
+collec.9.meth 3.5
+collec.9.blk 3.5
+collec.9.arg [0, 1, 2, 3.5, 3, 3.5]
+collec.9.interp "<3.5>"
+collec.9.lam 3.5
+collec.10.stmt "ab"
+collec.10.meth "ab"
+collec.10.blk "ab"
+collec.10.arg [0, 1, 2, "ab", 3, "ab"]
+collec.10.interp "<ab>"
+collec.10.lam "ab"
+collec.11.stmt [1, 2]
+collec.11.meth [1, 2]
+collec.11.blk [1, 2]
+collec.11.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+collec.11.interp "<[1, 2]>"
+collec.11.lam [1, 2]
+collec.12.stmt [1, 2]
+collec.12.meth [1, 2]
+collec.12.blk [1, 2]
+collec.12.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+collec.12.interp "<[1, 2]>"
+collec.12.lam [1, 2]
+collec.13.stmt [2, 3]
+collec.13.meth [2, 3]
+collec.13.blk [2, 3]
+collec.13.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+collec.13.interp "<[2, 3]>"
+collec.13.lam [2, 3]
+collec.14.stmt 1
+collec.14.meth 1
+collec.14.blk 1
+collec.14.arg [0, 1, 2, 1, 3, 1]
+collec.14.interp "<1>"
+collec.14.lam 1
+collec.15.stmt [2, 3]
+collec.15.meth [2, 3]
+collec.15.blk [2, 3]
+collec.15.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+collec.15.interp "<[2, 3]>"
+collec.15.lam [2, 3]
+collec.16.stmt [2, 3, 1]
+collec.16.meth [2, 3, 1]
+collec.16.blk [2, 3, 1]
+collec.16.arg [0, 1, 2, [2, 3, 1], 3, [2, 3, 1]]
+collec.16.interp "<[2, 3, 1]>"
+collec.16.lam [2, 3, 1]
+collec.17.stmt [3, 1, 2]
+collec.17.meth [3, 1, 2]
+collec.17.blk [3, 1, 2]
+collec.17.arg [0, 1, 2, [3, 1, 2], 3, [3, 1, 2]]
+collec.17.interp "<[3, 1, 2]>"
+collec.17.lam [3, 1, 2]
+collec.18.stmt [3, 2, 1]
+collec.18.meth [3, 2, 1]
+collec.18.blk [3, 2, 1]
+collec.18.arg [0, 1, 2, [3, 2, 1], 3, [3, 2, 1]]
+collec.18.interp "<[3, 2, 1]>"
+collec.18.lam [3, 2, 1]
+collec.19.stmt [1, 2, 3]
+collec.19.meth [1, 2, 3]
+collec.19.blk [1, 2, 3]
+collec.19.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+collec.19.interp "<[1, 2, 3]>"
+collec.19.lam [1, 2, 3]
+collec.20.stmt [1, 2, 3]
+collec.20.meth [1, 2, 3]
+collec.20.blk [1, 2, 3]
+collec.20.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+collec.20.interp "<[1, 2, 3]>"
+collec.20.lam [1, 2, 3]
+collec.21.stmt [1, 2, [3]]
+collec.21.meth [1, 2, [3]]
+collec.21.blk [1, 2, [3]]
+collec.21.arg [0, 1, 2, [1, 2, [3]], 3, [1, 2, [3]]]
+collec.21.interp "<[1, 2, [3]]>"
+collec.21.lam [1, 2, [3]]
+collec.22.stmt [1, 2]
+collec.22.meth [1, 2]
+collec.22.blk [1, 2]
+collec.22.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+collec.22.interp "<[1, 2]>"
+collec.22.lam [1, 2]
+collec.23.stmt [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+collec.23.meth [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+collec.23.blk [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+collec.23.arg [0, 1, 2, [[1, 4, 7], [2, 5, 8], [3, 6, 9]], 3, [[1, 4, 7], [2, 5, 8], [3, 6, 9]]]
+collec.23.interp "<[[1, 4, 7], [2, 5, 8], [3, 6, 9]]>"
+collec.23.lam [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+collec.24.stmt [[1, 3], [1, 4], [2, 3], [2, 4]]
+collec.24.meth [[1, 3], [1, 4], [2, 3], [2, 4]]
+collec.24.blk [[1, 3], [1, 4], [2, 3], [2, 4]]
+collec.24.arg [0, 1, 2, [[1, 3], [1, 4], [2, 3], [2, 4]], 3, [[1, 3], [1, 4], [2, 3], [2, 4]]]
+collec.24.interp "<[[1, 3], [1, 4], [2, 3], [2, 4]]>"
+collec.24.lam [[1, 3], [1, 4], [2, 3], [2, 4]]
+collec.25.stmt [[1, 2], [1, 3], [2, 3]]
+collec.25.meth [[1, 2], [1, 3], [2, 3]]
+collec.25.blk [[1, 2], [1, 3], [2, 3]]
+collec.25.arg [0, 1, 2, [[1, 2], [1, 3], [2, 3]], 3, [[1, 2], [1, 3], [2, 3]]]
+collec.25.interp "<[[1, 2], [1, 3], [2, 3]]>"
+collec.25.lam [[1, 2], [1, 3], [2, 3]]
+collec.26.stmt 6
+collec.26.meth 6
+collec.26.blk 6
+collec.26.arg [0, 1, 2, 6, 3, 6]
+collec.26.interp "<6>"
+collec.26.lam 6
+collec.27.stmt [[1, 2], [3, 4]]
+collec.27.meth [[1, 2], [3, 4]]
+collec.27.blk [[1, 2], [3, 4]]
+collec.27.arg [0, 1, 2, [[1, 2], [3, 4]], 3, [[1, 2], [3, 4]]]
+collec.27.interp "<[[1, 2], [3, 4]]>"
+collec.27.lam [[1, 2], [3, 4]]
+collec.28.stmt [[1, 2], [2, 3], [3, 4]]
+collec.28.meth [[1, 2], [2, 3], [3, 4]]
+collec.28.blk [[1, 2], [2, 3], [3, 4]]
+collec.28.arg [0, 1, 2, [[1, 2], [2, 3], [3, 4]], 3, [[1, 2], [2, 3], [3, 4]]]
+collec.28.interp "<[[1, 2], [2, 3], [3, 4]]>"
+collec.28.lam [[1, 2], [2, 3], [3, 4]]
+collec.29.stmt [[1, 3], [2]]
+collec.29.meth [[1, 3], [2]]
+collec.29.blk [[1, 3], [2]]
+collec.29.arg [0, 1, 2, [[1, 3], [2]], 3, [[1, 3], [2]]]
+collec.29.interp "<[[1, 3], [2]]>"
+collec.29.lam [[1, 3], [2]]
+collec.30.stmt {true=>[1, 3], false=>[2]}
+collec.30.meth {true=>[1, 3], false=>[2]}
+collec.30.blk {true=>[1, 3], false=>[2]}
+collec.30.arg [0, 1, 2, {true=>[1, 3], false=>[2]}, 3, {true=>[1, 3], false=>[2]}]
+collec.30.interp "<{true => [1, 3], false => [2]}>"
+collec.30.lam {true=>[1, 3], false=>[2]}
+collec.31.stmt [[1, 2, 3]]
+collec.31.meth [[1, 2, 3]]
+collec.31.blk [[1, 2, 3]]
+collec.31.arg [0, 1, 2, [[1, 2, 3]], 3, [[1, 2, 3]]]
+collec.31.interp "<[[1, 2, 3]]>"
+collec.31.lam [[1, 2, 3]]
+collec.32.stmt [[1, 2], [4]]
+collec.32.meth [[1, 2], [4]]
+collec.32.blk [[1, 2], [4]]
+collec.32.arg [0, 1, 2, [[1, 2], [4]], 3, [[1, 2], [4]]]
+collec.32.interp "<[[1, 2], [4]]>"
+collec.32.lam [[1, 2], [4]]
+collec.33.stmt {"a"=>0, "b"=>1, "c"=>2}
+collec.33.meth {"a"=>0, "b"=>1, "c"=>2}
+collec.33.blk {"a"=>0, "b"=>1, "c"=>2}
+collec.33.arg [0, 1, 2, {"a"=>0, "b"=>1, "c"=>2}, 3, {"a"=>0, "b"=>1, "c"=>2}]
+collec.33.interp "<{\"a\" => 0, \"b\" => 1, \"c\" => 2}>"
+collec.33.lam {"a"=>0, "b"=>1, "c"=>2}
+collec.34.stmt {"a"=>1, "b"=>2}
+collec.34.meth {"a"=>1, "b"=>2}
+collec.34.blk {"a"=>1, "b"=>2}
+collec.34.arg [0, 1, 2, {"a"=>1, "b"=>2}, 3, {"a"=>1, "b"=>2}]
+collec.34.interp "<{\"a\" => 1, \"b\" => 2}>"
+collec.34.lam {"a"=>1, "b"=>2}
+collec.35.stmt {1=>2, 3=>4}
+collec.35.meth {1=>2, 3=>4}
+collec.35.blk {1=>2, 3=>4}
+collec.35.arg [0, 1, 2, {1=>2, 3=>4}, 3, {1=>2, 3=>4}]
+collec.35.interp "<{1 => 2, 3 => 4}>"
+collec.35.lam {1=>2, 3=>4}
+collec.36.stmt [[1, 3], [2, 4]]
+collec.36.meth [[1, 3], [2, 4]]
+collec.36.blk [[1, 3], [2, 4]]
+collec.36.arg [0, 1, 2, [[1, 3], [2, 4]], 3, [[1, 3], [2, 4]]]
+collec.36.interp "<[[1, 3], [2, 4]]>"
+collec.36.lam [[1, 3], [2, 4]]
+collec.37.stmt 6
+collec.37.meth 6
+collec.37.blk 6
+collec.37.arg [0, 1, 2, 6, 3, 6]
+collec.37.interp "<6>"
+collec.37.lam 6
+collec.38.stmt {1=>1, 2=>4, 3=>9}
+collec.38.meth {1=>1, 2=>4, 3=>9}
+collec.38.blk {1=>1, 2=>4, 3=>9}
+collec.38.arg [0, 1, 2, {1=>1, 2=>4, 3=>9}, 3, {1=>1, 2=>4, 3=>9}]
+collec.38.interp "<{1 => 1, 2 => 4, 3 => 9}>"
+collec.38.lam {1=>1, 2=>4, 3=>9}
+collec.39.stmt 2
+collec.39.meth 2
+collec.39.blk 2
+collec.39.arg [0, 1, 2, 2, 3, 2]
+collec.39.interp "<2>"
+collec.39.lam 2
+collec.40.stmt 1
+collec.40.meth 1
+collec.40.blk 1
+collec.40.arg [0, 1, 2, 1, 3, 1]
+collec.40.interp "<1>"
+collec.40.lam 1
+collec.41.stmt 1
+collec.41.meth 1
+collec.41.blk 1
+collec.41.arg [0, 1, 2, 1, 3, 1]
+collec.41.interp "<1>"
+collec.41.lam 1
+collec.42.stmt [2]
+collec.42.meth [2]
+collec.42.blk [2]
+collec.42.arg [0, 1, 2, [2], 3, [2]]
+collec.42.interp "<[2]>"
+collec.42.lam [2]
+collec.43.stmt [1, 3]
+collec.43.meth [1, 3]
+collec.43.blk [1, 3]
+collec.43.arg [0, 1, 2, [1, 3], 3, [1, 3]]
+collec.43.interp "<[1, 3]>"
+collec.43.lam [1, 3]
+collec.44.stmt [2, 6]
+collec.44.meth [2, 6]
+collec.44.blk [2, 6]
+collec.44.arg [0, 1, 2, [2, 6], 3, [2, 6]]
+collec.44.interp "<[2, 6]>"
+collec.44.lam [2, 6]
+collec.45.stmt [1, 1, 2, 2, 3, 3]
+collec.45.meth [1, 1, 2, 2, 3, 3]
+collec.45.blk [1, 1, 2, 2, 3, 3]
+collec.45.arg [0, 1, 2, [1, 1, 2, 2, 3, 3], 3, [1, 1, 2, 2, 3, 3]]
+collec.45.interp "<[1, 1, 2, 2, 3, 3]>"
+collec.45.lam [1, 1, 2, 2, 3, 3]
+collec.46.stmt [1, 2]
+collec.46.meth [1, 2]
+collec.46.blk [1, 2]
+collec.46.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+collec.46.interp "<[1, 2]>"
+collec.46.lam [1, 2]
+collec.47.stmt [2, 3]
+collec.47.meth [2, 3]
+collec.47.blk [2, 3]
+collec.47.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+collec.47.interp "<[2, 3]>"
+collec.47.lam [2, 3]
+collec.48.stmt 2
+collec.48.meth 2
+collec.48.blk 2
+collec.48.arg [0, 1, 2, 2, 3, 2]
+collec.48.interp "<2>"
+collec.48.lam 2
+collec.49.stmt {1=>1, 2=>1, 3=>1}
+collec.49.meth {1=>1, 2=>1, 3=>1}
+collec.49.blk {1=>1, 2=>1, 3=>1}
+collec.49.arg [0, 1, 2, {1=>1, 2=>1, 3=>1}, 3, {1=>1, 2=>1, 3=>1}]
+collec.49.interp "<{1 => 1, 2 => 1, 3 => 1}>"
+collec.49.lam {1=>1, 2=>1, 3=>1}
+collec.50.stmt {"a"=>2, "b"=>1}
+collec.50.meth {"a"=>2, "b"=>1}
+collec.50.blk {"a"=>2, "b"=>1}
+collec.50.arg [0, 1, 2, {"a"=>2, "b"=>1}, 3, {"a"=>2, "b"=>1}]
+collec.50.interp "<{\"a\" => 2, \"b\" => 1}>"
+collec.50.lam {"a"=>2, "b"=>1}
+collec.51.stmt true
+collec.51.meth true
+collec.51.blk true
+collec.51.arg [0, 1, 2, true, 3, true]
+collec.51.interp "<true>"
+collec.51.lam true
+collec.52.stmt false
+collec.52.meth false
+collec.52.blk false
+collec.52.arg [0, 1, 2, false, 3, false]
+collec.52.interp "<false>"
+collec.52.lam false
+collec.53.stmt false
+collec.53.meth false
+collec.53.blk false
+collec.53.arg [0, 1, 2, false, 3, false]
+collec.53.interp "<false>"
+collec.53.lam false
+collec.54.stmt false
+collec.54.meth false
+collec.54.blk false
+collec.54.arg [0, 1, 2, false, 3, false]
+collec.54.interp "<false>"
+collec.54.lam false
+collec.55.stmt true
+collec.55.meth true
+collec.55.blk true
+collec.55.arg [0, 1, 2, true, 3, true]
+collec.55.interp "<true>"
+collec.55.lam true
+collec.56.stmt true
+collec.56.meth true
+collec.56.blk true
+collec.56.arg [0, 1, 2, true, 3, true]
+collec.56.interp "<true>"
+collec.56.lam true
+collec.57.stmt [1, 2, 3, 1, 2]
+collec.57.meth [1, 2, 3, 1, 2]
+collec.57.blk [1, 2, 3, 1, 2]
+collec.57.arg [0, 1, 2, [1, 2, 3, 1, 2], 3, [1, 2, 3, 1, 2]]
+collec.57.interp "<[1, 2, 3, 1, 2]>"
+collec.57.lam [1, 2, 3, 1, 2]
+collec.58.stmt [1, 2, 3]
+collec.58.meth [1, 2, 3]
+collec.58.blk [1, 2, 3]
+collec.58.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+collec.58.interp "<[1, 2, 3]>"
+collec.58.lam [1, 2, 3]
+collec.59.stmt -1
+collec.59.meth -1
+collec.59.blk -1
+collec.59.arg [0, 1, 2, -1, 3, -1]
+collec.59.interp "<-1>"
+collec.59.lam -1
+collec.60.stmt [1, 2, 3]
+collec.60.meth [1, 2, 3]
+collec.60.blk [1, 2, 3]
+collec.60.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+collec.60.interp "<[1, 2, 3]>"
+collec.60.lam [1, 2, 3]
+collec.61.stmt [1]
+collec.61.meth [1]
+collec.61.blk [1]
+collec.61.arg [0, 1, 2, [1], 3, [1]]
+collec.61.interp "<[1]>"
+collec.61.lam [1]
+collec.62.stmt [2]
+collec.62.meth [2]
+collec.62.blk [2]
+collec.62.arg [0, 1, 2, [2], 3, [2]]
+collec.62.interp "<[2]>"
+collec.62.lam [2]
+collec.63.stmt [1, 2, 3]
+collec.63.meth [1, 2, 3]
+collec.63.blk [1, 2, 3]
+collec.63.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+collec.63.interp "<[1, 2, 3]>"
+collec.63.lam [1, 2, 3]
+collec.64.stmt [1, 2, 1, 2]
+collec.64.meth [1, 2, 1, 2]
+collec.64.blk [1, 2, 1, 2]
+collec.64.arg [0, 1, 2, [1, 2, 1, 2], 3, [1, 2, 1, 2]]
+collec.64.interp "<[1, 2, 1, 2]>"
+collec.64.lam [1, 2, 1, 2]
+collec.65.stmt "1,2"
+collec.65.meth "1,2"
+collec.65.blk "1,2"
+collec.65.arg [0, 1, 2, "1,2", 3, "1,2"]
+collec.65.interp "<1,2>"
+collec.65.lam "1,2"
+collec.66.stmt [1, 2, 3]
+collec.66.meth [1, 2, 3]
+collec.66.blk [1, 2, 3]
+collec.66.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+collec.66.interp "<[1, 2, 3]>"
+collec.66.lam [1, 2, 3]
+collec.67.stmt [1, 3]
+collec.67.meth [1, 3]
+collec.67.blk [1, 3]
+collec.67.arg [0, 1, 2, [1, 3], 3, [1, 3]]
+collec.67.interp "<[1, 3]>"
+collec.67.lam [1, 3]
+collec.68.stmt 2
+collec.68.meth 2
+collec.68.blk 2
+collec.68.arg [0, 1, 2, 2, 3, 2]
+collec.68.interp "<2>"
+collec.68.lam 2
+collec.69.stmt 1
+collec.69.meth 1
+collec.69.blk 1
+collec.69.arg [0, 1, 2, 1, 3, 1]
+collec.69.interp "<1>"
+collec.69.lam 1
+collec.70.stmt 2
+collec.70.meth 2
+collec.70.blk 2
+collec.70.arg [0, 1, 2, 2, 3, 2]
+collec.70.interp "<2>"
+collec.70.lam 2
+collec.71.stmt 1
+collec.71.meth 1
+collec.71.blk 1
+collec.71.arg [0, 1, 2, 1, 3, 1]
+collec.71.interp "<1>"
+collec.71.lam 1
+collec.72.stmt [1, 3]
+collec.72.meth [1, 3]
+collec.72.blk [1, 3]
+collec.72.arg [0, 1, 2, [1, 3], 3, [1, 3]]
+collec.72.interp "<[1, 3]>"
+collec.72.lam [1, 3]
+collec.73.stmt [1, 3]
+collec.73.meth [1, 3]
+collec.73.blk [1, 3]
+collec.73.arg [0, 1, 2, [1, 3], 3, [1, 3]]
+collec.73.interp "<[1, 3]>"
+collec.73.lam [1, 3]
+collec.74.stmt [2, 3]
+collec.74.meth [2, 3]
+collec.74.blk [2, 3]
+collec.74.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+collec.74.interp "<[2, 3]>"
+collec.74.lam [2, 3]
+collec.75.stmt [1, :x, 2, 3]
+collec.75.meth [1, :x, 2, 3]
+collec.75.blk [1, :x, 2, 3]
+collec.75.arg [0, 1, 2, [1, :x, 2, 3], 3, [1, :x, 2, 3]]
+collec.75.interp "<[1, :x, 2, 3]>"
+collec.75.lam [1, :x, 2, 3]
+collec.76.stmt [0, 1, 2, 3]
+collec.76.meth [0, 1, 2, 3]
+collec.76.blk [0, 1, 2, 3]
+collec.76.arg [0, 1, 2, [0, 1, 2, 3], 3, [0, 1, 2, 3]]
+collec.76.interp "<[0, 1, 2, 3]>"
+collec.76.lam [0, 1, 2, 3]
+collec.77.stmt [1, 2, 3, 4, 5]
+collec.77.meth [1, 2, 3, 4, 5]
+collec.77.blk [1, 2, 3, 4, 5]
+collec.77.arg [0, 1, 2, [1, 2, 3, 4, 5], 3, [1, 2, 3, 4, 5]]
+collec.77.interp "<[1, 2, 3, 4, 5]>"
+collec.77.lam [1, 2, 3, 4, 5]
+collec.78.stmt [2, 3]
+collec.78.meth [2, 3]
+collec.78.blk [2, 3]
+collec.78.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+collec.78.interp "<[2, 3]>"
+collec.78.lam [2, 3]
+collec.79.stmt 1
+collec.79.meth 1
+collec.79.blk 1
+collec.79.arg [0, 1, 2, 1, 3, 1]
+collec.79.interp "<1>"
+collec.79.lam 1
+collec.80.stmt [1, 2, 3, 4, 5]
+collec.80.meth [1, 2, 3, 4, 5]
+collec.80.blk [1, 2, 3, 4, 5]
+collec.80.arg [0, 1, 2, [1, 2, 3, 4, 5], 3, [1, 2, 3, 4, 5]]
+collec.80.interp "<[1, 2, 3, 4, 5]>"
+collec.80.lam [1, 2, 3, 4, 5]
+collec.81.stmt [0, 0, 0]
+collec.81.meth [0, 0, 0]
+collec.81.blk [0, 0, 0]
+collec.81.arg [0, 1, 2, [0, 0, 0], 3, [0, 0, 0]]
+collec.81.interp "<[0, 0, 0]>"
+collec.81.lam [0, 0, 0]
+collec.82.stmt [0, 2, 4]
+collec.82.meth [0, 2, 4]
+collec.82.blk [0, 2, 4]
+collec.82.arg [0, 1, 2, [0, 2, 4], 3, [0, 2, 4]]
+collec.82.interp "<[0, 2, 4]>"
+collec.82.lam [0, 2, 4]
+collec.83.stmt ["x", "x"]
+collec.83.meth ["x", "x"]
+collec.83.blk ["x", "x"]
+collec.83.arg [0, 1, 2, ["x", "x"], 3, ["x", "x"]]
+collec.83.interp "<[\"x\", \"x\"]>"
+collec.83.lam ["x", "x"]
+collec.84.stmt []
+collec.84.meth []
+collec.84.blk []
+collec.84.arg [0, 1, 2, [], 3, []]
+collec.84.interp "<[]>"
+collec.84.lam []
+collec.85.stmt [1]
+collec.85.meth [1]
+collec.85.blk [1]
+collec.85.arg [0, 1, 2, [1], 3, [1]]
+collec.85.interp "<[1]>"
+collec.85.lam [1]
+collec.86.stmt [1, 2, 3]
+collec.86.meth [1, 2, 3]
+collec.86.blk [1, 2, 3]
+collec.86.arg [0, 1, 2, [1, 2, 3], 3, [1, 2, 3]]
+collec.86.interp "<[1, 2, 3]>"
+collec.86.lam [1, 2, 3]
+collec.87.stmt ["a"]
+collec.87.meth ["a"]
+collec.87.blk ["a"]
+collec.87.arg [0, 1, 2, ["a"], 3, ["a"]]
+collec.87.interp "<[\"a\"]>"
+collec.87.lam ["a"]
+collec.88.stmt [[:a, 1]]
+collec.88.meth [[:a, 1]]
+collec.88.blk [[:a, 1]]
+collec.88.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.88.interp "<[[:a, 1]]>"
+collec.88.lam [[:a, 1]]
+collec.89.stmt [2, 3]
+collec.89.meth [2, 3]
+collec.89.blk [2, 3]
+collec.89.arg [0, 1, 2, [2, 3], 3, [2, 3]]
+collec.89.interp "<[2, 3]>"
+collec.89.lam [2, 3]
+collec.90.stmt [1, 4]
+collec.90.meth [1, 4]
+collec.90.blk [1, 4]
+collec.90.arg [0, 1, 2, [1, 4], 3, [1, 4]]
+collec.90.interp "<[1, 4]>"
+collec.90.lam [1, 4]
+collec.91.stmt [1, 9]
+collec.91.meth [1, 9]
+collec.91.blk [1, 9]
+collec.91.arg [0, 1, 2, [1, 9], 3, [1, 9]]
+collec.91.interp "<[1, 9]>"
+collec.91.lam [1, 9]
+collec.92.stmt [1, 2, 3, nil, nil, 1]
+collec.92.meth [1, 2, 3, nil, nil, 1]
+collec.92.blk [1, 2, 3, nil, nil, 1]
+collec.92.arg [0, 1, 2, [1, 2, 3, nil, nil, 1], 3, [1, 2, 3, nil, nil, 1]]
+collec.92.interp "<[1, 2, 3, nil, nil, 1]>"
+collec.92.lam [1, 2, 3, nil, nil, 1]
+collec.93.stmt [7, 3]
+collec.93.meth [7, 3]
+collec.93.blk [7, 3]
+collec.93.arg [0, 1, 2, [7, 3], 3, [7, 3]]
+collec.93.interp "<[7, 3]>"
+collec.93.lam [7, 3]
+collec.94.stmt Integer
+collec.95.stmt [3, 3]
+collec.95.meth [3, 3]
+collec.95.blk [3, 3]
+collec.95.arg [0, 1, 2, [3, 3], 3, [3, 3]]
+collec.95.interp "<[3, 3]>"
+collec.95.lam [3, 3]
+collec.96.stmt [3, 9]
+collec.96.meth [3, 9]
+collec.96.blk [3, 9]
+collec.96.arg [0, 1, 2, [3, 9], 3, [3, 9]]
+collec.96.interp "<[3, 9]>"
+collec.96.lam [3, 9]
+collec.97.stmt [[4, 1], [5, 2]]
+collec.97.meth [[4, 1], [5, 2]]
+collec.97.blk [[4, 1], [5, 2]]
+collec.97.arg [0, 1, 2, [[4, 1], [5, 2]], 3, [[4, 1], [5, 2]]]
+collec.97.interp "<[[4, 1], [5, 2]]>"
+collec.97.lam [[4, 1], [5, 2]]
+collec.98.stmt :e
+collec.98.meth :e
+collec.98.blk :e
+collec.98.arg [0, 1, 2, :e, 3, :e]
+collec.98.interp "<e>"
+collec.98.lam :e
+collec.99.stmt 0.6
+collec.99.meth 0.6
+collec.99.blk 0.6
+collec.99.arg [0, 1, 2, 0.6, 3, 0.6]
+collec.99.interp "<0.6>"
+collec.99.lam 0.6
+collec.100.stmt [0.1, 0.1, 0.1]
+collec.100.meth [0.1, 0.1, 0.1]
+collec.100.blk [0.1, 0.1, 0.1]
+collec.100.arg [0, 1, 2, [0.1, 0.1, 0.1], 3, [0.1, 0.1, 0.1]]
+collec.100.interp "<[0.1, 0.1, 0.1]>"
+collec.100.lam [0.1, 0.1, 0.1]
+collec.101.stmt 2
+collec.101.meth 2
+collec.101.blk 2
+collec.101.arg [0, 1, 2, 2, 3, 2]
+collec.101.interp "<2>"
+collec.101.lam 2
+collec.102.stmt 12
+collec.102.meth 12
+collec.102.blk 12
+collec.102.arg [0, 1, 2, 12, 3, 12]
+collec.102.interp "<12>"
+collec.102.lam 12
+collec.103.stmt [[1, "a"], [2, "b"]]
+collec.103.meth [[1, "a"], [2, "b"]]
+collec.103.blk [[1, "a"], [2, "b"]]
+collec.103.arg [0, 1, 2, [[1, "a"], [2, "b"]], 3, [[1, "a"], [2, "b"]]]
+collec.103.interp "<[[1, \"a\"], [2, \"b\"]]>"
+collec.103.lam [[1, "a"], [2, "b"]]
+collec.104.stmt [1, "a"]
+collec.104.meth [1, "a"]
+collec.104.blk [1, "a"]
+collec.104.arg [0, 1, 2, [1, "a"], 3, [1, "a"]]
+collec.104.interp "<[1, \"a\"]>"
+collec.104.lam [1, "a"]
+collec.105.stmt ["a", "b"]
+collec.105.meth ["a", "b"]
+collec.105.blk ["a", "b"]
+collec.105.arg [0, 1, 2, ["a", "b"], 3, ["a", "b"]]
+collec.105.interp "<[\"a\", \"b\"]>"
+collec.105.lam ["a", "b"]
+collec.106.stmt true
+collec.106.meth true
+collec.106.blk true
+collec.106.arg [0, 1, 2, true, 3, true]
+collec.106.interp "<true>"
+collec.106.lam true
+collec.107.stmt "[1, 2, 3]"
+collec.107.meth "[1, 2, 3]"
+collec.107.blk "[1, 2, 3]"
+collec.107.arg [0, 1, 2, "[1, 2, 3]", 3, "[1, 2, 3]"]
+collec.107.interp "<[1, 2, 3]>"
+collec.107.lam "[1, 2, 3]"
+collec.108.stmt "[1, \"a\", :b, nil, 2.0]"
+collec.108.meth "[1, \"a\", :b, nil, 2.0]"
+collec.108.blk "[1, \"a\", :b, nil, 2.0]"
+collec.108.arg [0, 1, 2, "[1, \"a\", :b, nil, 2.0]", 3, "[1, \"a\", :b, nil, 2.0]"]
+collec.108.interp "<[1, \"a\", :b, nil, 2.0]>"
+collec.108.lam "[1, \"a\", :b, nil, 2.0]"
+collec.109.stmt "[1, [2, [3, nil]]]"
+collec.109.meth "[1, [2, [3, nil]]]"
+collec.109.blk "[1, [2, [3, nil]]]"
+collec.109.arg [0, 1, 2, "[1, [2, [3, nil]]]", 3, "[1, [2, [3, nil]]]"]
+collec.109.interp "<[1, [2, [3, nil]]]>"
+collec.109.lam "[1, [2, [3, nil]]]"
+collec.110.stmt true
+collec.110.meth true
+collec.110.blk true
+collec.110.arg [0, 1, 2, true, 3, true]
+collec.110.interp "<true>"
+collec.110.lam true
+collec.111.stmt true
+collec.111.meth true
+collec.111.blk true
+collec.111.arg [0, 1, 2, true, 3, true]
+collec.111.interp "<true>"
+collec.111.lam true
+collec.112.stmt true
+collec.112.meth true
+collec.112.blk true
+collec.112.arg [0, 1, 2, true, 3, true]
+collec.112.interp "<true>"
+collec.112.lam true
+collec.113.stmt false
+collec.113.meth false
+collec.113.blk false
+collec.113.arg [0, 1, 2, false, 3, false]
+collec.113.interp "<false>"
+collec.113.lam false
+collec.114.stmt "[1, [...]]"
+collec.114.meth "[1, [...]]"
+collec.114.blk "[1, [...]]"
+collec.114.arg [0, 1, 2, "[1, [...]]", 3, "[1, [...]]"]
+collec.114.interp "<[1, [...]]>"
+collec.114.lam "[1, [...]]"
+collec.115.stmt [5, 1]
+collec.115.meth [5, 1]
+collec.115.blk [5, 1]
+collec.115.arg [0, 1, 2, [5, 1], 3, [5, 1]]
+collec.115.interp "<[5, 1]>"
+collec.115.lam [5, 1]
+collec.116.stmt [3, 2, 1]
+collec.116.meth [3, 2, 1]
+collec.116.blk [3, 2, 1]
+collec.116.arg [0, 1, 2, [3, 2, 1], 3, [3, 2, 1]]
+collec.116.interp "<[3, 2, 1]>"
+collec.116.lam [3, 2, 1]
+collec.117.stmt "1-2-3"
+collec.117.meth "1-2-3"
+collec.117.blk "1-2-3"
+collec.117.arg [0, 1, 2, "1-2-3", 3, "1-2-3"]
+collec.117.interp "<1-2-3>"
+collec.117.lam "1-2-3"
+collec.118.stmt "1,2,3"
+collec.118.meth "1,2,3"
+collec.118.blk "1,2,3"
+collec.118.arg [0, 1, 2, "1,2,3", 3, "1,2,3"]
+collec.118.interp "<1,2,3>"
+collec.118.lam "1,2,3"
+collec.119.stmt "-1"
+collec.119.meth "-1"
+collec.119.blk "-1"
+collec.119.arg [0, 1, 2, "-1", 3, "-1"]
+collec.119.interp "<-1>"
+collec.119.lam "-1"
+collec.120.stmt false
+collec.120.meth false
+collec.120.blk false
+collec.120.arg [0, 1, 2, false, 3, false]
+collec.120.interp "<false>"
+collec.120.lam false
+collec.121.stmt [3, 4]
+collec.121.meth [3, 4]
+collec.121.blk [3, 4]
+collec.121.arg [0, 1, 2, [3, 4], 3, [3, 4]]
+collec.121.interp "<[3, 4]>"
+collec.121.lam [3, 4]
+collec.122.stmt [4, 3]
+collec.122.meth [4, 3]
+collec.122.blk [4, 3]
+collec.122.arg [0, 1, 2, [4, 3], 3, [4, 3]]
+collec.122.interp "<[4, 3]>"
+collec.122.lam [4, 3]
+collec.123.stmt 2.5
+collec.123.meth 2.5
+collec.123.blk 2.5
+collec.123.arg [0, 1, 2, 2.5, 3, 2.5]
+collec.123.interp "<2.5>"
+collec.123.lam 2.5
+collec.124.stmt 6
+collec.124.meth 6
+collec.124.blk 6
+collec.124.arg [0, 1, 2, 6, 3, 6]
+collec.124.interp "<6>"
+collec.124.lam 6
+collec.125.stmt 1
+collec.125.meth 1
+collec.125.blk 1
+collec.125.arg [0, 1, 2, 1, 3, 1]
+collec.125.interp "<1>"
+collec.125.lam 1
+collec.126.stmt [1, 3, 5]
+collec.126.meth [1, 3, 5]
+collec.126.blk [1, 3, 5]
+collec.126.arg [0, 1, 2, [1, 3, 5], 3, [1, 3, 5]]
+collec.126.interp "<[1, 3, 5]>"
+collec.126.lam [1, 3, 5]
+collec.127.stmt [3, 7, 11]
+collec.127.meth [3, 7, 11]
+collec.127.blk [3, 7, 11]
+collec.127.arg [0, 1, 2, [3, 7, 11], 3, [3, 7, 11]]
+collec.127.interp "<[3, 7, 11]>"
+collec.127.lam [3, 7, 11]
+collec.128.stmt 2.0
+collec.128.meth 2.0
+collec.128.blk 2.0
+collec.128.arg [0, 1, 2, 2.0, 3, 2.0]
+collec.128.interp "<2.0>"
+collec.128.lam 2.0
+collec.129.stmt ["0:x", "1:y"]
+collec.129.meth ["0:x", "1:y"]
+collec.129.blk ["0:x", "1:y"]
+collec.129.arg [0, 1, 2, ["0:x", "1:y"], 3, ["0:x", "1:y"]]
+collec.129.interp "<[\"0:x\", \"1:y\"]>"
+collec.129.lam ["0:x", "1:y"]
+collec.130.stmt ["a", "b", "a", "b"]
+collec.130.meth ["a", "b", "a", "b"]
+collec.130.blk ["a", "b", "a", "b"]
+collec.130.arg [0, 1, 2, ["a", "b", "a", "b"], 3, ["a", "b", "a", "b"]]
+collec.130.interp "<[\"a\", \"b\", \"a\", \"b\"]>"
+collec.130.lam ["a", "b", "a", "b"]
+collec.131.stmt {:a=>2, :b=>4}
+collec.131.meth {:a=>2, :b=>4}
+collec.131.blk {:a=>2, :b=>4}
+collec.131.arg [0, 1, 2, {:a=>2, :b=>4}, 3, {:a=>2, :b=>4}]
+collec.131.interp "<{a: 2, b: 4}>"
+collec.131.lam {:a=>2, :b=>4}
+collec.132.stmt [[:a, 1]]
+collec.132.meth [[:a, 1]]
+collec.132.blk [[:a, 1]]
+collec.132.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.132.interp "<[[:a, 1]]>"
+collec.132.lam [[:a, 1]]
+collec.133.stmt {:a=>1, :b=>2}
+collec.133.meth {:a=>1, :b=>2}
+collec.133.blk {:a=>1, :b=>2}
+collec.133.arg [0, 1, 2, {:a=>1, :b=>2}, 3, {:a=>1, :b=>2}]
+collec.133.interp "<{a: 1, b: 2}>"
+collec.133.lam {:a=>1, :b=>2}
+collec.134.stmt {:a=>3}
+collec.134.meth {:a=>3}
+collec.134.blk {:a=>3}
+collec.134.arg [0, 1, 2, {:a=>3}, 3, {:a=>3}]
+collec.134.interp "<{a: 3}>"
+collec.134.lam {:a=>3}
+collec.135.stmt {:b=>2}
+collec.135.meth {:b=>2}
+collec.135.blk {:b=>2}
+collec.135.arg [0, 1, 2, {:b=>2}, 3, {:b=>2}]
+collec.135.interp "<{b: 2}>"
+collec.135.lam {:b=>2}
+collec.136.stmt {:a=>1}
+collec.136.meth {:a=>1}
+collec.136.blk {:a=>1}
+collec.136.arg [0, 1, 2, {:a=>1}, 3, {:a=>1}]
+collec.136.interp "<{a: 1}>"
+collec.136.lam {:a=>1}
+collec.137.stmt [:b, 2]
+collec.137.meth [:b, 2]
+collec.137.blk [:b, 2]
+collec.137.arg [0, 1, 2, [:b, 2], 3, [:b, 2]]
+collec.137.interp "<[:b, 2]>"
+collec.137.lam [:b, 2]
+collec.138.stmt [[:b, 2], [:a, 1]]
+collec.138.meth [[:b, 2], [:a, 1]]
+collec.138.blk [[:b, 2], [:a, 1]]
+collec.138.arg [0, 1, 2, [[:b, 2], [:a, 1]], 3, [[:b, 2], [:a, 1]]]
+collec.138.interp "<[[:b, 2], [:a, 1]]>"
+collec.138.lam [[:b, 2], [:a, 1]]
+collec.139.stmt 3
+collec.139.meth 3
+collec.139.blk 3
+collec.139.arg [0, 1, 2, 3, 3, 3]
+collec.139.interp "<3>"
+collec.139.lam 3
+collec.140.stmt 1
+collec.140.meth 1
+collec.140.blk 1
+collec.140.arg [0, 1, 2, 1, 3, 1]
+collec.140.interp "<1>"
+collec.140.lam 1
+collec.141.stmt [:b, 2]
+collec.141.meth [:b, 2]
+collec.141.blk [:b, 2]
+collec.141.arg [0, 1, 2, [:b, 2], 3, [:b, 2]]
+collec.141.interp "<[:b, 2]>"
+collec.141.lam [:b, 2]
+collec.142.stmt [[:a, 1, 0], [:b, 2, 1]]
+collec.142.meth [[:a, 1, 0], [:b, 2, 1]]
+collec.142.blk [[:a, 1, 0], [:b, 2, 1]]
+collec.142.arg [0, 1, 2, [[:a, 1, 0], [:b, 2, 1]], 3, [[:a, 1, 0], [:b, 2, 1]]]
+collec.142.interp "<[[:a, 1, 0], [:b, 2, 1]]>"
+collec.142.lam [[:a, 1, 0], [:b, 2, 1]]
+collec.143.stmt {:a=>2, :b=>4}
+collec.143.meth {:a=>2, :b=>4}
+collec.143.blk {:a=>2, :b=>4}
+collec.143.arg [0, 1, 2, {:a=>2, :b=>4}, 3, {:a=>2, :b=>4}]
+collec.143.interp "<{a: 2, b: 4}>"
+collec.143.lam {:a=>2, :b=>4}
+collec.144.stmt {"a"=>1, "b"=>2}
+collec.144.meth {"a"=>1, "b"=>2}
+collec.144.blk {"a"=>1, "b"=>2}
+collec.144.arg [0, 1, 2, {"a"=>1, "b"=>2}, 3, {"a"=>1, "b"=>2}]
+collec.144.interp "<{\"a\" => 1, \"b\" => 2}>"
+collec.144.lam {"a"=>1, "b"=>2}
+collec.145.stmt {:x=>1, :b=>2}
+collec.145.meth {:x=>1, :b=>2}
+collec.145.blk {:x=>1, :b=>2}
+collec.145.arg [0, 1, 2, {:x=>1, :b=>2}, 3, {:x=>1, :b=>2}]
+collec.145.interp "<{x: 1, b: 2}>"
+collec.145.lam {:x=>1, :b=>2}
+collec.146.stmt [:b]
+collec.146.meth [:b]
+collec.146.blk [:b]
+collec.146.arg [0, 1, 2, [:b], 3, [:b]]
+collec.146.interp "<[:b]>"
+collec.146.lam [:b]
+collec.147.stmt {true=>[[:a, 1]], false=>[[:b, 2]]}
+collec.147.meth {true=>[[:a, 1]], false=>[[:b, 2]]}
+collec.147.blk {true=>[[:a, 1]], false=>[[:b, 2]]}
+collec.147.arg [0, 1, 2, {true=>[[:a, 1]], false=>[[:b, 2]]}, 3, {true=>[[:a, 1]], false=>[[:b, 2]]}]
+collec.147.interp "<{true => [[:a, 1]], false => [[:b, 2]]}>"
+collec.147.lam {true=>[[:a, 1]], false=>[[:b, 2]]}
+collec.148.stmt [[[:b, 2]], [[:a, 1]]]
+collec.148.meth [[[:b, 2]], [[:a, 1]]]
+collec.148.blk [[[:b, 2]], [[:a, 1]]]
+collec.148.arg [0, 1, 2, [[[:b, 2]], [[:a, 1]]], 3, [[[:b, 2]], [[:a, 1]]]]
+collec.148.interp "<[[[:b, 2]], [[:a, 1]]]>"
+collec.148.lam [[[:b, 2]], [[:a, 1]]]
+collec.149.stmt [[[:a, 1]], [[:b, 2]]]
+collec.149.meth [[[:a, 1]], [[:b, 2]]]
+collec.149.blk [[[:a, 1]], [[:b, 2]]]
+collec.149.arg [0, 1, 2, [[[:a, 1]], [[:b, 2]]], 3, [[[:a, 1]], [[:b, 2]]]]
+collec.149.interp "<[[[:a, 1]], [[:b, 2]]]>"
+collec.149.lam [[[:a, 1]], [[:b, 2]]]
+collec.150.stmt {1=>:a, 2=>:b}
+collec.150.meth {1=>:a, 2=>:b}
+collec.150.blk {1=>:a, 2=>:b}
+collec.150.arg [0, 1, 2, {1=>:a, 2=>:b}, 3, {1=>:a, 2=>:b}]
+collec.150.interp "<{1 => :a, 2 => :b}>"
+collec.150.lam {1=>:a, 2=>:b}
+collec.151.stmt :b
+collec.151.meth :b
+collec.151.blk :b
+collec.151.arg [0, 1, 2, :b, 3, :b]
+collec.151.interp "<b>"
+collec.151.lam :b
+collec.152.stmt [1, nil]
+collec.152.meth [1, nil]
+collec.152.blk [1, nil]
+collec.152.arg [0, 1, 2, [1, nil], 3, [1, nil]]
+collec.152.interp "<[1, nil]>"
+collec.152.lam [1, nil]
+collec.153.stmt [1]
+collec.153.meth [1]
+collec.153.blk [1]
+collec.153.arg [0, 1, 2, [1], 3, [1]]
+collec.153.interp "<[1]>"
+collec.153.lam [1]
+collec.154.stmt 1
+collec.154.meth 1
+collec.154.blk 1
+collec.154.arg [0, 1, 2, 1, 3, 1]
+collec.154.interp "<1>"
+collec.154.lam 1
+collec.155.stmt 1
+collec.155.meth 1
+collec.155.blk 1
+collec.155.arg [0, 1, 2, 1, 3, 1]
+collec.155.interp "<1>"
+collec.155.lam 1
+collec.156.stmt 0
+collec.156.meth 0
+collec.156.blk 0
+collec.156.arg [0, 1, 2, 0, 3, 0]
+collec.156.interp "<0>"
+collec.156.lam 0
+collec.157.stmt :z
+collec.157.meth :z
+collec.157.blk :z
+collec.157.arg [0, 1, 2, :z, 3, :z]
+collec.157.interp "<z>"
+collec.157.lam :z
+collec.158.stmt true
+collec.158.meth true
+collec.158.blk true
+collec.158.arg [0, 1, 2, true, 3, true]
+collec.158.interp "<true>"
+collec.158.lam true
+collec.159.stmt true
+collec.159.meth true
+collec.159.blk true
+collec.159.arg [0, 1, 2, true, 3, true]
+collec.159.interp "<true>"
+collec.159.lam true
+collec.160.stmt true
+collec.160.meth true
+collec.160.blk true
+collec.160.arg [0, 1, 2, true, 3, true]
+collec.160.interp "<true>"
+collec.160.lam true
+collec.161.stmt false
+collec.161.meth false
+collec.161.blk false
+collec.161.arg [0, 1, 2, false, 3, false]
+collec.161.interp "<false>"
+collec.161.lam false
+collec.162.stmt [:a, 1, :b, 2]
+collec.162.meth [:a, 1, :b, 2]
+collec.162.blk [:a, 1, :b, 2]
+collec.162.arg [0, 1, 2, [:a, 1, :b, 2], 3, [:a, 1, :b, 2]]
+collec.162.interp "<[:a, 1, :b, 2]>"
+collec.162.lam [:a, 1, :b, 2]
+collec.163.stmt [:a, :b]
+collec.163.meth [:a, :b]
+collec.163.blk [:a, :b]
+collec.163.arg [0, 1, 2, [:a, :b], 3, [:a, :b]]
+collec.163.interp "<[:a, :b]>"
+collec.163.lam [:a, :b]
+collec.164.stmt [1, 2]
+collec.164.meth [1, 2]
+collec.164.blk [1, 2]
+collec.164.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+collec.164.interp "<[1, 2]>"
+collec.164.lam [1, 2]
+collec.165.stmt 2
+collec.165.meth 2
+collec.165.blk 2
+collec.165.arg [0, 1, 2, 2, 3, 2]
+collec.165.interp "<2>"
+collec.165.lam 2
+collec.166.stmt false
+collec.166.meth false
+collec.166.blk false
+collec.166.arg [0, 1, 2, false, 3, false]
+collec.166.interp "<false>"
+collec.166.lam false
+collec.167.stmt true
+collec.167.meth true
+collec.167.blk true
+collec.167.arg [0, 1, 2, true, 3, true]
+collec.167.interp "<true>"
+collec.167.lam true
+collec.168.stmt [:a, 1]
+collec.168.meth [:a, 1]
+collec.168.blk [:a, 1]
+collec.168.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.168.interp "<[:a, 1]>"
+collec.168.lam [:a, 1]
+collec.169.stmt [[:a, 1]]
+collec.169.meth [[:a, 1]]
+collec.169.blk [[:a, 1]]
+collec.169.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.169.interp "<[[:a, 1]]>"
+collec.169.lam [[:a, 1]]
+collec.170.stmt [[:a, 1], [:b, 2]]
+collec.170.meth [[:a, 1], [:b, 2]]
+collec.170.blk [[:a, 1], [:b, 2]]
+collec.170.arg [0, 1, 2, [[:a, 1], [:b, 2]], 3, [[:a, 1], [:b, 2]]]
+collec.170.interp "<[[:a, 1], [:b, 2]]>"
+collec.170.lam [[:a, 1], [:b, 2]]
+collec.171.stmt [:a, 2]
+collec.171.meth [:a, 2]
+collec.171.blk [:a, 2]
+collec.171.arg [0, 1, 2, [:a, 2], 3, [:a, 2]]
+collec.171.interp "<[:a, 2]>"
+collec.171.lam [:a, 2]
+collec.172.stmt {:b=>1, :a=>2}
+collec.172.meth {:b=>1, :a=>2}
+collec.172.blk {:b=>1, :a=>2}
+collec.172.arg [0, 1, 2, {:b=>1, :a=>2}, 3, {:b=>1, :a=>2}]
+collec.172.interp "<{b: 1, a: 2}>"
+collec.172.lam {:b=>1, :a=>2}
+collec.173.stmt [:a, 2]
+collec.173.meth [:a, 2]
+collec.173.blk [:a, 2]
+collec.173.arg [0, 1, 2, [:a, 2], 3, [:a, 2]]
+collec.173.interp "<[:a, 2]>"
+collec.173.lam [:a, 2]
+collec.174.stmt [[:a, 1]]
+collec.174.meth [[:a, 1]]
+collec.174.blk [[:a, 1]]
+collec.174.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.174.interp "<[[:a, 1]]>"
+collec.174.lam [[:a, 1]]
+collec.175.stmt [:a]
+collec.175.meth [:a]
+collec.175.blk [:a]
+collec.175.arg [0, 1, 2, [:a], 3, [:a]]
+collec.175.interp "<[:a]>"
+collec.175.lam [:a]
+collec.176.stmt "{\"a\" => 1, 2 => 3, nil => 4, [1] => 5}"
+collec.176.meth "{\"a\" => 1, 2 => 3, nil => 4, [1] => 5}"
+collec.176.blk "{\"a\" => 1, 2 => 3, nil => 4, [1] => 5}"
+collec.176.arg [0, 1, 2, "{\"a\" => 1, 2 => 3, nil => 4, [1] => 5}", 3, "{\"a\" => 1, 2 => 3, nil => 4, [1] => 5}"]
+collec.176.interp "<{\"a\" => 1, 2 => 3, nil => 4, [1] => 5}>"
+collec.176.lam "{\"a\" => 1, 2 => 3, nil => 4, [1] => 5}"
+collec.177.stmt "{a: 1, b: 2, \"c d\": 3, \"e-f\": 4, g: 5}"
+collec.177.meth "{a: 1, b: 2, \"c d\": 3, \"e-f\": 4, g: 5}"
+collec.177.blk "{a: 1, b: 2, \"c d\": 3, \"e-f\": 4, g: 5}"
+collec.177.arg [0, 1, 2, "{a: 1, b: 2, \"c d\": 3, \"e-f\": 4, g: 5}", 3, "{a: 1, b: 2, \"c d\": 3, \"e-f\": 4, g: 5}"]
+collec.177.interp "<{a: 1, b: 2, \"c d\": 3, \"e-f\": 4, g: 5}>"
+collec.177.lam "{a: 1, b: 2, \"c d\": 3, \"e-f\": 4, g: 5}"
+collec.178.stmt "{1 => :a}"
+collec.178.meth "{1 => :a}"
+collec.178.blk "{1 => :a}"
+collec.178.arg [0, 1, 2, "{1 => :a}", 3, "{1 => :a}"]
+collec.178.interp "<{1 => :a}>"
+collec.178.lam "{1 => :a}"
+collec.179.stmt "{a: {b: [1, {c: 2}]}}"
+collec.179.meth "{a: {b: [1, {c: 2}]}}"
+collec.179.blk "{a: {b: [1, {c: 2}]}}"
+collec.179.arg [0, 1, 2, "{a: {b: [1, {c: 2}]}}", 3, "{a: {b: [1, {c: 2}]}}"]
+collec.179.interp "<{a: {b: [1, {c: 2}]}}>"
+collec.179.lam "{a: {b: [1, {c: 2}]}}"
+collec.180.stmt "{a: 1}"
+collec.180.meth "{a: 1}"
+collec.180.blk "{a: 1}"
+collec.180.arg [0, 1, 2, "{a: 1}", 3, "{a: 1}"]
+collec.180.interp "<{a: 1}>"
+collec.180.lam "{a: 1}"
+collec.181.stmt "{a: nil}"
+collec.181.meth "{a: nil}"
+collec.181.blk "{a: nil}"
+collec.181.arg [0, 1, 2, "{a: nil}", 3, "{a: nil}"]
+collec.181.interp "<{a: nil}>"
+collec.181.lam "{a: nil}"
+collec.182.stmt [5, 1]
+collec.182.meth [5, 1]
+collec.182.blk [5, 1]
+collec.182.arg [0, 1, 2, [5, 1], 3, [5, 1]]
+collec.182.interp "<[5, 1]>"
+collec.182.lam [5, 1]
+collec.183.stmt [5, 0, false]
+collec.183.meth [5, 0, false]
+collec.183.blk [5, 0, false]
+collec.183.arg [0, 1, 2, [5, 0, false], 3, [5, 0, false]]
+collec.183.interp "<[5, 0, false]>"
+collec.183.lam [5, 0, false]
+collec.184.stmt ["abab", 0]
+collec.184.meth ["abab", 0]
+collec.184.blk ["abab", 0]
+collec.184.arg [0, 1, 2, ["abab", 0], 3, ["abab", 0]]
+collec.184.interp "<[\"abab\", 0]>"
+collec.184.lam ["abab", 0]
+collec.185.stmt [:a]
+collec.185.meth [:a]
+collec.185.blk [:a]
+collec.185.arg [0, 1, 2, [:a], 3, [:a]]
+collec.185.interp "<[:a]>"
+collec.185.lam [:a]
+collec.186.stmt {:a=>2, :b=>1}
+collec.186.meth {:a=>2, :b=>1}
+collec.186.blk {:a=>2, :b=>1}
+collec.186.arg [0, 1, 2, {:a=>2, :b=>1}, 3, {:a=>2, :b=>1}]
+collec.186.interp "<{a: 2, b: 1}>"
+collec.186.lam {:a=>2, :b=>1}
+collec.187.stmt [:b, 1]
+collec.187.meth [:b, 1]
+collec.187.blk [:b, 1]
+collec.187.arg [0, 1, 2, [:b, 1], 3, [:b, 1]]
+collec.187.interp "<[:b, 1]>"
+collec.187.lam [:b, 1]
+collec.188.stmt {}
+collec.188.meth {}
+collec.188.blk {}
+collec.188.arg [0, 1, 2, {}, 3, {}]
+collec.188.interp "<{}>"
+collec.188.lam {}
+collec.189.stmt :nf
+collec.189.meth :nf
+collec.189.blk :nf
+collec.189.arg [0, 1, 2, :nf, 3, :nf]
+collec.189.interp "<nf>"
+collec.189.lam :nf
+collec.190.stmt {:a=>1}
+collec.190.meth {:a=>1}
+collec.190.blk {:a=>1}
+collec.190.arg [0, 1, 2, {:a=>1}, 3, {:a=>1}]
+collec.190.interp "<{a: 1}>"
+collec.190.lam {:a=>1}
+collec.191.stmt {:b=>2}
+collec.191.meth {:b=>2}
+collec.191.blk {:b=>2}
+collec.191.arg [0, 1, 2, {:b=>2}, 3, {:b=>2}]
+collec.191.interp "<{b: 2}>"
+collec.191.lam {:b=>2}
+collec.192.stmt {:a=>1, :b=>2}
+collec.192.meth {:a=>1, :b=>2}
+collec.192.blk {:a=>1, :b=>2}
+collec.192.arg [0, 1, 2, {:a=>1, :b=>2}, 3, {:a=>1, :b=>2}]
+collec.192.interp "<{a: 1, b: 2}>"
+collec.192.lam {:a=>1, :b=>2}
+collec.193.stmt {:a=>1, :b=>2}
+collec.193.meth {:a=>1, :b=>2}
+collec.193.blk {:a=>1, :b=>2}
+collec.193.arg [0, 1, 2, {:a=>1, :b=>2}, 3, {:a=>1, :b=>2}]
+collec.193.interp "<{a: 1, b: 2}>"
+collec.193.lam {:a=>1, :b=>2}
+collec.194.stmt {:a=>6}
+collec.194.meth {:a=>6}
+collec.194.blk {:a=>6}
+collec.194.arg [0, 1, 2, {:a=>6}, 3, {:a=>6}]
+collec.194.interp "<{a: 6}>"
+collec.194.lam {:a=>6}
+collec.196.stmt nil
+collec.196.meth nil
+collec.196.blk nil
+collec.196.arg [0, 1, 2, nil, 3, nil]
+collec.196.interp "<>"
+collec.196.lam nil
+collec.197.stmt nil
+collec.197.meth nil
+collec.197.blk nil
+collec.197.arg [0, 1, 2, nil, 3, nil]
+collec.197.interp "<>"
+collec.197.lam nil
+collec.198.stmt {:a=>1}
+collec.198.meth {:a=>1}
+collec.198.blk {:a=>1}
+collec.198.arg [0, 1, 2, {:a=>1}, 3, {:a=>1}]
+collec.198.interp "<{a: 1}>"
+collec.198.lam {:a=>1}
+collec.199.stmt [[:a], [1]]
+collec.199.meth [[:a], [1]]
+collec.199.blk [[:a], [1]]
+collec.199.arg [0, 1, 2, [[:a], [1]], 3, [[:a], [1]]]
+collec.199.interp "<[[:a], [1]]>"
+collec.199.lam [[:a], [1]]
+collec.200.stmt false
+collec.200.meth false
+collec.200.blk false
+collec.200.arg [0, 1, 2, false, 3, false]
+collec.200.interp "<false>"
+collec.200.lam false
+collec.201.stmt false
+collec.201.meth false
+collec.201.blk false
+collec.201.arg [0, 1, 2, false, 3, false]
+collec.201.interp "<false>"
+collec.201.lam false
+collec.202.stmt true
+collec.202.meth true
+collec.202.blk true
+collec.202.arg [0, 1, 2, true, 3, true]
+collec.202.interp "<true>"
+collec.202.lam true
+collec.203.stmt true
+collec.203.meth true
+collec.203.blk true
+collec.203.arg [0, 1, 2, true, 3, true]
+collec.203.interp "<true>"
+collec.203.lam true
+collec.204.stmt true
+collec.204.meth true
+collec.204.blk true
+collec.204.arg [0, 1, 2, true, 3, true]
+collec.204.interp "<true>"
+collec.204.lam true
+collec.205.stmt true
+collec.205.meth true
+collec.205.blk true
+collec.205.arg [0, 1, 2, true, 3, true]
+collec.205.interp "<true>"
+collec.205.lam true
+collec.206.stmt 1.0
+collec.206.meth 1.0
+collec.206.blk 1.0
+collec.206.arg [0, 1, 2, 1.0, 3, 1.0]
+collec.206.interp "<1.0>"
+collec.206.lam 1.0
+collec.207.stmt {1=>2}
+collec.207.meth {1=>2}
+collec.207.blk {1=>2}
+collec.207.arg [0, 1, 2, {1=>2}, 3, {1=>2}]
+collec.207.interp "<{1 => 2}>"
+collec.207.lam {1=>2}
+collec.208.stmt {1=>2, 3=>4}
+collec.208.meth {1=>2, 3=>4}
+collec.208.blk {1=>2, 3=>4}
+collec.208.arg [0, 1, 2, {1=>2, 3=>4}, 3, {1=>2, 3=>4}]
+collec.208.interp "<{1 => 2, 3 => 4}>"
+collec.208.lam {1=>2, 3=>4}
+collec.209.stmt [:a]
+collec.209.meth [:a]
+collec.209.blk [:a]
+collec.209.arg [0, 1, 2, [:a], 3, [:a]]
+collec.209.interp "<[:a]>"
+collec.209.lam [:a]
+collec.210.stmt 3
+collec.210.meth 3
+collec.210.blk 3
+collec.210.arg [0, 1, 2, 3, 3, 3]
+collec.210.interp "<3>"
+collec.210.lam 3
+collec.211.stmt [Array]
+collec.212.stmt [:a]
+collec.212.meth [:a]
+collec.212.blk [:a]
+collec.212.arg [0, 1, 2, [:a], 3, [:a]]
+collec.212.interp "<[:a]>"
+collec.212.lam [:a]
+collec.213.stmt [[:a, 1], [:b, 1]]
+collec.213.meth [[:a, 1], [:b, 1]]
+collec.213.blk [[:a, 1], [:b, 1]]
+collec.213.arg [0, 1, 2, [[:a, 1], [:b, 1]], 3, [[:a, 1], [:b, 1]]]
+collec.213.interp "<[[:a, 1], [:b, 1]]>"
+collec.213.lam [[:a, 1], [:b, 1]]
+collec.214.stmt [:a]
+collec.214.meth [:a]
+collec.214.blk [:a]
+collec.214.arg [0, 1, 2, [:a], 3, [:a]]
+collec.214.interp "<[:a]>"
+collec.214.lam [:a]
+collec.215.stmt :arr
+collec.215.meth :arr
+collec.215.blk :arr
+collec.215.arg [0, 1, 2, :arr, 3, :arr]
+collec.215.interp "<arr>"
+collec.215.lam :arr
+collec.216.stmt 1
+collec.216.meth 1
+collec.216.blk 1
+collec.216.arg [0, 1, 2, 1, 3, 1]
+collec.216.interp "<1>"
+collec.216.lam 1
+collec.217.stmt nil
+collec.217.meth nil
+collec.217.blk nil
+collec.217.arg [0, 1, 2, nil, 3, nil]
+collec.217.interp "<>"
+collec.217.lam nil
+collec.218.stmt nil
+collec.218.meth nil
+collec.218.blk nil
+collec.218.arg [0, 1, 2, nil, 3, nil]
+collec.218.interp "<>"
+collec.218.lam nil
+collec.219.stmt 1
+collec.219.meth 1
+collec.219.blk 1
+collec.219.arg [0, 1, 2, 1, 3, 1]
+collec.219.interp "<1>"
+collec.219.lam 1
+collec.220.stmt nil
+collec.220.meth nil
+collec.220.blk nil
+collec.220.arg [0, 1, 2, nil, 3, nil]
+collec.220.interp "<>"
+collec.220.lam nil
+collec.222.stmt [[:a, 1]]
+collec.222.meth [[:a, 1]]
+collec.222.blk [[:a, 1]]
+collec.222.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.222.interp "<[[:a, 1]]>"
+collec.222.lam [[:a, 1]]
+collec.223.stmt [:a, 1]
+collec.223.meth [:a, 1]
+collec.223.blk [:a, 1]
+collec.223.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.223.interp "<[:a, 1]>"
+collec.223.lam [:a, 1]
+collec.224.stmt [[[:a, 1]]]
+collec.224.meth [[[:a, 1]]]
+collec.224.blk [[[:a, 1]]]
+collec.224.arg [0, 1, 2, [[[:a, 1]]], 3, [[[:a, 1]]]]
+collec.224.interp "<[[[:a, 1]]]>"
+collec.224.lam [[[:a, 1]]]
+collec.225.stmt [[[:a, 1], 1]]
+collec.225.meth [[[:a, 1], 1]]
+collec.225.blk [[[:a, 1], 1]]
+collec.225.arg [0, 1, 2, [[[:a, 1], 1]], 3, [[[:a, 1], 1]]]
+collec.225.interp "<[[[:a, 1], 1]]>"
+collec.225.lam [[[:a, 1], 1]]
+collec.226.stmt [1]
+collec.226.meth [1]
+collec.226.blk [1]
+collec.226.arg [0, 1, 2, [1], 3, [1]]
+collec.226.interp "<[1]>"
+collec.226.lam [1]
+collec.227.stmt {:a=>1}
+collec.227.meth {:a=>1}
+collec.227.blk {:a=>1}
+collec.227.arg [0, 1, 2, {:a=>1}, 3, {:a=>1}]
+collec.227.interp "<{a: 1}>"
+collec.227.lam {:a=>1}
+collec.228.stmt {:b=>2}
+collec.228.meth {:b=>2}
+collec.228.blk {:b=>2}
+collec.228.arg [0, 1, 2, {:b=>2}, 3, {:b=>2}]
+collec.228.interp "<{b: 2}>"
+collec.228.lam {:b=>2}
+collec.229.stmt [1, 2]
+collec.229.meth [1, 2]
+collec.229.blk [1, 2]
+collec.229.arg [0, 1, 2, [1, 2], 3, [1, 2]]
+collec.229.interp "<[1, 2]>"
+collec.229.lam [1, 2]
+collec.230.stmt {1=>:a}
+collec.230.meth {1=>:a}
+collec.230.blk {1=>:a}
+collec.230.arg [0, 1, 2, {1=>:a}, 3, {1=>:a}]
+collec.230.interp "<{1 => :a}>"
+collec.230.lam {1=>:a}
+collec.231.stmt [:a, 1]
+collec.231.meth [:a, 1]
+collec.231.blk [:a, 1]
+collec.231.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.231.interp "<[:a, 1]>"
+collec.231.lam [:a, 1]
+collec.232.stmt [:a, 1]
+collec.232.meth [:a, 1]
+collec.232.blk [:a, 1]
+collec.232.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.232.interp "<[:a, 1]>"
+collec.232.lam [:a, 1]
+collec.233.stmt [[:a, 1]]
+collec.233.meth [[:a, 1]]
+collec.233.blk [[:a, 1]]
+collec.233.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.233.interp "<[[:a, 1]]>"
+collec.233.lam [[:a, 1]]
+collec.234.stmt [[:a, 1]]
+collec.234.meth [[:a, 1]]
+collec.234.blk [[:a, 1]]
+collec.234.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.234.interp "<[[:a, 1]]>"
+collec.234.lam [[:a, 1]]
+collec.235.stmt [:a, 1]
+collec.235.meth [:a, 1]
+collec.235.blk [:a, 1]
+collec.235.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.235.interp "<[:a, 1]>"
+collec.235.lam [:a, 1]
+collec.236.stmt 3
+collec.236.meth 3
+collec.236.blk 3
+collec.236.arg [0, 1, 2, 3, 3, 3]
+collec.236.interp "<3>"
+collec.236.lam 3
+collec.237.stmt [[:a, 1]]
+collec.237.meth [[:a, 1]]
+collec.237.blk [[:a, 1]]
+collec.237.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.237.interp "<[[:a, 1]]>"
+collec.237.lam [[:a, 1]]
+collec.238.stmt {:a=>1}
+collec.238.meth {:a=>1}
+collec.238.blk {:a=>1}
+collec.238.arg [0, 1, 2, {:a=>1}, 3, {:a=>1}]
+collec.238.interp "<{a: 1}>"
+collec.238.lam {:a=>1}
+collec.239.stmt [:a]
+collec.239.meth [:a]
+collec.239.blk [:a]
+collec.239.arg [0, 1, 2, [:a], 3, [:a]]
+collec.239.interp "<[:a]>"
+collec.239.lam [:a]
+collec.240.stmt 1
+collec.240.meth 1
+collec.240.blk 1
+collec.240.arg [0, 1, 2, 1, 3, 1]
+collec.240.interp "<1>"
+collec.240.lam 1
+collec.241.stmt [:a, 1]
+collec.241.meth [:a, 1]
+collec.241.blk [:a, 1]
+collec.241.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.241.interp "<[:a, 1]>"
+collec.241.lam [:a, 1]
+collec.242.stmt Enumerator
+collec.243.stmt [[[:a, 1], 0]]
+collec.243.meth [[[:a, 1], 0]]
+collec.243.blk [[[:a, 1], 0]]
+collec.243.arg [0, 1, 2, [[[:a, 1], 0]], 3, [[[:a, 1], 0]]]
+collec.243.interp "<[[[:a, 1], 0]]>"
+collec.243.lam [[[:a, 1], 0]]
+collec.244.stmt {1=>[[:a, 1]]}
+collec.244.meth {1=>[[:a, 1]]}
+collec.244.blk {1=>[[:a, 1]]}
+collec.244.arg [0, 1, 2, {1=>[[:a, 1]]}, 3, {1=>[[:a, 1]]}]
+collec.244.interp "<{1 => [[:a, 1]]}>"
+collec.244.lam {1=>[[:a, 1]]}
+collec.245.stmt true
+collec.245.meth true
+collec.245.blk true
+collec.245.arg [0, 1, 2, true, 3, true]
+collec.245.interp "<true>"
+collec.245.lam true
+collec.246.stmt true
+collec.246.meth true
+collec.246.blk true
+collec.246.arg [0, 1, 2, true, 3, true]
+collec.246.interp "<true>"
+collec.246.lam true
+collec.247.stmt false
+collec.247.meth false
+collec.247.blk false
+collec.247.arg [0, 1, 2, false, 3, false]
+collec.247.interp "<false>"
+collec.247.lam false
+collec.248.stmt [:a, 1]
+collec.248.meth [:a, 1]
+collec.248.blk [:a, 1]
+collec.248.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.248.interp "<[:a, 1]>"
+collec.248.lam [:a, 1]
+collec.249.stmt [:a, 1]
+collec.249.meth [:a, 1]
+collec.249.blk [:a, 1]
+collec.249.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.249.interp "<[:a, 1]>"
+collec.249.lam [:a, 1]
+collec.250.stmt [[:a, 1]]
+collec.250.meth [[:a, 1]]
+collec.250.blk [[:a, 1]]
+collec.250.arg [0, 1, 2, [[:a, 1]], 3, [[:a, 1]]]
+collec.250.interp "<[[:a, 1]]>"
+collec.250.lam [[:a, 1]]
+collec.251.stmt [:a, 1]
+collec.251.meth [:a, 1]
+collec.251.blk [:a, 1]
+collec.251.arg [0, 1, 2, [:a, 1], 3, [:a, 1]]
+collec.251.interp "<[:a, 1]>"
+collec.251.lam [:a, 1]
+collec.252.stmt 1
+collec.252.meth 1
+collec.252.blk 1
+collec.252.arg [0, 1, 2, 1, 3, 1]
+collec.252.interp "<1>"
+collec.252.lam 1
+collec.253.stmt [:a]
+collec.253.meth [:a]
+collec.253.blk [:a]
+collec.253.arg [0, 1, 2, [:a], 3, [:a]]
+collec.253.interp "<[:a]>"
+collec.253.lam [:a]
+collec.259.stmt true
+collec.259.meth true
+collec.259.blk true
+collec.259.arg [0, 1, 2, true, 3, true]
+collec.259.interp "<true>"
+collec.259.lam true
+collec.260.stmt true
+collec.260.meth true
+collec.260.blk true
+collec.260.arg [0, 1, 2, true, 3, true]
+collec.260.interp "<true>"
+collec.260.lam true
+collec.261.stmt 1
+collec.261.meth 1
+collec.261.blk 1
+collec.261.arg [0, 1, 2, 1, 3, 1]
+collec.261.interp "<1>"
+collec.261.lam 1
+collec.262.stmt [1, 3]
+collec.262.meth [1, 3]
+collec.262.blk [1, 3]
+collec.262.arg [0, 1, 2, [1, 3], 3, [1, 3]]
+collec.262.interp "<[1, 3]>"
+collec.262.lam [1, 3]
+collec.263.stmt [2, 4]
+collec.263.meth [2, 4]
+collec.263.blk [2, 4]
+collec.263.arg [0, 1, 2, [2, 4], 3, [2, 4]]
+collec.263.interp "<[2, 4]>"
+collec.263.lam [2, 4]
+collec.264.stmt false
+collec.264.meth false
+collec.264.blk false
+collec.264.arg [0, 1, 2, false, 3, false]
+collec.264.interp "<false>"
+collec.264.lam false
+collec.265.stmt 1
+collec.265.meth 1
+collec.265.blk 1
+collec.265.arg [0, 1, 2, 1, 3, 1]
+collec.265.interp "<1>"
+collec.265.lam 1
+collec.267.stmt {true=>[1], false=>[2]}
+collec.267.meth {true=>[1], false=>[2]}
+collec.267.blk {true=>[1], false=>[2]}
+collec.267.arg [0, 1, 2, {true=>[1], false=>[2]}, 3, {true=>[1], false=>[2]}]
+collec.267.interp "<{true => [1], false => [2]}>"
+collec.267.lam {true=>[1], false=>[2]}
+collec.268.stmt [[1], [2]]
+collec.268.meth [[1], [2]]
+collec.268.blk [[1], [2]]
+collec.268.arg [0, 1, 2, [[1], [2]], 3, [[1], [2]]]
+collec.268.interp "<[[1], [2]]>"
+collec.268.lam [[1], [2]]
+collec.269.stmt nil
+collec.269.meth nil
+collec.269.blk nil
+collec.269.arg [0, 1, 2, nil, 3, nil]
+collec.269.interp "<>"
+collec.269.lam nil
+collec.270.stmt nil
+collec.270.meth nil
+collec.270.blk nil
+collec.270.arg [0, 1, 2, nil, 3, nil]
+collec.270.interp "<>"
+collec.270.lam nil
+collec.271.stmt Set
+collec.272.stmt true
+collec.272.meth true
+collec.272.blk true
+collec.272.arg [0, 1, 2, true, 3, true]
+collec.272.interp "<true>"
+collec.272.lam true
+collec.274.stmt true
+collec.274.meth true
+collec.274.blk true
+collec.274.arg [0, 1, 2, true, 3, true]
+collec.274.interp "<true>"
+collec.274.lam true
+collec.275.stmt 1
+collec.275.meth 1
+collec.275.blk 1
+collec.275.arg [0, 1, 2, 1, 3, 1]
+collec.275.interp "<1>"
+collec.275.lam 1
+collec.276.stmt 3
+collec.276.meth 3
+collec.276.blk 3
+collec.276.arg [0, 1, 2, 3, 3, 3]
+collec.276.interp "<3>"
+collec.276.lam 3
+collec.277.stmt 1
+collec.277.meth 1
+collec.277.blk 1
+collec.277.arg [0, 1, 2, 1, 3, 1]
+collec.277.interp "<1>"
+collec.277.lam 1
+collec.278.stmt true
+collec.278.meth true
+collec.278.blk true
+collec.278.arg [0, 1, 2, true, 3, true]
+collec.278.interp "<true>"
+collec.278.lam true
+collec.279.stmt true
+collec.279.meth true
+collec.279.blk true
+collec.279.arg [0, 1, 2, true, 3, true]
+collec.279.interp "<true>"
+collec.279.lam true
+collec.280.stmt [1]
+collec.280.meth [1]
+collec.280.blk [1]
+collec.280.arg [0, 1, 2, [1], 3, [1]]
+collec.280.interp "<[1]>"
+collec.280.lam [1]

@@ -1,0 +1,64 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "  echo \"plain demo\"\n"
+            },
+            "line": 23
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "indented\n  nested DEMO\n\ttab\nno #{interpolation} \\n here\n"
+            },
+            "line": 24
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "line 0 of demo\nline 1 of demo\n"
+            },
+            "line": 25
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "{\n  \"name\": \"demo\",\n  \"ports\": [\n    80,\n    443\n  ],\n  \"opts\": {\n    \"debug\": false,\n    \"ratio\": 0.5\n  }\n}"
+            },
+            "line": 26
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "523"
+            },
+            "line": 27
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "first\n+second\n"
+            },
+            "line": 28
+          }
+        ]
+      }
+    ]
+  }
+}

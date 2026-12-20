@@ -1,0 +1,151 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "hashicorp/bionic64",
+        "box_url": [
+          "https://example.com/boxes/bionic.box"
+        ],
+        "box_version": "\u003e= 1.0, \u003c 2.0",
+        "box_checksum": "0123abcd",
+        "box_checksum_type": "sha256",
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "private_network",
+            "line": 15
+          },
+          {
+            "kind": "private_network",
+            "ip": "fde4:8dba:82e1::c4",
+            "netmask": "96",
+            "line": 16
+          },
+          {
+            "kind": "private_network",
+            "ip": "172.28.128.5",
+            "netmask": "255.255.255.0",
+            "auto_config": false,
+            "line": 17
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "disabled": true,
+            "line": 10
+          },
+          {
+            "host": "src/",
+            "guest": "/srv/website",
+            "type": "rsync",
+            "options": {
+              "rsync__auto": true,
+              "rsync__exclude": ".git/"
+            },
+            "line": 11
+          },
+          {
+            "host": "~/share",
+            "guest": "/mnt/share",
+            "id": "share",
+            "mount_options": [
+              "dmode=775",
+              "fmode=664"
+            ],
+            "line": 12
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo once"
+            },
+            "line": 20
+          },
+          {
+            "type": "shell",
+            "name": "hello",
+            "run": "always",
+            "options": {
+              "inline": "echo always"
+            },
+            "line": 21
+          },
+          {
+            "type": "shell",
+            "name": "optional",
+            "run": "never",
+            "options": {
+              "env": {
+                "A": "1",
+                "B": 2
+              },
+              "inline": "echo optional"
+            },
+            "line": 22
+          },
+          {
+            "type": "file",
+            "options": {
+              "destination": ".gitconfig",
+              "source": "~/.gitconfig"
+            },
+            "line": 26
+          },
+          {
+            "type": "shell",
+            "name": "by-option",
+            "options": {
+              "inline": "true"
+            },
+            "line": 27
+          },
+          {
+            "type": "shell",
+            "name": "C",
+            "after": "hello",
+            "options": {
+              "inline": "echo C"
+            },
+            "line": 28
+          },
+          {
+            "type": "shell",
+            "name": "A",
+            "before": "all",
+            "options": {
+              "inline": "echo A"
+            },
+            "line": 29
+          },
+          {
+            "type": "shell",
+            "name": "S",
+            "after": "each",
+            "options": {
+              "inline": "echo ---"
+            },
+            "line": 30
+          },
+          {
+            "type": "ansible_local",
+            "options": {
+              "extra_vars": {
+                "ntp_server": "pool.ntp.org"
+              },
+              "install_mode": "default",
+              "playbook": "playbook.yml"
+            },
+            "line": 32
+          }
+        ]
+      }
+    ]
+  }
+}

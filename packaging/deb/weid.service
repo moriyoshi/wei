@@ -1,0 +1,83 @@
+[Unit]
+Description=wei supervisor (development machines for your edit, run and test loop)
+Documentation=file:///usr/share/doc/wei/install.md
+# Only ordering and a soft pull of the socket. There is deliberately no
+# Requires=, BindsTo= or PartOf= on any Incus unit, and nothing here is
+# stopped together with this service: stopping or restarting the supervisor
+# must never take running machines down. Do not order this unit After=
+# incus.service; the WSL image orders incus.service after this unit, and the
+# reverse would be a cycle.
+Wants=incus.socket
+After=incus.socket
+
+[Service]
+Type=notify
+# The supervisor signals READY once its sockets are listening.
+NotifyAccess=main
+ExecStart=/usr/bin/weid serve
+
+# Runs as root on purpose. It administers Incus, so anyone who can use its
+# socket is already root-equivalent (the incus-admin group is, as it is for
+# Incus itself). It also has to read project folders of any user to check
+# them before mounting, and it may create synced folders there. The
+# restrictions below take away everything else that is not needed.
+User=root
+
+# /run/wei: the API socket (the daemon sets root:incus-admin 0660
+# on the socket itself). /var/lib/wei: specs, uploads and
+# operation logs. systemd creates both and applies the modes.
+# The other places it writes are listed in ReadWritePaths= below; the daemon
+# creates them itself when it needs them (the "-" means "if present").
+RuntimeDirectory=wei
+RuntimeDirectoryMode=0755
+StateDirectory=wei
+StateDirectoryMode=0700
+
+Restart=on-failure
+RestartSec=2s
+# On a stop the daemon interrupts at once the operations that resume at the
+# next start (up, halt, provisioners and so on). The others (a download, a
+# package, a snapshot being made) get 10 s, then 5 s to wind down: about 16 s
+# at the very most, so 45 s leaves room.
+TimeoutStopSec=45s
+
+# Hardening. Some usual choices are left out on purpose:
+#  - no ProtectHome, PrivateTmp or ProtectSystem=strict: project folders can
+#    be anywhere (/home, /root, /tmp, /mnt/c, ...) and must be seen exactly
+#    as the user sees them;
+#  - no UMask=: folders it creates for users must not end up private to root.
+#  - no MemoryDenyWriteExecute=: the daemon runs systemctl, journalctl,
+#    dpkg-query, apt-cache and apt-mark, which inherit the restrictions, and
+#    some of their libraries (regular-expression JIT) need writable-executable
+#    memory.
+NoNewPrivileges=yes
+ProtectSystem=full
+# What the daemon writes outside its own directories. Already writable under
+# ProtectSystem=full; listed so that tightening ProtectSystem= later does not
+# break it. /run/incus-os and /var/lib/incus-os are the IncusOS API's socket
+# and marker; /var/lib/wei-storage is the WSL image's pool mount.
+# /etc/wei is read-only under ProtectSystem=full unless it is listed: the web API of the Tailscale feature writes
+# the auth key there (tailscale.authkey, mode 0600), and nothing else.
+ReadWritePaths=-/run/wei -/var/lib/wei -/run/incus-os -/var/lib/incus-os -/var/lib/wei-storage -/etc/wei
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# File access beyond root's own is by capability: read any file, own files
+# for users, bind low forwarded ports. Widen this list if a feature needs more.
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_NET_BIND_SERVICE
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

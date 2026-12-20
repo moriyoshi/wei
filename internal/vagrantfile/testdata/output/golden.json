@@ -1,0 +1,21 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "x",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ]
+  },
+  "output": "to stdout, a line that looks like JSON: {\"ok\": false}\nto stderr\na warning\nno newline at the endinside configure\n"
+}

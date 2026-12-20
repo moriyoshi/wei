@@ -1,0 +1,22 @@
+[Unit]
+Description=Create and mount the btrfs image for Incus's storage pool
+Documentation=file:///usr/share/doc/wei/install-wsl.md
+# Everything it needs is local; it must not wait for the network.
+After=local-fs.target
+# The pool must exist before incus.service starts and before weid
+# bootstraps it. Those units order themselves after this one through their
+# drop-ins; this unit has no dependency on either.
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/wei/storage.conf
+ExecStart=/usr/lib/wei/wei-storage start
+# Unmounting fails if something still uses the pool. That is only logged, so a
+# slow shutdown of Incus never blocks the rest of the shutdown.
+ExecStop=-/usr/lib/wei/wei-storage stop
+TimeoutStartSec=5min
+TimeoutStopSec=1min
+
+[Install]
+WantedBy=multi-user.target

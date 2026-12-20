@@ -1,0 +1,19 @@
+require "pathname"
+Vagrant.configure("2") do |config|
+  config.vm.box = :"images:debian/13/cloud"
+  config.vm.box_url = ["file:///tmp/a.box", "https://example.com/b.box"]
+  config.vm.box_version = [">= 1.0", "< 2"]
+  config.vm.boot_timeout = "300"
+  config.vm.synced_folder Pathname.new("data"), "/data"
+  config.vm.provision :shell, inline: "x", run: :always
+  config.vm.provision "shell" do |s|
+    s.inline = "y"
+    s.binary = true
+    s.upload_path = "/tmp/x"
+  end
+  config.vm.provision "docker" do |d|
+    d.run "nginx", args: "-p 80:80"
+    d.run "redis"
+  end
+  config.vm.provision "shell", inline: "z", env: { "P" => Proc.new { 1 } }
+end

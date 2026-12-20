@@ -1,0 +1,2 @@
+# The user of the log store program. Never removed with the package (policy: a system user may own files).
+u wei-logd - "wei log store" /var/lib/wei-logd /usr/sbin/nologin

@@ -1,0 +1,102 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "a",
+        "line": 10,
+        "primary": false,
+        "autostart": true,
+        "box": "",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 6
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "run": "sometimes",
+            "options": {
+              "inline": "x"
+            },
+            "line": 15
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "when": "before",
+        "actions": [
+          "up"
+        ],
+        "line": 11
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 2,
+        "setting": "config.vm.boxx",
+        "message": "unknown setting (did you mean config.vm.box?)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 3,
+        "setting": "config.vm.hostnme",
+        "message": "unknown setting (did you mean config.vm.hostname?)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 4,
+        "setting": "config.ssh.usernme",
+        "message": "unknown setting (did you mean config.ssh.username?)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 5,
+        "setting": "config.vmm",
+        "message": "unknown setting (did you mean config.vm?)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 6,
+        "setting": "config.vm.synced_folder /vagrant creat",
+        "message": "unknown or unsupported option creat (did you mean create?)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 8,
+        "setting": "config.vm.provider incus cpu",
+        "message": "unknown setting (did you mean cpus?); Incus options go in config"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 10,
+        "setting": "config.vm.define a primry",
+        "message": "unknown option (did you mean primary?)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 12,
+        "setting": "config.trigger.before nme",
+        "message": "unknown trigger setting (did you mean name?)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 14,
+        "setting": "config.vagrant.plugns",
+        "message": "unknown setting (did you mean config.vagrant.plugins?)"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 15,
+        "setting": "config.vm.provision run",
+        "message": "run must be \"once\", \"always\" or \"never\", got \"sometimes\""
+      }
+    ]
+  }
+}

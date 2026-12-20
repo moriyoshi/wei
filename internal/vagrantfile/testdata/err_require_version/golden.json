@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "require_version",
+    "class": "Vagrant::Errors::VagrantVersionError",
+    "file": "$DIR/Vagrantfile",
+    "line": 1,
+    "message": "This Vagrantfile requires Vagrant \u003e= 2.5.0, but wei is compatible with Vagrant 2.4 (it reports version 2.4.9).",
+    "backtrace": [
+      "$DIR/Vagrantfile:1"
+    ]
+  }
+}

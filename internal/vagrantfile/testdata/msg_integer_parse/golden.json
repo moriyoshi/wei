@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "ArgumentError",
+    "file": "$DIR/Vagrantfile",
+    "line": 3,
+    "message": "invalid value for Integer(): \"two\"",
+    "backtrace": [
+      "$DIR/Vagrantfile:3"
+    ]
+  }
+}

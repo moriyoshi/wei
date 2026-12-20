@@ -1,0 +1,21 @@
+# Machines described in a YAML file next to the Vagrantfile.
+require "yaml"
+
+settings = YAML.load_file(File.join(__dir__, "machines.yml"))
+
+Vagrant.configure("2") do |config|
+  config.vm.box = settings.fetch("box", "images:debian/13/cloud")
+  settings["machines"].each do |m|
+    config.vm.define m["name"] do |machine|
+      machine.vm.hostname = m["name"]
+      machine.vm.network "private_network", ip: m["ip"] if m["ip"]
+      (m["ports"] || []).each do |port|
+        machine.vm.network "forwarded_port", guest: port["guest"], host: port["host"]
+      end
+      machine.vm.provider "incus" do |i|
+        i.cpus = m["cpus"] if m["cpus"]
+        i.memory = m["memory"] if m["memory"]
+      end
+    end
+  end
+end

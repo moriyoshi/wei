@@ -1,0 +1,28 @@
+# wei settings for the WSL distribution.
+# Restart after changing:  sudo systemctl restart weid
+
+# Serve the IncusOS-compatible API. This also switches incusd into IncusOS
+# mode (the daemon creates /var/lib/incus-os, with its own marker, for that).
+incusos_api: true
+
+# Create the storage pool, bridge and default profile on first start. The pool
+# lives on the btrfs image that wei-storage.service mounts at
+# /var/lib/wei-storage (see /etc/wei/storage.conf).
+bootstrap: true
+
+storage:
+  pool: local
+  # Where the pool is created: a folder that does not exist yet on the mounted
+  # btrfs image. The daemon creates it.
+  path: /var/lib/wei-storage/pool
+
+forward_address: 127.0.0.1
+
+ui:
+  listen: 127.0.0.1:8460
+  # Terminals that the web UI keeps while nobody looks at them; shown with
+  # their defaults. See web-terminal.md in /usr/share/doc/wei.
+  # terminals:
+  #   detach_minutes: 10    # how long a terminal without a viewer is kept (1 to 1440)
+  #   max: 8                # terminals in all (1 to 64)
+  #   max_per_machine: 4    # on one machine (1 to 32)

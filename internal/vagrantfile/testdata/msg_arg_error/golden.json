@@ -1,0 +1,13 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "ArgumentError",
+    "file": "$DIR/Vagrantfile",
+    "line": 1,
+    "message": "wrong number of arguments (given 1, expected 2)",
+    "backtrace": [
+      "$DIR/Vagrantfile:1",
+      "$DIR/Vagrantfile:4"
+    ]
+  }
+}

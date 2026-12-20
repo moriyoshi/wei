@@ -1,0 +1,88 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "web",
+        "line": 41,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "web.example.test.az+region",
+        "cpus": 2,
+        "memory_mib": 1024,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "[1, 2, 3, 4, false]"
+            },
+            "line": 47
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "a.b."
+            },
+            "line": 48
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "80,80,false,true,56,4"
+            },
+            "line": 44
+          }
+        ]
+      },
+      {
+        "name": "db",
+        "line": 41,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "db.example.test.az+region",
+        "cpus": 4,
+        "memory_mib": 2048,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "[1, 2, 3, 4, false]"
+            },
+            "line": 47
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "a.b."
+            },
+            "line": 48
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "3000,2000,true,false,56,8"
+            },
+            "line": 44
+          }
+        ]
+      }
+    ]
+  }
+}

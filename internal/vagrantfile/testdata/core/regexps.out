@@ -1,0 +1,133 @@
+4
+"o w"
+["hello", "world", "hello", "", ""]
+nil
+["03-1234", "03", "1234", "tel ", " x", 4, 6, ["03", "1234"], []]
+["2020", "05", ["y", "m"], {"y"=>"2020", "m"=>"05"}, ["2020-05", "2020", "05"]]
+nil
+"a2b4"
+"a<1>b<2>"
+"aoneb"
+"1a2b"
+"1a2b"
+"a-b"
+"a-b"
+"path\\to\\file"
+"a/b"
+"a[b]c"
+"a[b]c"
+"aBc"
+"abbc"
+["l0", "l1"]
+"baa"
+"--"
+"-a-b-c-"
+["o", "o"]
+[["o", " "], ["o", "r"]]
+122nil
+["foo", "bar"]
+["foo", "bar"]
+["a", "b", "c"]
+[2020, 1, 2]
+true
+true
+0
+6
+nil
+0
+nil
+0
+0
+0
+0
+2
+0
+nil
+2
+2
+"本語"
+nil
+true
+0
+0
+"foo"
+"5"
+1
+"aa"
+"aa"
+"abcabc"
+"abab"
+nil
+nil
+"a"
+1
+"/a/mix"
+"a/b"
+true
+true
+"a\\.b\\*c"
+/a|b\.c/
+/(?-mix:a)|(?i-mx:b)/
+"x|y"
+true
+true
+"(?-mix:a)"
+["a", "a", nil]
+["a", nil]
+nil
+["n"]
+"bb"
+nil
+["foo", "bar"]
+nil
+["a", "b", nil, "b"]
+""
+"a-b"
+"ell"
+[2, 4]
+{"x"=>"1", "y"=>"2"}
+{"x"=>"1", "y"=>"2"}
+["Camel", "Case", "String"]
+["a", "b", "c", "d"]
+"lead"
+"trail"
+["192", "10"]
+"a  b"
+"a\\nb"
+"\"tab\\there\""
+false
+true
+["a", "c"]
+"x"
+["abc", "bcd"]
+["cde"]
+[1, 2.0]
+[1, 0]
+2
+"12"
+"ab"
+[2020, 5, 6]
+true
+"xy"
+"xy"
+["hello", " ", "world"]
+1234
+"FooBar"
+"key: value"
+["a", "b", "c"]
+"a b"
+"8080"
+1
+"hosts"
+0
+0
+3
+0
+1
+0
+["a", "é", "😀"]
+["a　b"]
+nil
+nil
+0
+nil

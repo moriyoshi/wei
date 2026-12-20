@@ -1,0 +1,119 @@
+# The checks of AGENTS.md ("Before you call it done") that are not in e2e.yml: Go vet, golangci-lint and formatting, the race tests,
+# the log store's tests, notices, the web UI's typecheck, unit tests and browser tests against the mock, and the packages with
+# their own checks. e2e.yml has the scenario suites (fake and real Incus), the built-in Ruby and the docs check; docs.yml
+# publishes the site. Go and og come from `make tools` (pinned and checksummed), as the Makefile prefers; og is found by its path in .tools/.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GOTOOLCHAIN: local
+
+jobs:
+  go:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90  # the race tests, and the native files when the cache misses
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: make tools
+      - run: echo "$PWD/.tools/go/bin" >> "$GITHUB_PATH"
+      - name: Formatting
+        run: |
+          out=$(gofmt -l api client cmd internal)
+          [ -z "$out" ] || { echo "gofmt would change:"; echo "$out"; exit 1; }
+      - run: go vet ./...
+      - run: make lint
+      # The guest agent's Windows side (the rest of the tree is Linux-only).
+      - run: GOOS=windows go vet ./internal/agent/guest ./internal/agent/vdagent ./cmd/wei-agent/
+      - run: CGO_ENABLED=1 go test -race -timeout 900s ./...
+      # The log store's native files: from the cache, or built from the pinned sources (.github/actions/imbh-native).
+      - uses: ./.github/actions/imbh-native
+      - run: make logs-test
+      - run: make notices-check
+
+  web:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            scripts/oxc/package-lock.json
+      # og (the build, found in .tools/) and Go (the screen mock that web/scripts/pw.sh builds).
+      - run: make tools
+      - run: echo "$PWD/.tools/go/bin" >> "$GITHUB_PATH"
+      - name: Rootless podman (the browser runs in Playwright's container, as on a developer's machine)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman uidmap slirp4netns
+          podman info
+      - run: npm ci
+        working-directory: web
+      - run: npm run typecheck
+        working-directory: web
+      # oxlint and oxfmt, pinned in scripts/oxc (make oxc-tools installs them from its lock).
+      - run: make lint-js
+      - run: make fmt-js-check
+      # The generated API types must match api/openapi.yaml.
+      - name: API types up to date
+        working-directory: web
+        run: npm run gen && git diff --exit-code -- src/api/schema.d.ts
+      - run: npm test
+        working-directory: web
+      # The screen client (web/src/screen/screen.wasm and wasm_exec.js) is built from Go and not in Git; the UI imports it.
+      - run: make screen
+      - run: npm run build:og
+        working-directory: web
+      - run: sh scripts/pw.sh --reporter=line
+        working-directory: web
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: web-test-results
+          path: web/test-results
+          retention-days: 7
+
+  packages:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: make tools
+      - run: echo "$PWD/.tools/go/bin" >> "$GITHUB_PATH"
+      - name: Rootless podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman uidmap slirp4netns
+          podman info
+      - run: npm ci
+        working-directory: web
+      # Both packages, each checked by its verify script, and the WSL image's first-run script. The upgrade from the
+      # old package names (packaging/deb/test-rename.sh) needs those old packages, which are not in the repository.
+      - uses: ./.github/actions/imbh-native
+      - run: make deb logs-deb
+      - run: packaging/wsl/test-oobe.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: build/*.deb
+          retention-days: 7

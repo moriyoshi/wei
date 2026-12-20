@@ -1,0 +1,3 @@
+Vagrant.configure("1") do |config|
+  config.vm.box = "old"
+end

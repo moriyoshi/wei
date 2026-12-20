@@ -1,0 +1,9 @@
+{
+  "error": {
+    "kind": "syntax",
+    "class": "SyntaxError",
+    "file": "$DIR/Vagrantfile",
+    "line": 3,
+    "message": "(depends on the Ruby version)"
+  }
+}

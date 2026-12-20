@@ -1,0 +1,3 @@
+require "yaml"
+cfg = YAML.load_file("missing.yml")
+Vagrant.configure("2") { |config| config.vm.box = cfg["box"] }

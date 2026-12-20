@@ -1,0 +1,5 @@
+require_relative "lib/helper"
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  Helper.size_for("xl")
+end

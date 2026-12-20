@@ -1,0 +1,95 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "guest": "linux",
+        "communicator": "ssh",
+        "ssh": {
+          "username": "ubuntu",
+          "forward_agent": true,
+          "shell": "bash -l",
+          "extra_args": [
+            "-o",
+            "ServerAliveInterval=30"
+          ]
+        },
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo fine"
+            },
+            "line": 14
+          }
+        ]
+      }
+    ],
+    "problems": [
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 3,
+        "setting": "config.vm.usable_port_range",
+        "message": "is a Vagrant setting that wei doesn't support"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 4,
+        "setting": "config.vm.graceful_halt_timeout",
+        "message": "is a Vagrant setting that wei doesn't support"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 5,
+        "setting": "config.vm.cloud_init",
+        "message": "is a Vagrant setting that wei doesn't support"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 6,
+        "setting": "config.vm.box_download_insecure",
+        "message": "is a Vagrant setting that wei doesn't support"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 7,
+        "setting": "config.ssh.insert_key",
+        "message": "is a Vagrant setting that wei doesn't support"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 8,
+        "setting": "config.ssh.private_key_path",
+        "message": "is a Vagrant setting that wei doesn't support"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 9,
+        "setting": "config.ssh.port",
+        "message": "is a Vagrant setting that wei doesn't support"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 10,
+        "setting": "config.nfs.map_uid",
+        "message": "NFS is not supported"
+      },
+      {
+        "file": "$DIR/Vagrantfile",
+        "line": 11,
+        "setting": "config.push.define local-exec",
+        "message": "Vagrant Push is not supported"
+      }
+    ]
+  }
+}

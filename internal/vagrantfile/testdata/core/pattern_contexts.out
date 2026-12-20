@@ -1,0 +1,67 @@
+[1, 3]
+!! NoMatchingPatternError
+4
+1
+[10]
+2
+[3, 7]
+[true, false]
+2
+[6]
+10
+[1, 3]
+30
+[1, :two, 3]
+[:i, :s, :y]
+[:int, :str]
+[:rescued, :ensured]
+"boom"
+3
+11
+5
+:a
+true
+5
+:two
+{:k=>:v}
+{:k=>:v}
+[:v, 2]
+11
+10
+11
+11
+"one,two"
+"abc"
+"xyz"
+[1, 2, 3, 4]
+{:a=>1, :b=>2}
+1
+[0, 9, 0]
+5
+-2
+false
+:y
+:both
+printed
+nil
+[:zero, :one, :many]
+[0, 5]
+[true, false]
+[true, true, false]
+1
+:inner
+:guard_ok
+:range
+:int
+["x", :admin]
+3
+10
+:lit
+:pinned_str
+:sym
+"heredoc body\n"
+2
+2
+[1, 2, 3, 4]
+1
+[:index, :user, [:create, "n"], [:other, "DELETE"]]

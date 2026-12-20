@@ -1,0 +1,167 @@
+# Everything compiled in or shipped that is not a Go module and not an npm package.
+# Read by notices.py. One record per block, blocks separated by a blank line;
+# "key: value" lines, a line that starts with a space continues the line above.
+#
+#   name     what it is called
+#   version  the version, or "-"
+#   spdx     SPDX expression (LicenseRef-public-domain for public domain)
+#   status   ok (permissive, reviewed), or undecided (a person has to decide; the
+#            check says so and `check --strict` fails)
+#   in       where it is: daemon, cli, agent, ui (a program or the web UI)
+#   what     one or two sentences for the reader of the notices
+#   texts    licence texts, in order: a path under packaging/notices/texts/, or
+#            "repo:PATH" for a file of this repository, or "module:PATH:FILE" for a
+#            file of a Go module that is in the build
+#   notice   a copyright line to print before the texts
+#   check    a file of the repository that must exist (so a moved file is noticed)
+#
+# A text that is a Debian copyright file (wasi-libc, llvm) is that package's file,
+# copied unchanged from the pinned build image (scripts/ruby/versions.env).
+
+name: mruby
+version: 4.1.1
+spdx: MIT AND BSD-2-Clause AND LicenseRef-public-domain
+status: ok
+in: cli
+what: The Ruby interpreter that reads Vagrantfiles, built to WebAssembly and
+ translated to Go (internal/mruby). The built-in gems are those of the mruby
+ release itself, all MIT; the file LEGAL of the release lists the parts that are not:
+ a BSD-2-Clause string search in src/string.c, public domain float printing in
+ src/fmt_fp.c, and a Windows-only file that is not built.
+texts: mruby/LICENSE
+ mruby/LEGAL
+check: internal/mruby/mruby.wasm
+
+name: mruby-set (gem)
+version: 4.1.1
+spdx: MIT
+status: ok
+in: cli
+what: A gem of the mruby release that has its own licence file.
+texts: mruby/mruby-set.LICENSE
+
+name: mruby-compiler (gem), with Prism
+version: 4.1.1
+spdx: MIT
+status: ok
+in: cli
+what: mruby's compiler, which is built on the Prism parser (Shopify), both MIT. The
+ Prism sources carry character-class tables derived from the Unicode Character
+ Database; the release does not reproduce a separate Unicode licence for them.
+texts: mruby/mruby-compiler.LICENSE
+ mruby/prism.LICENSE.md
+
+name: wasi-libc
+version: 0.0~git20241209.574b88d-2 (Debian)
+spdx: CC0-1.0 AND Apache-2.0 AND BSD-2-Clause AND MIT AND ISC AND BSD-3-Clause AND LicenseRef-public-domain AND LicenseRef-permissive
+status: ok
+in: cli
+what: The C library that mruby was linked against for WebAssembly: wasi-libc, with
+ its copy of musl. This is the copyright file of Debian's package, which says which
+ licence covers which files; the Apache 2.0 and CC0 texts it refers to follow.
+texts: wasi-libc/copyright
+ common/Apache-2.0
+ common/CC0-1.0
+
+name: LLVM compiler-rt builtins
+version: 19.1.7 (Debian libclang-rt-19-dev-wasm32 1:19.1.7-3)
+spdx: Apache-2.0 WITH LLVM-exception
+status: ok
+in: cli
+what: clang links the compiler-rt builtins library into every WebAssembly program it
+ builds, so a part of it is in mruby.wasm. This is the copyright file of Debian's package
+ (the whole LLVM project's); the licence of the library is the first stanza.
+texts: llvm/copyright
+
+name: wasm2go runtime
+version: 540e546099e8
+spdx: MIT
+status: ok
+in: cli
+what: The translator github.com/goccy/wasm2go made the Go code of the built-in Ruby
+ from mruby.wasm, and its runtime is copied into internal/mruby/wasm/base.
+texts: repo:internal/mruby/wasm/LICENSE.wasm2go
+check: internal/mruby/wasm/LICENSE.wasm2go
+
+name: Shinonome 16 dot font
+version: -
+spdx: LicenseRef-public-domain
+status: ok
+in: agent
+what: The bitmap font of the guest's desktop for title bars (internal/screen/compositor/fontdata).
+ The copyright file is Debian's; its last stanza covers Debian's own packaging files,
+ which are not part of what we use.
+texts: repo:internal/screen/compositor/fontdata/COPYRIGHT-shinonome
+check: internal/screen/compositor/fontdata/shinonome.bin
+
+name: xkeyboard-config keymaps (every layout and variant)
+version: 2.42
+spdx: MIT AND HPND AND X11 AND LicenseRef-permissive
+status: ok
+in: agent, daemon
+what: Every keyboard layout and variant of xkeyboard-config (the evdev rules, with the
+ extras), as the keymaps libxkbcommon compiles from them and tables of their keys
+ (internal/screen/compositor/keymaps/data, made by scripts/xkb/gen.sh from the pinned
+ Debian package), and the names and descriptions of the layouts (internal/kblayouts).
+ The guest's desktop uses the keymaps; the daemon uses them to type text on a layout.
+ The file is Debian's copyright file of that package: each notice in it is a permissive
+ X11-style licence.
+texts: repo:internal/screen/compositor/keymaps/COPYRIGHT-xkeyboard-config
+check: internal/screen/compositor/keymaps/data/keymaps.bin
+
+name: Wayland (core protocol description)
+version: -
+spdx: MIT
+status: ok
+in: agent
+what: wayland.xml, from which the guest desktop's protocol code was written
+ (internal/screen/compositor/wl/protocols).
+texts: repo:internal/screen/compositor/wl/protocols/COPYRIGHT-wayland
+check: internal/screen/compositor/wl/protocols/wayland.xml
+
+name: wayland-protocols (protocol descriptions)
+version: -
+spdx: MIT
+status: ok
+in: agent
+what: The extension protocols the guest desktop speaks (xdg-shell, text-input and
+ the others in internal/screen/compositor/wl/protocols).
+texts: repo:internal/screen/compositor/wl/protocols/COPYRIGHT-wayland-protocols
+check: internal/screen/compositor/wl/protocols/xdg-shell.xml
+
+name: ararat-web (parts of the SPICE client)
+version: -
+spdx: Apache-2.0
+status: ok
+in: daemon, ui
+what: Files of internal/screen/spice, compiled to WebAssembly for the viewer in the web
+ UI, were ported in part from github.com/hyecompany/ararat-web (spice-native); each
+ carries a note. NOTICE lists them. If ararat-web has a NOTICE file of its own, its
+ text has to be added here (not checked; there is no copy in this repository).
+notice: Copyright (C) 2026 Hye Hosting LLC & Hye Ararat contributors
+texts: common/Apache-2.0
+check: internal/screen/spice/lz.go
+
+name: Code adapted from lxc/incus-os (incus-osd)
+version: -
+spdx: Apache-2.0
+status: ok
+in: daemon
+what: Files of internal/rest/osapi and internal/system carry their own notice in the
+ header and say what was changed; the licence text is that of the incus-os module,
+ which is also in the Go module list.
+texts: module:github.com/lxc/incus-os/incus-osd:COPYING
+check: internal/rest/osapi/respond.go
+
+name: Krub (font)
+version: -
+spdx: OFL-1.1
+status: ok
+in: ui
+what: The typeface of the web UI's text (web/public/fonts/krub), by Cadson Demak, from
+ google/fonts ofl/krub. Subset to Latin, Latin-1 Supplement, Latin Extended-A and
+ punctuation, and converted to WOFF2; the glyphs are not changed. The licence declares
+ no Reserved Font Name, so the family keeps its name.
+texts: krub/OFL.txt
+notice: Copyright 2018 The Krub Project Authors (https://github.com/cadsondemak/Krub)
+check: web/public/fonts/krub/Krub-Regular.woff2

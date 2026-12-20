@@ -1,0 +1,241 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "huge",
+        "line": 6,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 8,
+        "memory_mib": 1024000,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "1.0e+15,1.0e-05,100.0,18446744073709551616,33333333333333333333,3.5,-4,2,0.30000000000000004,1.2345678901234567,3.14,3,4"
+            },
+            "line": 14
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "ff 255 5 1,234,567 [2, 1] [3, 1] [-4, 2] 3"
+            },
+            "line": 15
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "[1, 2, 3] [\"A\", \"b\", \"c\"] [\"A\", \"b\", \"c\"] [1, \"b\"] [:a, :b] [1, 4, 7, 10]"
+            },
+            "line": 16
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "1000.0 1000.0 1000.0 1000 1000.00 1000.0 1.000000e+03 1111101000 Rational"
+            },
+            "line": 11
+          }
+        ]
+      },
+      {
+        "name": "large",
+        "line": 6,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 8,
+        "memory_mib": 12288,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "1.0e+15,1.0e-05,100.0,18446744073709551616,33333333333333333333,3.5,-4,2,0.30000000000000004,1.2345678901234567,3.14,3,4"
+            },
+            "line": 14
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "ff 255 5 1,234,567 [2, 1] [3, 1] [-4, 2] 3"
+            },
+            "line": 15
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "[1, 2, 3] [\"A\", \"b\", \"c\"] [\"A\", \"b\", \"c\"] [1, \"b\"] [:a, :b] [1, 4, 7, 10]"
+            },
+            "line": 16
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "12 12 12 12 12.00 012.0 1.200000e+01 1100 Rational"
+            },
+            "line": 11
+          }
+        ]
+      },
+      {
+        "name": "medium",
+        "line": 6,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 4,
+        "memory_mib": 3328,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "1.0e+15,1.0e-05,100.0,18446744073709551616,33333333333333333333,3.5,-4,2,0.30000000000000004,1.2345678901234567,3.14,3,4"
+            },
+            "line": 14
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "ff 255 5 1,234,567 [2, 1] [3, 1] [-4, 2] 3"
+            },
+            "line": 15
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "[1, 2, 3] [\"A\", \"b\", \"c\"] [\"A\", \"b\", \"c\"] [1, \"b\"] [:a, :b] [1, 4, 7, 10]"
+            },
+            "line": 16
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "3.25 3.25 3.3 3 3.25 003.2 3.250000e+00 11 Rational"
+            },
+            "line": 11
+          }
+        ]
+      },
+      {
+        "name": "small",
+        "line": 6,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 2,
+        "memory_mib": 1536,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "1.0e+15,1.0e-05,100.0,18446744073709551616,33333333333333333333,3.5,-4,2,0.30000000000000004,1.2345678901234567,3.14,3,4"
+            },
+            "line": 14
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "ff 255 5 1,234,567 [2, 1] [3, 1] [-4, 2] 3"
+            },
+            "line": 15
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "[1, 2, 3] [\"A\", \"b\", \"c\"] [\"A\", \"b\", \"c\"] [1, \"b\"] [:a, :b] [1, 4, 7, 10]"
+            },
+            "line": 16
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "1.5 1.5 1.5 1 1.50 001.5 1.500000e+00 1 Rational"
+            },
+            "line": 11
+          }
+        ]
+      },
+      {
+        "name": "tiny",
+        "line": 6,
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "cpus": 1,
+        "memory_mib": 128,
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "1.0e+15,1.0e-05,100.0,18446744073709551616,33333333333333333333,3.5,-4,2,0.30000000000000004,1.2345678901234567,3.14,3,4"
+            },
+            "line": 14
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "ff 255 5 1,234,567 [2, 1] [3, 1] [-4, 2] 3"
+            },
+            "line": 15
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "[1, 2, 3] [\"A\", \"b\", \"c\"] [\"A\", \"b\", \"c\"] [1, \"b\"] [:a, :b] [1, 4, 7, 10]"
+            },
+            "line": 16
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "0.125 0.125 0.1 0 0.12 000.1 1.250000e-01 0 Rational"
+            },
+            "line": 11
+          }
+        ]
+      }
+    ]
+  }
+}

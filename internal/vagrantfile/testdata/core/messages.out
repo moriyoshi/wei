@@ -1,0 +1,63 @@
+!! NameError: undefined local variable or method 'foo' for main
+!! NoMethodError: undefined method 'foo' for main
+!! NoMethodError: undefined method 'foo' for main
+!! NoMethodError: undefined method 'foo' for main
+!! NoMethodError: undefined method 'foo' for nil
+!! NoMethodError: undefined method 'foo' for an instance of Integer
+!! NoMethodError: undefined method 'foo' for an instance of Object
+!! NoMethodError: undefined method 'foo' for class Class
+!! NoMethodError: undefined method 'foo' for module Kernel
+!! NoMethodError: undefined method 'foo' for an instance of String
+!! NoMethodError: undefined method 'foo' for an instance of Array
+!! NoMethodError: undefined method 'foo' for an instance of Symbol
+!! NameError: uninitialized constant Foo
+!! NameError: uninitialized constant Math::Foo
+!! NameError: undefined local variable or method 'foo' for an instance of Object
+!! NoMethodError: undefined method 'foo' for nil
+!! ArgumentError: wrong number of arguments (given 0, expected 1)
+!! ArgumentError: wrong number of arguments (given 2, expected 0..1)
+!! ArgumentError: invalid value for Integer(): "a"
+!! NoMethodError: undefined method 'unknown' for an instance of Symbol
+!! KeyError: key not found: :a
+!! IndexError: index 3 outside of array bounds: 0...0
+!! KeyError: key not found: "a"
+!! NoMethodError: undefined method 'frozen_foo' for an instance of String
+!! NoMethodError: undefined method 'foo' for true
+!! NoMethodError: undefined method 'foo' for an instance of Float
+!! NoMethodError: undefined method 'foo' for an instance of Range
+!! RuntimeError: plain
+!! NoMethodError: undefined method 'foo' for module Comparable
+!! ArgumentError: wrong number of arguments (given 0, expected 1)
+!! ArgumentError: wrong number of arguments (given 0, expected 1..2)
+!! ArgumentError: missing keyword: :a
+!! ArgumentError: unknown keyword: :b
+!! ArgumentError: wrong number of arguments (given 1, expected 0)
+!! TypeError: no implicit conversion of String into Integer
+!! TypeError: can't convert nil into Integer
+!! TypeError: no implicit conversion of nil into String
+!! TypeError: no implicit conversion of Integer into String
+!! TypeError: String can't be coerced into Integer
+!! TypeError: nil can't be coerced into Integer
+!! TypeError: no implicit conversion of Integer into Array
+!! ArgumentError: comparison of Integer with String failed
+!! ZeroDivisionError: divided by 0
+!! ZeroDivisionError: divided by 0
+!! ArgumentError: invalid value for Float(): "a"
+!! NoMethodError: undefined method '+' for nil
+!! NoMethodError: undefined method '<' for an instance of Object
+!! NoMethodError: undefined method '+' for an instance of Symbol
+!! FrozenError: can't modify frozen String: "abc"
+!! FrozenError: can't modify frozen Array: [1]
+!! FrozenError: can't modify frozen Hash: {a: 1}
+!! NameError: uninitialized constant A_CONSTANT_X
+!! NameError: 'bad' is not allowed as an instance variable name
+!! KeyError: key not found: "k"
+!! KeyError: key not found: "NOPE_X"
+!! Errno::ENOENT: No such file or directory @ rb_sysopen - /nonexistent
+!! ArgumentError: ArgumentError
+!! ArgumentError: wrong number of arguments (given 0, expected 1..2)
+!! ArgumentError: zero width padding
+!! ArgumentError: negative argument
+!! RuntimeError: after
+!! UncaughtThrowError: uncaught throw :b
+!! NoMethodError: undefined method 'unknown_thing' for an instance of Symbol

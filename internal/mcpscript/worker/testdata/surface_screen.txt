@@ -1,0 +1,1515 @@
+class Object < BasicObject
+const ARGV = Array
+class ArgumentError < StandardError
+class Array < Object
+  includes Enumerable
+  .[]
+  #&
+  #*
+  #+
+  #-
+  #<<
+  #<=>
+  #==
+  #[]
+  #[]=
+  #__combination
+  #__combination_init
+  #__combination_next
+  #__count
+  #__fetch
+  #__fill_exec
+  #__fill_parse_arg
+  #__max
+  #__min
+  #__minmax
+  #__normalize_index
+  #__product_generate
+  #__product_next
+  #__svalue
+  #__uniq
+  #__uniq!
+  #append
+  #assoc
+  #at
+  #bsearch
+  #bsearch_index
+  #clear
+  #collect!
+  #combination
+  #compact
+  #compact!
+  #concat
+  #count
+  #deconstruct
+  #delete
+  #delete_at
+  #delete_if
+  #difference
+  #dig
+  #each
+  #each_index
+  #empty?
+  #entries
+  #eql?
+  #fetch
+  #fetch_values
+  #fill
+  #filter!
+  #find
+  #first
+  #flatten
+  #flatten!
+  #include?
+  #index
+  #insert
+  #inspect
+  #intersect?
+  #intersection
+  #join
+  #keep_if
+  #last
+  #length
+  #map!
+  #max
+  #member?
+  #min
+  #minmax
+  #pack
+  #permutation
+  #pop
+  #prepend
+  #product
+  #push
+  #rassoc
+  #reject!
+  #repeated_combination
+  #repeated_permutation
+  #replace
+  #reverse
+  #reverse!
+  #reverse_each
+  #rfind
+  #rindex
+  #rotate
+  #rotate!
+  #sample
+  #select!
+  #shift
+  #shuffle
+  #shuffle!
+  #size
+  #slice
+  #slice!
+  #sort
+  #sort!
+  #sort_by
+  #sort_by!
+  #to_a
+  #to_h
+  #to_s
+  #transpose
+  #union
+  #uniq
+  #uniq!
+  #unshift
+  #values_at
+  #|
+  private #initialize
+  private #initialize_copy
+const Array::NONE = Object
+class BasicObject
+  #!
+  #!=
+  #==
+  #__id__
+  #__send__
+  #equal?
+  #instance_eval
+  #instance_exec
+  private #initialize
+  private #method_missing
+  private #singleton_method_added
+  private #singleton_method_removed
+  private #singleton_method_undefined
+class Class < Module
+  .new
+  #allocate
+  #attached_object
+  #new
+  #subclasses
+  #superclass
+  private #inherited
+  private #initialize
+class Comparable
+  #<
+  #<=
+  #==
+  #>
+  #>=
+  #between?
+  #clamp
+class Complex < Numeric
+  includes Comparable
+  .polar
+  .rect
+  .rectangular
+  #*
+  #**
+  #+
+  #+@
+  #-
+  #-@
+  #/
+  #<=>
+  #==
+  #abs
+  #abs2
+  #angle
+  #arg
+  #conj
+  #conjugate
+  #eql?
+  #fdiv
+  #hash
+  #imag
+  #imaginary
+  #inspect
+  #magnitude
+  #phase
+  #polar
+  #quo
+  #real
+  #real?
+  #rect
+  #rectangular
+  #to_c
+  #to_f
+  #to_i
+  #to_r
+  #to_s
+class Data < Object
+  .define
+  #==
+  #deconstruct
+  #deconstruct_keys
+  #eql?
+  #inspect
+  #members
+  #to_h
+  #to_s
+  #with
+  private #__init_with_kw
+  private #initialize
+  private #initialize_copy
+class EOFError < IOError
+class Encoding
+const Encoding::ASCII_8BIT = String
+const Encoding::BINARY = String
+const Encoding::UTF_8 = String
+class Enumerable
+  .__update_hash
+  #all?
+  #any?
+  #chain
+  #chunk
+  #chunk_while
+  #collect
+  #collect_concat
+  #count
+  #cycle
+  #detect
+  #drop
+  #drop_while
+  #each_cons
+  #each_entry
+  #each_slice
+  #each_with_index
+  #each_with_object
+  #entries
+  #filter
+  #filter_map
+  #find
+  #find_all
+  #find_index
+  #first
+  #flat_map
+  #grep
+  #grep_v
+  #group_by
+  #hash
+  #include?
+  #inject
+  #lazy
+  #map
+  #max
+  #max_by
+  #member?
+  #min
+  #min_by
+  #minmax
+  #minmax_by
+  #none?
+  #one?
+  #partition
+  #reduce
+  #reject
+  #reverse_each
+  #select
+  #sort
+  #sort_by
+  #sum
+  #take
+  #take_while
+  #tally
+  #to_a
+  #to_h
+  #uniq
+  #zip
+  private #__update_hash
+const Enumerable::NONE = Object
+class Enumerator < Object
+  includes Enumerable
+  .produce
+  #+
+  #each
+  #each_with_index
+  #feed
+  #inspect
+  #next
+  #next_values
+  #peek
+  #peek_values
+  #rewind
+  #size
+  #with_index
+  #with_object
+  private #__enumerator_block_call
+  private #initialize
+  private #initialize_copy
+class Enumerator::Chain < Object
+  includes Enumerable
+  #+
+  #each
+  #inspect
+  #rewind
+  #size
+  private #initialize
+const Enumerator::Chain::NONE = Object
+class Enumerator::Generator < Object
+  includes Enumerable
+  #each
+  private #initialize
+const Enumerator::Generator::NONE = Object
+class Enumerator::Lazy < Enumerator
+  includes Enumerable
+  #collect
+  #collect_concat
+  #drop
+  #drop_while
+  #enum_for
+  #find_all
+  #flat_map
+  #force
+  #grep
+  #grep_v
+  #map
+  #reject
+  #select
+  #take
+  #take_while
+  #tap_each
+  #to_enum
+  #uniq
+  #zip
+  private #initialize
+const Enumerator::Lazy::NONE = Object
+class Enumerator::Lazy::Yielder < Object
+  #<<
+  #yield
+  private #initialize
+const Enumerator::NONE = Object
+class Exception < Object
+  .exception
+  #backtrace
+  #exception
+  #inspect
+  #message
+  #set_backtrace
+  #to_s
+  private #initialize
+class FalseClass < Object
+  #&
+  #^
+  #inspect
+  #to_s
+  #|
+class Fiber < Object
+  .current
+  .yield
+  #==
+  #alive?
+  #inspect
+  #resume
+  #to_s
+  #transfer
+  private #initialize
+class FiberError < StandardError
+class Fixnum < Numeric
+  includes Comparable
+  .__ensure
+  .sqrt
+  #%
+  #&
+  #*
+  #**
+  #+
+  #-
+  #/
+  #<
+  #<<
+  #<=
+  #<=>
+  #==
+  #>
+  #>=
+  #>>
+  #^
+  #__coerce_step_counter
+  #allbits?
+  #anybits?
+  #bit_length
+  #ceil
+  #ceildiv
+  #chr
+  #digits
+  #div
+  #divmod
+  #downto
+  #even?
+  #fdiv
+  #floor
+  #gcd
+  #hash
+  #inspect
+  #integer?
+  #lcm
+  #modulo
+  #next
+  #nobits?
+  #odd?
+  #pow
+  #quo
+  #remainder
+  #round
+  #size
+  #step
+  #succ
+  #times
+  #to_f
+  #to_i
+  #to_int
+  #to_r
+  #to_s
+  #truncate
+  #upto
+  #|
+  #~
+class Float < Numeric
+  includes Comparable
+  #%
+  #*
+  #**
+  #+
+  #-
+  #/
+  #<
+  #<=
+  #<=>
+  #==
+  #>
+  #>=
+  #abs
+  #ceil
+  #div
+  #divmod
+  #fdiv
+  #finite?
+  #floor
+  #hash
+  #infinite?
+  #inspect
+  #modulo
+  #nan?
+  #quo
+  #remainder
+  #round
+  #step
+  #to_f
+  #to_i
+  #to_r
+  #to_s
+  #truncate
+const Float::DIG = Integer
+const Float::EPSILON = Float
+const Float::INFINITY = Float
+const Float::MANT_DIG = Integer
+const Float::MAX = Float
+const Float::MAX_10_EXP = Integer
+const Float::MAX_EXP = Integer
+const Float::MIN = Float
+const Float::MIN_10_EXP = Integer
+const Float::MIN_EXP = Integer
+const Float::NAN = Float
+const Float::RADIX = Integer
+class FloatDomainError < RangeError
+class FrozenError < RuntimeError
+class Hash < Object
+  includes Enumerable
+  .[]
+  #<
+  #<=
+  #==
+  #>
+  #>=
+  #[]
+  #[]=
+  #__compact
+  #__delete
+  #__except
+  #__merge
+  #__pat_values
+  #assoc
+  #clear
+  #compact
+  #compact!
+  #deconstruct_keys
+  #default
+  #default=
+  #default_proc
+  #default_proc=
+  #delete
+  #delete_if
+  #dig
+  #each
+  #each_key
+  #each_pair
+  #each_value
+  #empty?
+  #eql?
+  #except
+  #fetch
+  #fetch_values
+  #filter
+  #filter!
+  #flatten
+  #has_key?
+  #has_value?
+  #include?
+  #inspect
+  #invert
+  #keep_if
+  #key
+  #key?
+  #keys
+  #length
+  #member?
+  #merge
+  #merge!
+  #rassoc
+  #rehash
+  #reject
+  #reject!
+  #replace
+  #select
+  #select!
+  #shift
+  #size
+  #slice
+  #slice!
+  #store
+  #to_h
+  #to_hash
+  #to_proc
+  #to_s
+  #transform_keys
+  #transform_keys!
+  #transform_values
+  #transform_values!
+  #update
+  #value?
+  #values
+  #values_at
+  private #initialize
+  private #initialize_copy
+const Hash::NONE = Object
+class IOError < StandardError
+class IndexError < StandardError
+class Kernel
+  .Array
+  .Complex
+  .Float
+  .Hash
+  .Integer
+  .Rational
+  .String
+  .__callee__
+  .__method__
+  .block_given?
+  .caller
+  .catch
+  .exit
+  .fail
+  .format
+  .global_variables
+  .iterator?
+  .lambda
+  .local_variables
+  .loop
+  .p
+  .print
+  .printf
+  .proc
+  .putc
+  .puts
+  .raise
+  .rand
+  .sprintf
+  .srand
+  .throw
+  #!~
+  #<=>
+  #===
+  #__ENCODING__
+  #__case_eqq
+  #__method_recursive?
+  #class
+  #clone
+  #define_singleton_method
+  #dup
+  #enum_for
+  #eql?
+  #extend
+  #freeze
+  #frozen?
+  #hash
+  #inspect
+  #instance_of?
+  #is_a?
+  #itself
+  #kind_of?
+  #method
+  #methods
+  #nil?
+  #object_id
+  #private_methods
+  #protected_methods
+  #public_methods
+  #public_send
+  #respond_to?
+  #result
+  #screen
+  #send
+  #singleton_class
+  #singleton_method
+  #singleton_methods
+  #sleep
+  #tap
+  #then
+  #to_enum
+  #to_s
+  #yield_self
+  private #Array
+  private #Complex
+  private #Float
+  private #Hash
+  private #Integer
+  private #Rational
+  private #String
+  private #__callee__
+  private #__defined_const?
+  private #__defined_const_path?
+  private #__defined_cvar?
+  private #__defined_gvar?
+  private #__defined_ivar?
+  private #__defined_method?
+  private #__defined_super?
+  private #__defined_yield?
+  private #__method__
+  private #__pm_arr
+  private #__pm_dkeys
+  private #__pm_dup
+  private #__pm_empty
+  private #__pm_eqq
+  private #__pm_findfail
+  private #__pm_guard
+  private #__pm_hash
+  private #__pm_key
+  private #__pm_nilrest
+  private #__pm_nomatch
+  private #__pm_post
+  private #__pm_pre
+  private #__pm_slice
+  private #block_given?
+  private #caller
+  private #catch
+  private #exit
+  private #fail
+  private #format
+  private #global_variables
+  private #initialize_copy
+  private #iterator?
+  private #lambda
+  private #local_variables
+  private #loop
+  private #p
+  private #print
+  private #printf
+  private #proc
+  private #putc
+  private #puts
+  private #raise
+  private #rand
+  private #respond_to_missing?
+  private #sprintf
+  private #srand
+  private #throw
+class KeyError < IndexError
+class LocalJumpError < StandardError
+const MRUBY_COPYRIGHT = String
+const MRUBY_DESCRIPTION = String
+const MRUBY_PLATFORM = String
+const MRUBY_RELEASE_DATE = String
+const MRUBY_RELEASE_NO = Integer
+const MRUBY_REVISION = String
+const MRUBY_VERSION = String
+class MatchData < Object
+  #[]
+  #__group
+  #__last_group
+  #__post_match
+  #__pre_match
+  #begin
+  #captures
+  #end
+  #inspect
+  #length
+  #named_captures
+  #names
+  #offset
+  #post_match
+  #pre_match
+  #regexp
+  #size
+  #string
+  #to_a
+  #to_s
+  #values_at
+class Math
+  .acos
+  .acosh
+  .asin
+  .asinh
+  .atan
+  .atan2
+  .atanh
+  .cbrt
+  .cos
+  .cosh
+  .erf
+  .erfc
+  .exp
+  .expm1
+  .frexp
+  .hypot
+  .ldexp
+  .log
+  .log10
+  .log1p
+  .log2
+  .sin
+  .sinh
+  .sqrt
+  .tan
+  .tanh
+  private #acos
+  private #acosh
+  private #asin
+  private #asinh
+  private #atan
+  private #atan2
+  private #atanh
+  private #cbrt
+  private #cos
+  private #cosh
+  private #erf
+  private #erfc
+  private #exp
+  private #expm1
+  private #frexp
+  private #hypot
+  private #ldexp
+  private #log
+  private #log10
+  private #log1p
+  private #log2
+  private #sin
+  private #sinh
+  private #sqrt
+  private #tan
+  private #tanh
+class Math::DomainError < StandardError
+const Math::E = Float
+const Math::PI = Float
+class Method < Object
+  #<<
+  #==
+  #>>
+  #[]
+  #arity
+  #call
+  #eql?
+  #inspect
+  #name
+  #owner
+  #parameters
+  #receiver
+  #source_location
+  #super_method
+  #to_proc
+  #to_s
+  #unbind
+class Module < Object
+  .constants
+  .nesting
+  #<
+  #<=
+  #<=>
+  #===
+  #>
+  #>=
+  #alias_method
+  #ancestors
+  #attr
+  #attr_accessor
+  #attr_reader
+  #attr_writer
+  #class_eval
+  #class_exec
+  #class_variable_defined?
+  #class_variable_get
+  #class_variable_set
+  #class_variables
+  #const_defined?
+  #const_get
+  #const_missing
+  #const_set
+  #constants
+  #define_method
+  #dup
+  #include
+  #include?
+  #included_modules
+  #inspect
+  #instance_method
+  #instance_methods
+  #method_defined?
+  #method_removed
+  #module_eval
+  #module_exec
+  #name
+  #prepend
+  #private_instance_methods
+  #protected_instance_methods
+  #public_instance_methods
+  #remove_class_variable
+  #remove_method
+  #singleton_class?
+  #to_s
+  #undef_method
+  #undefined_instance_methods
+  private #const_added
+  private #extended
+  private #included
+  private #initialize
+  private #method_added
+  private #method_undefined
+  private #module_function
+  private #prepended
+  private #private
+  private #protected
+  private #public
+  private #remove_const
+class NameError < StandardError
+  #name
+  #name=
+  private #initialize
+class NilClass < Object
+  #&
+  #=~
+  #^
+  #inspect
+  #nil?
+  #to_a
+  #to_c
+  #to_f
+  #to_h
+  #to_i
+  #to_r
+  #to_s
+  #|
+class NoMatchingPatternError < StandardError
+class NoMatchingPatternKeyError < NoMatchingPatternError
+  #key
+  #matchee
+  private #initialize
+class NoMemoryError < Exception
+class NoMethodError < NameError
+  #args
+  private #initialize
+class NotImplementedError < ScriptError
+class Numeric < Object
+  includes Comparable
+  #+@
+  #-@
+  #abs
+  #eql?
+  #fdiv
+  #finite?
+  #i
+  #infinite?
+  #integer?
+  #negative?
+  #nonzero?
+  #positive?
+  #to_c
+  #to_r
+  #zero?
+class Proc < Object
+  .new
+  #<<
+  #==
+  #===
+  #>>
+  #[]
+  #arity
+  #call
+  #curry
+  #eql?
+  #hash
+  #inspect
+  #lambda?
+  #parameters
+  #source_location
+  #to_proc
+  #to_s
+  #yield
+  private #initialize_copy
+const RUBY_ENGINE = String
+const RUBY_ENGINE_VERSION = String
+const RUBY_VERSION = String
+class Random < Object
+  .bytes
+  .rand
+  .srand
+  #bytes
+  #initialize
+  #rand
+  #srand
+class Range < Object
+  includes Enumerable
+  #==
+  #===
+  #__empty_range?
+  #__num_to_a
+  #begin
+  #cover?
+  #each
+  #end
+  #entries
+  #eql?
+  #exclude_end?
+  #first
+  #hash
+  #include?
+  #inspect
+  #last
+  #max
+  #member?
+  #min
+  #overlap?
+  #size
+  #to_a
+  #to_s
+  private #initialize
+  private #initialize_copy
+const Range::NONE = Object
+class RangeError < StandardError
+class Rational < Numeric
+  includes Comparable
+  #*
+  #**
+  #+
+  #-
+  #-@
+  #/
+  #<=>
+  #==
+  #__cmp
+  #denominator
+  #hash
+  #inspect
+  #negative?
+  #numerator
+  #quo
+  #to_f
+  #to_i
+  #to_r
+  #to_s
+class Regexp < Object
+  .compile
+  .escape
+  .last_match
+  .quote
+  .union
+  #==
+  #===
+  #=~
+  #casefold?
+  #eql?
+  #hash
+  #inspect
+  #match
+  #match?
+  #named_captures
+  #names
+  #options
+  #source
+  #to_s
+  private #__check_initialized
+  private #initialize
+  private #initialize_copy
+const Regexp::EXTENDED = Integer
+const Regexp::IGNORECASE = Integer
+const Regexp::MULTILINE = Integer
+const Regexp::PARSE_DEPTH_LIMIT = Integer
+const Regexp::STACK_LIMIT = Integer
+const Regexp::STEP_LIMIT = Integer
+class RegexpError < StandardError
+class RuntimeError < StandardError
+class Screen < Object
+  .int
+  .ms
+  .rgb
+  #__op
+  #apps
+  #clear_clipboard
+  #click
+  #clipboard
+  #clipboard=
+  #clipboard_kind
+  #double_click
+  #drag
+  #find_color
+  #keys
+  #kind
+  #launch
+  #move
+  #previous_window
+  #scrollbars
+  #set_clipboard
+  #shot
+  #size
+  #sleep
+  #type
+  #wait_change
+  #wait_still
+  #wheel
+  #windows
+  private #clip_selection
+  private #initialize
+  private #ms
+class Screen::App < Object
+  #categories
+  #description
+  #id
+  #inspect
+  #kind
+  #name
+  #process
+  #running?
+  #unlisted?
+  #windows
+  private #initialize
+class Screen::Closed < Object
+  #closed?
+  #dialogs
+  #inspect
+  #outcome
+  private #initialize
+class Screen::Error < StandardError
+class Screen::Gone < Screen::Error
+class Screen::Opened < Object
+  #exit_code
+  #exited?
+  #inspect
+  #outcome
+  #output
+  #pid
+  #running?
+  #signal
+  #started?
+  #user
+  #via
+  #window
+  #windows
+  private #initialize
+class Screen::Shot < Object
+  #attach
+  #count_color
+  #diff
+  #find_color
+  #height
+  #id
+  #inspect
+  #pixel
+  #pixels
+  #scale
+  #source_height
+  #source_width
+  #width
+  #window
+  #x
+  #y
+  private #initialize
+class Screen::Timeout < Screen::Error
+class Screen::Window < Object
+  #app
+  #app_id
+  #close
+  #dialog_of
+  #focused?
+  #height
+  #id
+  #inspect
+  #maximize
+  #maximized
+  #modal?
+  #move
+  #process
+  #resize
+  #restore
+  #shot
+  #switch
+  #title
+  #used
+  #width
+  #x
+  #y
+  private #initialize
+  private #update
+class ScriptError < Exception
+class Set < Object
+  includes Enumerable
+  .[]
+  #&
+  #+
+  #-
+  #<
+  #<<
+  #<=
+  #<=>
+  #==
+  #===
+  #>
+  #>=
+  #^
+  #__difference
+  #__do_with_enum
+  #__init
+  #__intersection
+  #__merge
+  #__subtract
+  #__union
+  #__xor
+  #add
+  #add?
+  #add_all
+  #classify
+  #clear
+  #collect!
+  #delete
+  #delete?
+  #delete_all
+  #delete_if
+  #difference
+  #disjoint?
+  #divide
+  #each
+  #empty?
+  #eql?
+  #filter!
+  #flatten
+  #flatten!
+  #hash
+  #include?
+  #include_all?
+  #include_any?
+  #inspect
+  #intersect?
+  #intersection
+  #join
+  #keep_if
+  #length
+  #map!
+  #member?
+  #merge
+  #proper_subset?
+  #proper_superset?
+  #reject!
+  #replace
+  #reset
+  #select!
+  #size
+  #subset?
+  #subtract
+  #superset?
+  #to_a
+  #to_s
+  #union
+  #|
+  private #initialize
+  private #initialize_copy
+const Set::NONE = Object
+class StandardError < Exception
+class StopIteration < IndexError
+  #result
+  #result=
+class String < Object
+  includes Comparable
+  #%
+  #*
+  #+
+  #+@
+  #-@
+  #<<
+  #<=>
+  #==
+  #=~
+  #[]
+  #[]=
+  #__byteindex
+  #__byterindex
+  #__chars
+  #__codepoints
+  #__index
+  #__lines
+  #__partition
+  #__rindex
+  #__rpartition
+  #__scrub
+  #__scrub_chunks
+  #__slice_bang
+  #__split
+  #__start_with?
+  #__sub_replace
+  #__upto_endless
+  #append_as_bytes
+  #ascii_only?
+  #b
+  #bit_clear
+  #bit_count
+  #bit_flip
+  #bit_get
+  #bit_set
+  #bit_set?
+  #bitwise_and
+  #bitwise_and!
+  #bitwise_not
+  #bitwise_not!
+  #bitwise_or
+  #bitwise_or!
+  #bitwise_xor
+  #bitwise_xor!
+  #byteindex
+  #byterindex
+  #bytes
+  #bytesize
+  #byteslice
+  #bytesplice
+  #capitalize
+  #capitalize!
+  #casecmp
+  #casecmp?
+  #center
+  #chars
+  #chomp
+  #chomp!
+  #chop
+  #chop!
+  #chr
+  #clear
+  #codepoints
+  #concat
+  #count
+  #delete
+  #delete!
+  #delete_prefix
+  #delete_prefix!
+  #delete_suffix
+  #delete_suffix!
+  #downcase
+  #downcase!
+  #dump
+  #each_byte
+  #each_char
+  #each_codepoint
+  #each_line
+  #empty?
+  #encoding
+  #end_with?
+  #eql?
+  #force_encoding
+  #getbyte
+  #gsub
+  #gsub!
+  #hash
+  #hex
+  #include?
+  #index
+  #insert
+  #inspect
+  #intern
+  #length
+  #lines
+  #ljust
+  #lstrip
+  #lstrip!
+  #match
+  #match?
+  #next
+  #next!
+  #oct
+  #ord
+  #partition
+  #prepend
+  #replace
+  #reverse
+  #reverse!
+  #rindex
+  #rjust
+  #rpartition
+  #rstrip
+  #rstrip!
+  #scan
+  #scrub
+  #setbyte
+  #size
+  #slice
+  #slice!
+  #split
+  #squeeze
+  #squeeze!
+  #start_with?
+  #strip
+  #strip!
+  #sub
+  #sub!
+  #succ
+  #succ!
+  #swapcase
+  #swapcase!
+  #to_f
+  #to_i
+  #to_s
+  #to_str
+  #to_sym
+  #tr
+  #tr!
+  #tr_s
+  #tr_s!
+  #unpack
+  #unpack1
+  #upcase
+  #upcase!
+  #upto
+  #valid_encoding?
+  private #initialize
+  private #initialize_copy
+class Struct < Object
+  includes Enumerable
+  .new
+  #==
+  #[]
+  #[]=
+  #deconstruct
+  #deconstruct_keys
+  #dig
+  #each
+  #each_pair
+  #eql?
+  #initialize
+  #inspect
+  #length
+  #members
+  #select
+  #size
+  #to_a
+  #to_h
+  #to_s
+  #values
+  #values_at
+  private #__struct_init_fwd
+  private #initialize_copy
+const Struct::NONE = Object
+class Symbol < Object
+  includes Comparable
+  #<=>
+  #==
+  #=~
+  #[]
+  #capitalize
+  #casecmp
+  #casecmp?
+  #downcase
+  #empty?
+  #inspect
+  #intern
+  #length
+  #match
+  #match?
+  #name
+  #size
+  #slice
+  #to_proc
+  #to_s
+  #to_sym
+  #upcase
+class SyntaxError < ScriptError
+class SystemCallError < StandardError
+  ._sys_fail
+  #errno
+  private #initialize
+class SystemExit < Exception
+  #status
+class SystemStackError < Exception
+class Time < Object
+  includes Comparable
+  .at
+  .gm
+  .local
+  .mktime
+  .now
+  .utc
+  #+
+  #-
+  #<=>
+  #==
+  #asctime
+  #ctime
+  #day
+  #dst?
+  #eql?
+  #friday?
+  #getgm
+  #getlocal
+  #getutc
+  #gmt?
+  #gmt_offset
+  #gmtime
+  #gmtoff
+  #hash
+  #hour
+  #inspect
+  #localtime
+  #mday
+  #min
+  #mon
+  #monday?
+  #month
+  #nsec
+  #saturday?
+  #sec
+  #strftime
+  #sunday?
+  #thursday?
+  #to_f
+  #to_i
+  #to_s
+  #tuesday?
+  #tv_nsec
+  #usec
+  #utc
+  #utc?
+  #utc_offset
+  #wday
+  #wednesday?
+  #yday
+  #year
+  #zone
+  private #initialize
+  private #initialize_copy
+class TrueClass < Object
+  #&
+  #^
+  #inspect
+  #to_s
+  #|
+class TypeError < StandardError
+class UnboundMethod < Object
+  #==
+  #arity
+  #bind
+  #bind_call
+  #eql?
+  #inspect
+  #name
+  #owner
+  #parameters
+  #source_location
+  #super_method
+  #to_s
+class UncaughtThrowError < ArgumentError
+  #tag
+  #value
+  private #initialize
+class ZeroDivisionError < StandardError
+class IO < Object
+  includes Enumerable
+  #<<
+  #autoclose?
+  #close_on_exec?
+  #closed?
+  #eof
+  #eof?
+  #flush
+  #hash
+  #isatty
+  #pos
+  #print
+  #printf
+  #putc
+  #puts
+  #sync
+  #sync=
+  #tell
+  #tty?
+  #write
+const IO::NONE = Object
+const IO::SEEK_CUR = Integer
+const IO::SEEK_END = Integer
+const IO::SEEK_SET = Integer
+singleton of IO: 
+singleton of IO: 
+global $!
+global $0
+global $__pm_why
+global $stderr
+global $stdin
+global $stdout
+global $~
+object $stdout = IO
+object $stderr = IO
+object $stdin = NilClass
+object ARGV = Array
+object screen = Screen

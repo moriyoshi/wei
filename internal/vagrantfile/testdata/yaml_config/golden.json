@@ -1,0 +1,61 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "alpha",
+        "line": 9,
+        "primary": false,
+        "autostart": true,
+        "box": "images:ubuntu/24.04/cloud",
+        "hostname": "alpha",
+        "cpus": 2,
+        "memory_mib": 1024,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "private_network",
+            "ip": "192.168.60.11",
+            "line": 11
+          },
+          {
+            "kind": "forwarded_port",
+            "guest": 80,
+            "host": 8081,
+            "line": 13
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      },
+      {
+        "name": "beta",
+        "line": 9,
+        "primary": false,
+        "autostart": true,
+        "box": "images:ubuntu/24.04/cloud",
+        "hostname": "beta",
+        "memory_mib": 2048,
+        "ssh": {},
+        "networks": [
+          {
+            "kind": "private_network",
+            "ip": "192.168.60.12",
+            "line": 11
+          }
+        ],
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ]
+      }
+    ]
+  }
+}

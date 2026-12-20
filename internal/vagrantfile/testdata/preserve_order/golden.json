@@ -1,0 +1,44 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "web",
+        "line": 3,
+        "primary": false,
+        "autostart": true,
+        "box": "",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo foo"
+            },
+            "line": 2
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo bar"
+            },
+            "line": 4
+          },
+          {
+            "type": "shell",
+            "options": {
+              "inline": "echo baz"
+            },
+            "line": 6
+          }
+        ]
+      }
+    ]
+  }
+}

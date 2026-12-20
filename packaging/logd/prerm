@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+# Stop the program and its socket when the package is removed. An upgrade leaves them: postinst restarts the program.
+if [ -d /run/systemd/system ] && [ "$1" = remove ]; then
+    deb-systemd-invoke stop 'wei-logd.socket' 'wei-logd.service' >/dev/null || true
+fi
+
+exit 0

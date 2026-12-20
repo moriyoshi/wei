@@ -1,0 +1,22 @@
+#!/bin/sh
+# Run once when the image is built: registers the opener as the system's
+# browser and makes interactive non-login bash shells set $BROWSER too. The
+# files that need no editing of the system are in rootfs/ (the links, and
+# /etc/profile.d/wei-browser.sh for login shells).
+set -eu
+browser=/usr/lib/wei/browser
+# Above the 40 to 50 of real browsers, so that it also wins if one is installed
+# in this distribution: it does not have a screen of its own.
+update-alternatives --install /usr/bin/x-www-browser x-www-browser "$browser" 90
+update-alternatives --install /usr/bin/www-browser www-browser "$browser" 90
+# /etc/bash.bashrc is the only system-wide file that an interactive bash which
+# is not a login shell reads. It ends with our line, so that an upgrade of the
+# bash package that changes the file asks about it, as dpkg does for any edit.
+# shellcheck disable=SC2016 # a comment line to write as it is
+marker='# wei: $BROWSER for interactive shells'
+if ! grep -qF "$marker" /etc/bash.bashrc; then
+    {
+        printf '\n%s\n' "$marker"
+        printf '%s\n' '[ -r /etc/profile.d/wei-browser.sh ] && . /etc/profile.d/wei-browser.sh'
+    } >> /etc/bash.bashrc
+fi

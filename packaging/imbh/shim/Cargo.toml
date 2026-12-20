@@ -1,0 +1,33 @@
+[package]
+name = "imbhbao"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[lib]
+name = "imbhbao"
+crate-type = ["staticlib"]
+
+[dependencies]
+imbh = { path = "vendor/imbh/crates/imbh", features = ["cdata", "serde", "search"] }
+imbh-core = { path = "vendor/imbh/crates/imbh-core" }
+imbh-lgtm = { path = "vendor/imbh/crates/imbh-lgtm", features = ["source"] }
+arrow-json = "58"
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "time", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures = "0.3"
+
+# IMBH is fetched into vendor/ (build-native.sh): inside this workspace's folder, so Cargo hashes its crates by the
+# relative path and the build does not depend on where the tree is; excluded, so they stay members of their own workspace.
+[workspace]
+exclude = ["vendor"]
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = "none"
+debug = 0

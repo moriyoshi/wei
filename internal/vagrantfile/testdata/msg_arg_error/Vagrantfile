@@ -1,0 +1,5 @@
+def need_two(a, b) = a + b
+Vagrant.configure("2") do |config|
+  config.vm.box = "images:debian/13/cloud"
+  need_two(1)
+end

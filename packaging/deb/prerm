@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# Stop the supervisor, and the Tailscale host program that serves it (its devices keep their keys: they are logged out only when
+# a person takes a machine off the network). Machines belong to Incus and keep running.
+if [ -d /run/systemd/system ] && [ "$1" = remove ]; then
+    deb-systemd-invoke stop 'wei-tailscale.path' 'wei-tailscale.service' >/dev/null || true
+    deb-systemd-invoke stop 'weid.service' >/dev/null || true
+fi
+
+exit 0

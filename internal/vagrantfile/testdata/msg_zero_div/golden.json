@@ -1,0 +1,12 @@
+{
+  "error": {
+    "kind": "exception",
+    "class": "ZeroDivisionError",
+    "file": "$DIR/Vagrantfile",
+    "line": 3,
+    "message": "divided by 0",
+    "backtrace": [
+      "$DIR/Vagrantfile:3"
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+# HELP incus_boot_time_seconds The unix epoch at the time of the instance start.
+# TYPE incus_boot_time_seconds counter
+incus_boot_time_seconds{name="o1",project="default",type="container"} 1.797472297e+09
+# HELP incus_cpu_seconds_total The total number of CPU time used in seconds.
+# TYPE incus_cpu_seconds_total counter
+incus_cpu_seconds_total{cpu="0",mode="system",name="o1",project="default",type="container"} 1.17199
+incus_cpu_seconds_total{cpu="0",mode="user",name="o1",project="default",type="container"} 0.938426
+# HELP incus_memory_Active_anon_bytes The amount of anonymous memory on active LRU list.
+# TYPE incus_memory_Active_anon_bytes gauge
+incus_memory_Active_anon_bytes{name="o1",project="default",type="container"} 110592
+# HELP incus_memory_Active_file_bytes The amount of file-backed memory on active LRU list.
+# TYPE incus_memory_Active_file_bytes gauge
+incus_memory_Active_file_bytes{name="o1",project="default",type="container"} 196608
+# HELP incus_memory_Active_bytes The amount of memory on active LRU list.
+# TYPE incus_memory_Active_bytes gauge
+incus_memory_Active_bytes{name="o1",project="default",type="container"} 307200
+# HELP incus_memory_Cached_bytes The amount of cached memory.
+# TYPE incus_memory_Cached_bytes gauge
+incus_memory_Cached_bytes{name="o1",project="default",type="container"} 5.828608e+06
+# HELP incus_memory_Dirty_bytes The amount of memory waiting to get written back to the disk.
+# TYPE incus_memory_Dirty_bytes gauge
+incus_memory_Dirty_bytes{name="o1",project="default",type="container"} 2.10944e+06
+# HELP incus_memory_Inactive_anon_bytes The amount of anonymous memory on inactive LRU list.
+# TYPE incus_memory_Inactive_anon_bytes gauge
+incus_memory_Inactive_anon_bytes{name="o1",project="default",type="container"} 1.406976e+07
+# HELP incus_memory_Inactive_file_bytes The amount of file-backed memory on inactive LRU list.
+# TYPE incus_memory_Inactive_file_bytes gauge
+incus_memory_Inactive_file_bytes{name="o1",project="default",type="container"} 5.472256e+06
+# HELP incus_memory_Inactive_bytes The amount of memory on inactive LRU list.
+# TYPE incus_memory_Inactive_bytes gauge
+incus_memory_Inactive_bytes{name="o1",project="default",type="container"} 1.9542016e+07
+# HELP incus_memory_Mapped_bytes The amount of mapped memory.
+# TYPE incus_memory_Mapped_bytes gauge
+incus_memory_Mapped_bytes{name="o1",project="default",type="container"} 4.562944e+06
+# HELP incus_memory_MemAvailable_bytes The amount of available memory.
+# TYPE incus_memory_MemAvailable_bytes gauge
+incus_memory_MemAvailable_bytes{name="o1",project="default",type="container"} 1.3156593248e+10
+# HELP incus_memory_MemFree_bytes The amount of free memory.
+# TYPE incus_memory_MemFree_bytes gauge
+incus_memory_MemFree_bytes{name="o1",project="default",type="container"} 1.315076464e+10
+# HELP incus_memory_MemTotal_bytes The amount of used memory.
+# TYPE incus_memory_MemTotal_bytes gauge
+incus_memory_MemTotal_bytes{name="o1",project="default",type="container"} 1.3179068e+10
+# HELP incus_memory_Shmem_bytes The amount of cached filesystem data that is swap-backed.
+# TYPE incus_memory_Shmem_bytes gauge
+incus_memory_Shmem_bytes{name="o1",project="default",type="container"} 159744
+# HELP incus_memory_Swap_bytes The amount of used swap memory.
+# TYPE incus_memory_Swap_bytes gauge
+incus_memory_Swap_bytes{name="o1",project="default",type="container"} 0
+# HELP incus_memory_Unevictable_bytes The amount of unevictable memory.
+# TYPE incus_memory_Unevictable_bytes gauge
+incus_memory_Unevictable_bytes{name="o1",project="default",type="container"} 0
+# HELP incus_memory_Writeback_bytes The amount of memory queued for syncing to disk.
+# TYPE incus_memory_Writeback_bytes gauge
+incus_memory_Writeback_bytes{name="o1",project="default",type="container"} 0
+# HELP incus_memory_OOM_kills_total The number of out of memory kills.
+# TYPE incus_memory_OOM_kills_total counter
+incus_memory_OOM_kills_total{name="o1",project="default",type="container"} 0
+# HELP incus_network_receive_bytes_total The amount of received bytes on a given interface.
+# TYPE incus_network_receive_bytes_total counter
+incus_network_receive_bytes_total{device="lo",name="o1",project="default",type="container"} 0
+incus_network_receive_bytes_total{device="eth0",name="o1",project="default",type="container"} 347
+# HELP incus_network_receive_drop_total The amount of received dropped bytes on a given interface.
+# TYPE incus_network_receive_drop_total counter
+incus_network_receive_drop_total{device="lo",name="o1",project="default",type="container"} 0
+incus_network_receive_drop_total{device="eth0",name="o1",project="default",type="container"} 0
+# HELP incus_network_receive_errs_total The amount of received errors on a given interface.
+# TYPE incus_network_receive_errs_total counter
+incus_network_receive_errs_total{device="lo",name="o1",project="default",type="container"} 0
+incus_network_receive_errs_total{device="eth0",name="o1",project="default",type="container"} 0
+# HELP incus_network_receive_packets_total The amount of received packets on a given interface.
+# TYPE incus_network_receive_packets_total counter
+incus_network_receive_packets_total{device="lo",name="o1",project="default",type="container"} 0
+incus_network_receive_packets_total{device="eth0",name="o1",project="default",type="container"} 1
+# HELP incus_network_transmit_bytes_total The amount of transmitted bytes on a given interface.
+# TYPE incus_network_transmit_bytes_total counter
+incus_network_transmit_bytes_total{device="lo",name="o1",project="default",type="container"} 0
+incus_network_transmit_bytes_total{device="eth0",name="o1",project="default",type="container"} 1586
+# HELP incus_network_transmit_drop_total The amount of transmitted dropped bytes on a given interface.
+# TYPE incus_network_transmit_drop_total counter
+incus_network_transmit_drop_total{device="lo",name="o1",project="default",type="container"} 0
+incus_network_transmit_drop_total{device="eth0",name="o1",project="default",type="container"} 0
+# HELP incus_network_transmit_errs_total The amount of transmitted errors on a given interface.
+# TYPE incus_network_transmit_errs_total counter
+incus_network_transmit_errs_total{device="lo",name="o1",project="default",type="container"} 0
+incus_network_transmit_errs_total{device="eth0",name="o1",project="default",type="container"} 0
+# HELP incus_network_transmit_packets_total The amount of transmitted packets on a given interface.
+# TYPE incus_network_transmit_packets_total counter
+incus_network_transmit_packets_total{device="lo",name="o1",project="default",type="container"} 0
+incus_network_transmit_packets_total{device="eth0",name="o1",project="default",type="container"} 17
+# HELP incus_procs_total The number of running processes.
+# TYPE incus_procs_total gauge
+incus_procs_total{name="o1",project="default",type="container"} 14
+# HELP incus_time_seconds The current unix epoch.
+# TYPE incus_time_seconds counter
+incus_time_seconds{name="o1",project="default",type="container"} 1.797472304e+09
+# HELP incus_operations_total The number of running operations
+# TYPE incus_operations_total counter
+incus_operations_total 0
+# HELP incus_warnings_total The number of active warnings.
+# TYPE incus_warnings_total counter
+incus_warnings_total 5
+# HELP incus_uptime_seconds The daemon uptime in seconds.
+# TYPE incus_uptime_seconds counter
+incus_uptime_seconds 35.404625267
+# HELP incus_project_resources_total Current resource count in a project.
+# TYPE incus_project_resources_total gauge
+incus_project_resources_total{project="default",resource="containers"} 1
+incus_project_resources_total{project="default",resource="virtual-machines"} 0
+incus_project_resources_total{project="default",resource="images"} 5
+incus_project_resources_total{project="default",resource="profiles"} 1
+incus_project_resources_total{project="default",resource="networks"} 1
+incus_project_resources_total{project="default",resource="storage-volumes"} 0
+# HELP incus_storage_pool_used_bytes The used space in bytes on a storage pool.
+# TYPE incus_storage_pool_used_bytes gauge
+incus_storage_pool_used_bytes{driver="dir",pool="local"} 3.32901036032e+11
+# HELP incus_storage_pool_size_bytes The total space in bytes on a storage pool.
+# TYPE incus_storage_pool_size_bytes gauge
+incus_storage_pool_size_bytes{driver="dir",pool="local"} 1.081101176832e+12
+# HELP incus_go_goroutines Number of goroutines that currently exist.
+# TYPE incus_go_goroutines gauge
+incus_go_goroutines 35
+# HELP incus_go_alloc_bytes Number of bytes allocated and still in use.
+# TYPE incus_go_alloc_bytes gauge
+incus_go_alloc_bytes 6.7140168e+07
+# HELP incus_go_alloc_bytes_total Total number of bytes allocated, even if freed.
+# TYPE incus_go_alloc_bytes_total counter
+incus_go_alloc_bytes_total 1.56516336e+08
+# HELP incus_go_sys_bytes Number of bytes obtained from system.
+# TYPE incus_go_sys_bytes gauge
+incus_go_sys_bytes 1.01990696e+08
+# HELP incus_go_lookups_total Total number of pointer lookups.
+# TYPE incus_go_lookups_total counter
+incus_go_lookups_total 0
+# HELP incus_go_mallocs_total Total number of mallocs.
+# TYPE incus_go_mallocs_total counter
+incus_go_mallocs_total 1.197824e+06
+# HELP incus_go_frees_total Total number of frees.
+# TYPE incus_go_frees_total counter
+incus_go_frees_total 617923
+# HELP incus_go_heap_alloc_bytes Number of heap bytes allocated and still in use.
+# TYPE incus_go_heap_alloc_bytes gauge
+incus_go_heap_alloc_bytes 6.7140168e+07
+# HELP incus_go_heap_sys_bytes Number of heap bytes obtained from system.
+# TYPE incus_go_heap_sys_bytes gauge
+incus_go_heap_sys_bytes 9.027584e+07
+# HELP incus_go_heap_idle_bytes Number of heap bytes waiting to be used.
+# TYPE incus_go_heap_idle_bytes gauge
+incus_go_heap_idle_bytes 1.8685952e+07
+# HELP incus_go_heap_inuse_bytes Number of heap bytes that are in use.
+# TYPE incus_go_heap_inuse_bytes gauge
+incus_go_heap_inuse_bytes 7.1589888e+07
+# HELP incus_go_heap_released_bytes Number of heap bytes released to OS.
+# TYPE incus_go_heap_released_bytes gauge
+incus_go_heap_released_bytes 1.1968512e+07
+# HELP incus_go_heap_objects Number of allocated objects.
+# TYPE incus_go_heap_objects gauge
+incus_go_heap_objects 579901
+# HELP incus_go_stack_inuse_bytes Number of bytes in use by the stack allocator.
+# TYPE incus_go_stack_inuse_bytes gauge
+incus_go_stack_inuse_bytes 1.998848e+06
+# HELP incus_go_stack_sys_bytes Number of bytes obtained from system for stack allocator.
+# TYPE incus_go_stack_sys_bytes gauge
+incus_go_stack_sys_bytes 1.998848e+06
+# HELP incus_go_mspan_inuse_bytes Number of bytes in use by mspan structures.
+# TYPE incus_go_mspan_inuse_bytes gauge
+incus_go_mspan_inuse_bytes 1.01968e+06
+# HELP incus_go_mspan_sys_bytes Number of bytes used for mspan structures obtained from system.
+# TYPE incus_go_mspan_sys_bytes gauge
+incus_go_mspan_sys_bytes 1.02816e+06
+# HELP incus_go_mcache_inuse_bytes Number of bytes in use by mcache structures.
+# TYPE incus_go_mcache_inuse_bytes gauge
+incus_go_mcache_inuse_bytes 36736
+# HELP incus_go_mcache_sys_bytes Number of bytes used for mcache structures obtained from system.
+# TYPE incus_go_mcache_sys_bytes gauge
+incus_go_mcache_sys_bytes 48216
+# HELP incus_go_buck_hash_sys_bytes Number of bytes used by the profiling bucket hash table.
+# TYPE incus_go_buck_hash_sys_bytes gauge
+incus_go_buck_hash_sys_bytes 1.578242e+06
+# HELP incus_go_gc_sys_bytes Number of bytes used for garbage collection system metadata.
+# TYPE incus_go_gc_sys_bytes gauge
+incus_go_gc_sys_bytes 4.461824e+06
+# HELP incus_go_other_sys_bytes Number of bytes used for other system allocations.
+# TYPE incus_go_other_sys_bytes gauge
+incus_go_other_sys_bytes 2.599566e+06
+# HELP incus_go_next_gc_bytes Number of heap bytes when next garbage collection will take place.
+# TYPE incus_go_next_gc_bytes gauge
+incus_go_next_gc_bytes 8.2558978e+07
+# EOF

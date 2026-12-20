@@ -1,0 +1,11 @@
+/* Krub for the text of the documentation site, as in the web UI (web/src/styles.css; the same WOFF2 subsets, OFL 1.1 in
+   fonts/OFL.txt). Relative URLs, so that Vite bundles them and the site works under any base path. Code stays monospace. */
+@font-face { font-family: "Krub"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/Krub-Regular.woff2") format("woff2"); unicode-range: U+0020-007E, U+00A0-017F, U+2013-2014, U+2018-201E, U+2020-2022, U+2026, U+2039-203A, U+2190-2193, U+2212; }
+@font-face { font-family: "Krub"; font-style: italic; font-weight: 400; font-display: swap; src: url("./fonts/Krub-Italic.woff2") format("woff2"); unicode-range: U+0020-007E, U+00A0-017F, U+2013-2014, U+2018-201E, U+2020-2022, U+2026, U+2039-203A, U+2190-2193, U+2212; }
+@font-face { font-family: "Krub"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/Krub-Medium.woff2") format("woff2"); unicode-range: U+0020-007E, U+00A0-017F, U+2013-2014, U+2018-201E, U+2020-2022, U+2026, U+2039-203A, U+2190-2193, U+2212; }
+@font-face { font-family: "Krub"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/Krub-SemiBold.woff2") format("woff2"); unicode-range: U+0020-007E, U+00A0-017F, U+2013-2014, U+2018-201E, U+2020-2022, U+2026, U+2039-203A, U+2190-2193, U+2212; }
+@font-face { font-family: "Krub"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/Krub-Bold.woff2") format("woff2"); unicode-range: U+0020-007E, U+00A0-017F, U+2013-2014, U+2018-201E, U+2020-2022, U+2026, U+2039-203A, U+2190-2193, U+2212; }
+
+:root {
+  --vp-font-family-base: "Krub", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

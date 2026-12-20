@@ -1,0 +1,71 @@
+{
+  "config": {
+    "machines": [
+      {
+        "name": "default",
+        "primary": false,
+        "autostart": true,
+        "box": "images:debian/13/cloud",
+        "hostname": "my-web-server-01",
+        "ssh": {},
+        "folders": [
+          {
+            "host": ".",
+            "guest": "/vagrant",
+            "line": 0
+          }
+        ],
+        "provisioners": [
+          {
+            "type": "shell",
+            "name": "regex",
+            "options": {
+              "inline": "2,31,4,\"rc1\",2.31.4-rc1,release-,"
+            },
+            "line": 31
+          },
+          {
+            "type": "shell",
+            "name": "named",
+            "options": {
+              "inline": "[\"2\",\"31\",\"release-\",\".4-rc1\"]"
+            },
+            "line": 32
+          },
+          {
+            "type": "shell",
+            "name": "misc",
+            "options": {
+              "inline": "webServerNode|382|192.168.7.x|1a2b|{\"k\"=\u003e\"v\",\"x\"=\u003e\"y\"}|true|frozen!"
+            },
+            "line": 33
+          },
+          {
+            "type": "shell",
+            "name": "case",
+            "options": {
+              "inline": "home"
+            },
+            "line": 34
+          },
+          {
+            "type": "shell",
+            "name": "tr",
+            "options": {
+              "inline": "***hippp***"
+            },
+            "line": 35
+          },
+          {
+            "type": "shell",
+            "name": "sym",
+            "options": {
+              "inline": "2ABC:\"x y\""
+            },
+            "line": 36
+          }
+        ]
+      }
+    ]
+  }
+}
