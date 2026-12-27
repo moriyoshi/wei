@@ -6,6 +6,6 @@
   "description": "oxlint and oxfmt, pinned. Kept out of web/package.json, whose lock og installs as WASM: neither has a WASM build. Used by make lint-js, fmt-js and fmt-js-check.",
   "devDependencies": {
     "oxfmt": "0.83.0",
-    "oxlint": "1.98.0"
+    "oxlint": "1.99.0"
   }
 }
